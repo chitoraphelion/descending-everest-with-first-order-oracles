@@ -1,0 +1,72 @@
+\section{Свойства класса}\label{app:tools}
+
+\subsection{Характеризация класса}
+
+\begin{proof}[Доказательство леммы~\ref{lem:class}\proofup{lem:class}]
+\leavevmode
+\begin{itemize}
+\item \emph{Необходимость в~(а).} Непрерывный $F$ ограничен на каждом шаре
+некоторым числом $M$. Если отрезок $[x,y]$ лежит в таком шаре, то
+по~\eqref{eq:smooth} $\norm{F(x)-F(y)}\le(L_0+L_1M)\norm{x-y}$.
+Значит, $t\mapsto F(x+tv)$ локально липшицево, локально абсолютно непрерывно
+и дифференцируемо при почти всех $t$. В такой точке $t$ применим~\eqref{eq:smooth}
+к точкам $x+tv$ и $x+(t+h)v$, разделим на $|h|$ и устремим $h$ к нулю.
+По непрерывности $F$ супремум в~\eqref{eq:smooth} стремится к $\norm{F(x+tv)}$.
+\item \emph{Достаточность в~(а).} Пусть $v=y-x$. По формуле Ньютона--Лейбница
+\begin{align*}
+ \norm{F(y)-F(x)}
+ &\le\int_0^1\Bigl\|\frac{d}{dt}F(x+tv)\Bigr\|\,dt
+ \le\int_0^1\bigl(L_0+L_1\norm{F(x+tv)}\bigr)\norm v\,dt\\
+ &\le\Bigl(L_0+L_1\sup_{w\in[x,y]}\norm{F(w)}\Bigr)\norm{x-y}.
+\end{align*}
+\item \emph{Утверждение~(б).} Для $F\in C^1$ производная отображения
+$t\mapsto F(x+tv)$ равна $DF(x+tv)v$ и непрерывна по $t$. Поэтому условие~(а)
+равносильно неравенству $\norm{DF(z)v}\le(L_0+L_1\norm{F(z)})\norm v$ при всех
+$z,v$, то есть оценке $\norm{DF(z)}\le L_0+L_1\norm{F(z)}$.
+\item \emph{Утверждение~(в).} По теореме Радемахера $F$ дифференцируем почти
+всюду. Зафиксируем направление $v$. По теореме Фубини для почти всех $x$
+из ортогонального дополнения к $v$ производная $DF(x+tv)$ существует
+при почти всех $t$ и равна $\frac d{dt}F(x+tv)$. На таких прямых выполнено
+условие~(а), и по доказанному~\eqref{eq:smooth} верно для отрезков,
+параллельных $v$ и лежащих на этих прямых. Произвольный отрезок с направлением
+$v$ приближается такими отрезками, и~\eqref{eq:smooth} переходит к пределу
+по непрерывности $F$.\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Лемма Гронуолла}
+
+\begin{proof}[Доказательство леммы~\ref{lem:gronwall}\proofup{lem:gronwall}]
+Пусть $s=\norm{u-v}>0$, $w(t)=u+t(v-u)/s$ и $\phi(t)=L_0+L_1\norm{F(w(t))}$
+при $t\in[0,s]$. По лемме~\ref{lem:class}(а) функция $\phi$ абсолютно
+непрерывна, и при почти всех $t$
+\[
+ \phi'(t)\le L_1\Bigl\|\frac d{dt}F(w(t))\Bigr\|\le L_1\phi(t).
+\]
+Поэтому $\bigl(e^{-L_1t}\phi(t)\bigr)'\le0$ и $\phi(t)\le\phi(0)e^{L_1t}$,
+что при $t=s$ даёт~(а). Далее,
+\[
+ \norm{F(v)-F(u)}
+ \le\int_0^s\Bigl\|\frac d{dt}F(w(t))\Bigr\|dt
+ \le\int_0^s\phi(t)\,dt
+ \le\phi(0)\int_0^se^{L_1t}dt
+ =\phi(0)\frac{e^{L_1s}-1}{L_1}
+ \by{\le}{(\mathrm a)}\phi(0)\,s\,e^{L_1s},
+\]
+где (а) --- неравенство $e^x-1\le xe^x$. Если оценка производной выполнена
+лишь на отрезке $[u,v]$ и с постоянной $A$ вместо $L_0$, то то же рассуждение
+проходит с $\phi(t)=A+L_1\norm{F(w(t))}$.
+\end{proof}
+
+\subsection{Зазор и норма оператора}
+
+\begin{proof}[Доказательство леммы~\ref{lem:gap-norm}\proofup{lem:gap-norm}]
+При $u=z^\ast$ имеем $\ip{F(z^\ast)}{z-z^\ast}=0$, поэтому $\Gap_R(z)\ge0$.
+Для любого $u\in B(z_0,R)$
+\[
+ \ip{F(u)}{z-u}\by{\le}{(\mathrm a)}\ip{F(z)}{z-u}
+ \le\norm{F(z)}\norm{z-u}
+ \by{\le}{(\mathrm б)}\norm{F(z)}\bigl(\norm{z-z_0}+R\bigr),
+\]
+где (а) --- монотонность, (б) --- неравенство $\norm{u-z_0}\le R$.
+\end{proof}

@@ -1,0 +1,199 @@
+\section{Верхняя оценка}\label{sec:upper}
+
+В этом разделе построен метод, на котором достигается верхняя оценка
+теоремы~\ref{thm:main}. Всюду в разделе выполнены
+предположения~\ref{asm:monotone}--\ref{asm:root}.
+
+\subsection{Метод}\label{sec:method}
+
+Метод \method{ABSEIL} состоит из двух этапов\footnote{Названия методов взяты
+из альпинизма: abseil --- спуск по верёвке, glissade --- скольжение по снежному
+склону, belay --- страховка.}. На первом этапе метод \method{GLISSADE}
+(алгоритм~\ref{alg:glissade}), пока норма оператора велика, делает длинные
+шаги вдоль направления $-F(z)/\norm{F(z)}$. На втором этапе работает метод
+\method{BELAY} (алгоритм~\ref{alg:belay}) --- экстраградиентный метод с движущимся
+якорем. Движущийся якорь предложен в работе \citet{alcala2023moving},
+а для $(L_0,L_1)$-липшицевых операторов такой метод под названием \method{MAEG}
+исследован в работе \citet{sun2026}. В \method{MAEG} пробный шаг принимается после
+проверки условия на размер шага в уже вычисленных точках и уменьшается, если условие
+не выполнено, так что отвергнутые шаги требуют дополнительных обращений
+к оракулу. В \method{BELAY} шаг вычисляется до обращения к оракулу по уже известным
+значениям оператора, и такой шаг всегда удовлетворяет нужному условию
+(предложение~\ref{prop:adaptive}).
+
+Метод \method{ABSEIL} работает так. При $L_1R\ge1$ он запускает \method{GLISSADE} из точки
+$z_0$ и получает точку $s$, а при $L_1R<1$ полагает $s=z_0$ и запрашивает
+$F(z_0)$. Если $\norm{F(s)}\le\varepsilon$, метод выдаёт $s$, иначе он запускает
+\method{BELAY} из точки $s$ и выдаёт полученную точку.
+
+\begin{algorithm}[ht]
+\caption{\method{GLISSADE} (первый этап)}\label{alg:glissade}
+\begin{algorithmic}[1]
+\Require $z_0$, $L_0$, $L_1$, $R$, $\varepsilon$, где $L_1R\ge1$
+\State $z\gets z_0$
+\State Запросить $F(z)$
+\While{$\norm{F(z)}>\max\bigl\{\varepsilon,\ 2L_0R\bigl(e^{(L_1R)^{2/5}}-1\bigr)/(L_1R)^{2/5}\bigr\}$}
+ \State $z\gets z-\dfrac{R}{2(L_1R)^{3/5}}\,\dfrac{F(z)}{\norm{F(z)}}$
+ \State Запросить $F(z)$
+\EndWhile
+\State\Return $z$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[ht]
+\caption{\method{BELAY} (второй этап)}\label{alg:belay}
+\begin{algorithmic}[1]
+\Require $s$, $F(s)$, $L_0$, $L_1$, $\varepsilon$
+\State $u_0\gets s$, $y_0\gets s$, $\Lambda_0\gets0$
+\For{$k=1,2,\ldots$}
+ \If{$k=1$}
+  \State $\lambda_1\gets\dfrac1{6\bigl(L_0+L_1\norm{F(s)}\bigr)}$
+ \Else
+  \State $B_k\gets\norm{F(y_{k-1})}+\dfrac{3\norm{u_{k-1}-y_{k-1}}}{2\Lambda_{k-1}}$
+  \State $\lambda_k\gets\min\Bigl\{4\lambda_{k-1},\ \dfrac1{6(L_0+L_1B_k)}\Bigr\}$
+ \EndIf
+ \State $\Lambda_k\gets\Lambda_{k-1}+\lambda_k$
+ \State $\alpha_k\gets\dfrac{3\lambda_k}{2\Lambda_{k-1}+3\lambda_k}$
+ \State $v_k\gets\alpha_ku_{k-1}+(1-\alpha_k)y_{k-1}$
+ \State $x_k\gets v_k-(1-\alpha_k)\lambda_kF(y_{k-1})$
+ \State Запросить $F(x_k)$ \Comment{при $k=1$ имеем $x_1=s$, запрос не нужен}
+ \State $y_k\gets v_k-\lambda_kF(x_k)$
+ \State Запросить $F(y_k)$
+ \State $u_k\gets u_{k-1}-\tfrac16\lambda_kF(y_k)$
+ \If{$\norm{F(y_k)}\le\varepsilon$}
+  \State\Return $y_k$
+ \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Длинные шаги}\label{sec:long-steps}
+
+Длинные шаги основаны на следующем наблюдении. Пусть $\norm{x-z^\ast}\le R$
+и норма $\norm{F(x)}$ велика. Рассмотрим точку
+$w=z^\ast+R(L_1R)^{-3/5}F(x)/\norm{F(x)}$, сдвинутую от решения
+в направлении $F(x)$. Она находится на расстоянии $R/(L_1R)^{3/5}$
+от решения, поэтому по лемме~\ref{lem:gronwall}(б) при $u=z^\ast$
+\[
+ \norm{F(w)}\le\frac{L_0}{L_1}\bigl(e^{(L_1R)^{2/5}}-1\bigr),
+\]
+и эта величина мала по сравнению с $\norm{F(x)}$. По монотонности
+$\ip{F(x)}{x-w}\ge\ip{F(w)}{x-w}\ge-\norm{F(w)}\norm{x-w}$,
+поэтому проекция вектора $x-z^\ast$ на направление $F(x)/\norm{F(x)}$
+не меньше $R/(L_1R)^{3/5}$ с точностью до малой поправки. Значит, шаг
+длины $R/\bigl(2(L_1R)^{3/5}\bigr)$ вдоль $-F(x)/\norm{F(x)}$ приближает точку
+к решению, хотя само решение методу неизвестно. Точная формулировка
+приведена в следующей лемме.
+
+\proofdown{lem:long-step}
+\begin{lemma}[длинный шаг]\label{lem:long-step}
+Пусть $\norm{x-z^\ast}\le R$ и $L_1R\ge1$. Если
+$\norm{F(x)}>2L_0R\bigl(e^{(L_1R)^{2/5}}-1\bigr)/(L_1R)^{2/5}$, то
+\[
+ \Bigl\|x-\frac{R}{2(L_1R)^{3/5}}\frac{F(x)}{\norm{F(x)}}-z^\ast\Bigr\|^2
+ \le\norm{x-z^\ast}^2-\frac{R^2}{4(L_1R)^{6/5}}.
+\]
+\end{lemma}
+
+Следовательно, \method{GLISSADE} делает не больше $4(L_1R)^{6/5}$ шагов, все его точки
+остаются в шаре $B(z^\ast,R)$, а точка $s$, с которой начинается второй этап,
+удовлетворяет неравенствам
+\begin{equation}\label{eq:stage-one}
+\begin{gathered}
+ \norm{s-z^\ast}\le R,\\ \norm{s-z_0}\le2R,\\
+ \norm{F(s)}\le2L_0R\bigl(e^{(L_1R)^{2/5}}-1\bigr)/(L_1R)^{2/5}.
+\end{gathered}
+\end{equation}
+При $L_1R<1$ первый этап пропускается и $s=z_0$.
+
+\subsection{Второй этап: метод \texorpdfstring{\method{BELAY}}{BELAY}}\label{sec:maeg}
+
+В методе \method{BELAY} якорь $u_k$ на каждой итерации
+сдвигается на $\lambda_kF(y_k)/6$ в направлении $-F(y_k)$, а экстраградиентный
+шаг делается из точки $v_k$ --- выпуклой комбинации якоря $u_{k-1}$
+и предыдущей точки $y_{k-1}$ с весом $\alpha_k$. Анализ опирается
+на две суммарные оценки. Первая --- это оценка для функции Ляпунова
+\[
+ \ip{u_k-y_k}{F(y_k)}-\frac{\Lambda_k}3\norm{F(y_k)}^2
+\]
+из работы \citet[предложение~2, теорема~1]{sun2026}. Она контролирует норму
+оператора через расстояние от якоря до решения. Вторая оценка контролирует
+расстояние $\norm{u_k-y_k}$ от текущей точки до якоря. Именно она позволяет
+выбирать шаг по вычисляемой величине $B_k$, которая оценивает длину пробного шага:
+$\norm{x_k-y_{k-1}}\le\lambda_kB_k$.
+
+\proofdown{lem:energies}
+\begin{lemma}[две суммарные оценки]\label{lem:energies}
+Пусть точки алгоритма~\ref{alg:belay} построены при
+произвольных $\lambda_k>0$, для которых при $k\ge2$ выполнено
+$\lambda_k\le4\lambda_{k-1}$, и пусть
+$\norm{s-z^\ast}\le R$. Если при всех $i\le k$
+\begin{equation}\label{eq:accept}
+ \lambda_i\norm{F(x_i)-F(y_i)}\le\frac14\norm{x_i-y_i},
+\end{equation}
+то
+\begin{gather*}
+ \norm{u_k-z^\ast}\le R,\\
+ \norm{F(y_k)}\le\frac{3R}{\Lambda_k},\\
+ \sum_{i=1}^k\lambda_i\Lambda_i\norm{F(y_i)}^2\le9R^2,\\
+ \norm{u_k-y_k}^2+5\norm{u_k-z^\ast}^2+\sum_{i=1}^k\alpha_i\norm{u_{i-1}-y_{i-1}}^2
+ \le\frac{37}3R^2.
+\end{gather*}
+\end{lemma}
+
+Условие~\eqref{eq:accept} --- это обычное условие на размер шага экстраградиентного
+метода. Следующее предложение показывает, что шаги \method{BELAY}
+ему удовлетворяют, и оценивает число его итераций. Отношение
+$\lambda_k/\lambda_1$ при этом не ограничивается: шаг может как расти,
+так и уменьшаться, но не более чем в четыре раза за итерацию.
+
+\proofdown{prop:adaptive}
+\begin{proposition}[число итераций второго этапа]\label{prop:adaptive}
+Пусть $\norm{s-z^\ast}\le R$ и
+\[
+ \mathcal H=\log\frac{\bigl(18L_0R/\varepsilon+1\bigr)\bigl(L_0+L_1\norm{F(s)}\bigr)}{L_0}.
+\]
+Тогда шаги алгоритма~\ref{alg:belay}, запущенного из точки $s$, удовлетворяют
+условию~\eqref{eq:accept}, и он останавливается после $K$ итераций, где
+\[
+ K\le3+\frac{36L_0R}{\varepsilon}+330L_1R\sqrt{\mathcal H}+\mathcal H.
+\]
+Выданная точка удовлетворяет неравенствам $\norm{F(y_K)}\le\varepsilon$
+и $\norm{y_K-z^\ast}<4R$.
+\end{proposition}
+
+Величина $\mathcal H$ --- это логарифм отношения наибольшего шага, который
+может понадобиться, к начальному шагу $\lambda_1$. Без первого этапа она может
+иметь порядок $L_1R$, и тогда слагаемое $L_1R\sqrt{\mathcal H}$ имеет порядок
+$(L_1R)^{3/2}$. Первый этап уменьшает $\norm{F(s)}$ до $2L_0R\bigl(e^{(L_1R)^{2/5}}-1\bigr)/(L_1R)^{2/5}$,
+и тогда $\mathcal H\lesssim1+(L_1R)^{2/5}+\log(2+L_0R/\varepsilon)+\log(2+L_1R)$.
+
+\subsection{Итоговая оценка}\label{sec:total}
+
+Объясним выбор длины шагов первого этапа. Лемма~\ref{lem:long-step}
+и её доказательство остаются верными, если заменить $(L_1R)^{2/5}$ на любое
+число $b\in[1,L_1R]$: шаг длины $b/(2L_1)$, сделанный при
+$\norm{F(x)}>2L_0R(e^b-1)/b$, уменьшает квадрат расстояния до решения
+на $b^2/(4L_1^2)$. Тогда первый этап стоит не больше $4(L_1R)^2/b^2$ обращений
+к оракулу. После него $\mathcal H\lesssim1+b+\log(2+L_0R/\varepsilon)+\log(2+L_1R)$,
+и второй этап по предложению~\ref{prop:adaptive} стоит порядка
+$L_0R/\varepsilon+L_1R\sqrt b$ с точностью до меньших слагаемых. Первая
+величина убывает по $b$, вторая возрастает, и при $b=(L_1R)^{2/5}$
+обе равны $(L_1R)^{6/5}$.
+
+\proofdown{thm:upper}
+\begin{theorem}[верхняя оценка]\label{thm:upper}
+Метод \method{ABSEIL} выдаёт точку $\hat z$, для которой
+$\norm{F(\hat z)}\le\varepsilon$ и $\norm{\hat z-z_0}<5R$, сделав
+\[
+ O\Bigl(1+\frac{L_0R}{\varepsilon}+(L_1R)^{6/5}\Bigr)
+\]
+обращений к оракулу. Если запустить его с точностью $\varepsilon=\eta/(6R)$,
+то $\Gap_R(\hat z)\le\eta$, а число обращений к оракулу равно
+$O\bigl(1+L_0R^2/\eta+(L_1R)^{6/5}\bigr)$.
+\end{theorem}
+
+Метод не использует проекций, поиска шага и вспомогательных задач.
+Каждый вычисленный шаг принимается, а все обращения к оракулу, включая
+вычисление оператора в выдаваемой точке, учтены в оценке. Теорема~\ref{thm:nonlinear-lower}
+показывает, что показатель $6/5$ нельзя уменьшить.

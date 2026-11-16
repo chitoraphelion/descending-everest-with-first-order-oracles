@@ -1,0 +1,313 @@
+\section{Доказательства верхней оценки}\label{app:upper}
+
+Всюду в этом приложении выполнены предположения~\ref{asm:monotone}--\ref{asm:root}.
+
+\subsection{Длинный шаг}
+
+\begin{proof}[Доказательство леммы~\ref{lem:long-step}\proofup{lem:long-step}]
+Докажем лемму сразу для произвольного числа $b\in[1,L_1R]$, как это
+используется в подразделе~\ref{sec:total}: пусть $\norm{F(x)}>2L_0R(e^b-1)/b$,
+и нужно показать, что шаг длины $b/(2L_1)$ уменьшает квадрат расстояния
+до решения на $b^2/(4L_1^2)$. Лемма~\ref{lem:long-step} получается при
+$b=(L_1R)^{2/5}$.
+
+Рассмотрим точку $w=z^\ast+bF(x)/(L_1\norm{F(x)})$. Так как
+$\norm{w-z^\ast}=b/L_1$, по лемме~\ref{lem:gronwall}(б) при $u=z^\ast$
+имеем $\norm{F(w)}\le(L_0/L_1)(e^b-1)$. Покажем, что
+$\ip{F(x)}{x-z^\ast}>b\norm{F(x)}/(2L_1)$. Предположим противное. Тогда
+\[
+ \frac b{L_1}-\frac{\ip{F(x)}{x-z^\ast}}{\norm{F(x)}}\ge\frac b{2L_1}>0
+\]
+и
+\begin{align*}
+ \norm{x-w}^2
+ &=\norm{x-z^\ast}^2-\frac{2b}{L_1}\frac{\ip{F(x)}{x-z^\ast}}{\norm{F(x)}}+\frac{b^2}{L_1^2}\\
+ &\by{\le}{(\mathrm a)}R^2-\frac{b^2}{L_1^2}
+ +\frac{2b}{L_1}\Bigl(\frac b{L_1}-\frac{\ip{F(x)}{x-z^\ast}}{\norm{F(x)}}\Bigr)\\
+ &\by{\le}{(\mathrm б)}\frac{4R^2L_1^2}{b^2}
+ \Bigl(\frac b{L_1}-\frac{\ip{F(x)}{x-z^\ast}}{\norm{F(x)}}\Bigr)^2,
+\end{align*}
+где (а) --- условие $\norm{x-z^\ast}\le R$, а (б) --- неравенство
+$R^2-\rho^2+2\rho\sigma\le4R^2\sigma^2/\rho^2$, верное при $\sigma\ge\rho/2$
+и $\rho\le R$, поскольку разность его частей равна
+$(2\sigma-\rho)(2R^2\sigma+R^2\rho-\rho^3)/\rho^2\ge0$. Оно применено
+к $\rho=b/L_1$ и $\sigma=b/L_1-\ip{F(x)}{x-z^\ast}/\norm{F(x)}$.
+По монотонности и неравенству Коши--Буняковского
+\begin{align*}
+ \norm{F(x)}\Bigl(\frac b{L_1}-\frac{\ip{F(x)}{x-z^\ast}}{\norm{F(x)}}\Bigr)
+ &=\ip{F(x)}{w-x}\le\ip{F(w)}{w-x}\le\norm{F(w)}\norm{x-w}\\
+ &\le\frac{L_0}{L_1}(e^b-1)\frac{2RL_1}{b}
+ \Bigl(\frac b{L_1}-\frac{\ip{F(x)}{x-z^\ast}}{\norm{F(x)}}\Bigr).
+\end{align*}
+Сокращая на положительный множитель, получаем
+$\norm{F(x)}\le2L_0R(e^b-1)/b$, что противоречит условию. Следовательно,
+\[
+ \Bigl\|x-\frac b{2L_1}\frac{F(x)}{\norm{F(x)}}-z^\ast\Bigr\|^2
+ =\norm{x-z^\ast}^2-\frac b{L_1}\frac{\ip{F(x)}{x-z^\ast}}{\norm{F(x)}}+\frac{b^2}{4L_1^2}
+ <\norm{x-z^\ast}^2-\frac{b^2}{4L_1^2}.\qedhere
+\]
+\end{proof}
+
+\subsection{Две суммарные оценки}
+
+\begin{proof}[Доказательство леммы~\ref{lem:energies}\proofup{lem:energies}]
+Через
+\[
+ \mathcal L_k=\ip{u_k-y_k}{F(y_k)}-\frac{\Lambda_k}3\norm{F(y_k)}^2
+\]
+обозначим функцию Ляпунова из работы \citet[предложение~2]{sun2026}.
+При $k=1$ множитель $1-\alpha_1$ равен нулю, и значение $F(y_0)$ ни в одну
+формулу не входит. Из определения алгоритма~\ref{alg:belay} получаем
+\begin{equation}\label{eq:maeg-identities}
+\begin{aligned}
+ &y_k-y_{k-1}=\alpha_k(u_{k-1}-y_{k-1})-\lambda_kF(x_k),\\
+ &u_k-y_k=(1-\alpha_k)(u_{k-1}-y_{k-1})+\lambda_k\bigl(F(x_k)-F(y_k)\bigr)+\tfrac56\lambda_kF(y_k),\\
+ &x_k-y_k=\lambda_k\bigl(F(x_k)-(1-\alpha_k)F(y_{k-1})\bigr),\\
+ &\frac{\lambda_k(1-\alpha_k)}{\alpha_k}=\frac{2\Lambda_{k-1}}3.
+\end{aligned}
+\end{equation}
+\begin{itemize}
+\item \emph{Функция Ляпунова.} Подставляя~\eqref{eq:maeg-identities}
+в определение $\mathcal L_k$, прямым вычислением получаем тождество
+\begin{align*}
+ \mathcal L_k-(1-\alpha_k)\mathcal L_{k-1}
+ &=\frac{\lambda_k}{2\alpha_k}\Bigl(\norm{F(x_k)-(1-\alpha_k)F(y_{k-1})}^2-\norm{F(x_k)-F(y_k)}^2\Bigr)\\
+ &\quad+\frac{1-\alpha_k}{\alpha_k}\ip{F(y_k)-F(y_{k-1})}{y_k-y_{k-1}}.
+\end{align*}
+Второе слагаемое неотрицательно по монотонности, а по~\eqref{eq:accept}
+и~\eqref{eq:maeg-identities}
+\[
+ \norm{F(x_k)-(1-\alpha_k)F(y_{k-1})}=\frac{\norm{x_k-y_k}}{\lambda_k}
+ \ge4\norm{F(x_k)-F(y_k)}.
+\]
+Следовательно, $\mathcal L_k\ge(1-\alpha_k)\mathcal L_{k-1}$, а $\mathcal L_1\ge0$,
+поскольку $\alpha_1=1$. По индукции $\mathcal L_k\ge0$ при всех $k$.
+\item \emph{Расстояние от якоря до решения.} Имеем
+\[
+ \ip{u_k-z^\ast}{F(y_k)}
+ =\mathcal L_k+\frac{\Lambda_k}3\norm{F(y_k)}^2+\ip{F(y_k)-F(z^\ast)}{y_k-z^\ast}
+ \by{\ge}{(\mathrm a)}\frac{\Lambda_k}3\norm{F(y_k)}^2,
+\]
+где (а) --- неравенство $\mathcal L_k\ge0$ и монотонность. Так как
+$u_{k-1}=u_k+\lambda_kF(y_k)/6$,
+\begin{align*}
+ \norm{u_k-z^\ast}^2
+ &=\norm{u_{k-1}-z^\ast}^2-\frac{\lambda_k}3\ip{u_k-z^\ast}{F(y_k)}
+ -\frac{\lambda_k^2}{36}\norm{F(y_k)}^2\\
+ &\le\norm{u_{k-1}-z^\ast}^2-\frac{\lambda_k\Lambda_k}9\norm{F(y_k)}^2.
+\end{align*}
+Суммируя и учитывая $\norm{u_0-z^\ast}=\norm{s-z^\ast}\le R$, получаем
+\begin{equation}\label{eq:anchor-sum}
+ \norm{u_k-z^\ast}^2+\frac19\sum_{i=1}^k\lambda_i\Lambda_i\norm{F(y_i)}^2\le R^2.
+\end{equation}
+Это первая и третья оценки леммы. Вторая следует из
+\[
+ R\norm{F(y_k)}\ge\norm{u_k-z^\ast}\norm{F(y_k)}\ge\ip{u_k-z^\ast}{F(y_k)}
+ \ge\frac{\Lambda_k}3\norm{F(y_k)}^2.
+\]
+\item \emph{Ошибки экстраградиентного шага.} По~\eqref{eq:accept}
+и~\eqref{eq:maeg-identities}
+\begin{align*}
+ 4\lambda_k\norm{F(x_k)-F(y_k)}
+ &\le\norm{x_k-y_k}\\
+ &\le\lambda_k\bigl(\norm{F(y_k)}+\norm{F(x_k)-F(y_k)}+(1-\alpha_k)\norm{F(y_{k-1})}\bigr),
+\end{align*}
+откуда
+\[
+ \norm{F(x_k)-F(y_k)}^2\le\frac29\bigl(\norm{F(y_k)}^2+(1-\alpha_k)^2\norm{F(y_{k-1})}^2\bigr).
+\]
+Сохраняя множитель $(1-\alpha_k)^2$, получаем при $k\ge2$
+$\lambda_k^2/\alpha_k\le\lambda_k\Lambda_k$ и
+\[
+ \frac{\lambda_k^2(1-\alpha_k)^2}{\alpha_k}
+ =\frac{4\lambda_k\Lambda_{k-1}^2}{3(2\Lambda_{k-1}+3\lambda_k)}
+ \le\frac23\lambda_k\Lambda_{k-1}
+ \by{\le}{(\mathrm б)}\frac83\lambda_{k-1}\Lambda_{k-1},
+\]
+где (б) --- условие $\lambda_k\le4\lambda_{k-1}$. Поэтому
+\begin{equation}\label{eq:error-sum}
+ \sum_{i=1}^k\frac{\lambda_i^2}{\alpha_i}\norm{F(x_i)-F(y_i)}^2
+ \by{\le}{\eqref{eq:anchor-sum}}\frac29\Bigl(9+\frac83\cdot9\Bigr)R^2=\frac{22}3R^2.
+\end{equation}
+\item \emph{Расстояние от точки до якоря.} Прямое вычисление
+по~\eqref{eq:maeg-identities} даёт
+\begin{align*}
+ &\bigl(\norm{u_k-y_k}^2+5\norm{u_k-z^\ast}^2\bigr)
+ -\bigl(\norm{u_{k-1}-y_{k-1}}^2+5\norm{u_{k-1}-z^\ast}^2\bigr)\\
+ &\qquad=\bigl\|(1-\alpha_k)(u_{k-1}-y_{k-1})+\lambda_k\bigl(F(x_k)-F(y_k)\bigr)\bigr\|^2
+ -\norm{u_{k-1}-y_{k-1}}^2\\
+ &\qquad\quad-\frac53\lambda_k\ip{F(y_k)}{y_k-z^\ast}-\frac56\lambda_k^2\norm{F(y_k)}^2\\
+ &\qquad\by{\le}{(\mathrm в)}\frac{\lambda_k^2}{\alpha_k}\norm{F(x_k)-F(y_k)}^2
+ -\alpha_k\norm{u_{k-1}-y_{k-1}}^2,
+\end{align*}
+где (в) --- выпуклость квадрата нормы,
+$\norm{(1-\alpha)a+\alpha b}^2\le(1-\alpha)\norm a^2+\alpha\norm b^2$
+с $b=\lambda_k(F(x_k)-F(y_k))/\alpha_k$, и неравенство
+$\ip{F(y_k)}{y_k-z^\ast}\ge0$. Суммируя, учитывая $u_0=y_0=s$
+и~\eqref{eq:error-sum}, получаем
+\[
+ \norm{u_k-y_k}^2+5\norm{u_k-z^\ast}^2+\sum_{i=1}^k\alpha_i\norm{u_{i-1}-y_{i-1}}^2
+ \le5R^2+\frac{22}3R^2=\frac{37}3R^2.\qedhere
+\]
+\end{itemize}
+\end{proof}
+
+\subsection{Число итераций второго этапа}
+
+\begin{proof}[Доказательство предложения~\ref{prop:adaptive}\proofup{prop:adaptive}]
+По построению $\lambda_1(L_0+L_1\norm{F(s)})=1/6$ и $\lambda_k(L_0+L_1B_k)\le1/6$
+при $k\ge2$. Используются неравенства $e^{1/6}<6/5$ и $e^{1/5}<5/4$.
+\begin{itemize}
+\item \emph{Допустимость шага.} При $k=1$ имеем $x_1=s$ и
+$\norm{x_1-y_1}=\lambda_1\norm{F(s)}$, поэтому по лемме~\ref{lem:gronwall}
+\[
+ \lambda_1\norm{F(x_1)-F(y_1)}\le\frac{e^{1/6}}6\norm{x_1-y_1}<\frac15\norm{x_1-y_1}.
+\]
+При $k\ge2$ имеем $\alpha_k\le3\lambda_k/(2\Lambda_{k-1})$, поэтому из равенства
+$x_k-y_{k-1}=\alpha_k(u_{k-1}-y_{k-1})-(1-\alpha_k)\lambda_kF(y_{k-1})$
+следует $\norm{x_k-y_{k-1}}\le\lambda_kB_k$, а $L_1\lambda_kB_k\le1/6$. Дважды применяя
+лемму~\ref{lem:gronwall}, получаем
+\begin{gather*}
+ \norm{F(x_k)-F(y_{k-1})}\le\frac{e^{1/6}}6B_k<\frac15B_k,\\
+ \norm{F(x_k)}\le\frac65B_k,\\
+ \norm{x_k-y_k}\le\frac65\lambda_kB_k,\\
+ \lambda_k\norm{F(x_k)-F(y_k)}
+ \le\frac15e^{1/5}\norm{x_k-y_k}<\frac14\norm{x_k-y_k}.
+\end{gather*}
+Таким образом, лемма~\ref{lem:energies} применима.
+\item \emph{Изменение шага.} При $k\ge2$ предыдущие оценки дают
+\begin{gather*}
+ \norm{F(y_k)}\le\frac54\cdot\frac65B_k=\frac32B_k,\\
+ \norm{F(x_k)-F(y_k)}+\frac56\norm{F(y_k)}
+ \le\Bigl(\frac3{10}+\frac54\Bigr)B_k=\frac{31}{20}B_k.
+\end{gather*}
+Положим $t=\lambda_k/\Lambda_{k-1}$. Так как $\lambda_k\le4\lambda_{k-1}\le4\Lambda_{k-1}$,
+имеем $t\le4$. По~\eqref{eq:maeg-identities} и неравенству
+$\norm{u_{k-1}-y_{k-1}}\le2\Lambda_{k-1}B_k/3$
+\[
+ \frac{B_{k+1}}{B_k}\le\frac32+\frac1{(1+3t/2)(1+t)}+\frac{93}{40}\cdot\frac t{1+t}<4,
+\]
+где при $t\le1/2$ правая часть не больше $3/2+1+31/40$, а при $1/2\le t\le4$ ---
+не больше $3/2+8/21+93/50$.
+При $k=1$
+\begin{gather*}
+ \norm{F(y_1)}\le\frac65\norm{F(s)},\\
+ \norm{u_1-y_1}=\lambda_1\Bigl\|\frac56F(s)-\frac{F(y_1)-F(s)}6\Bigr\|\le\frac{13}{15}\lambda_1\norm{F(s)},
+\end{gather*}
+поэтому $B_2\le\frac52\norm{F(s)}$. Оба аргумента минимума на следующей итерации
+не меньше $\lambda_k/4$, то есть $\lambda_{k+1}\ge\lambda_k/4$.
+\item \emph{Сумма длин шагов.} Функция $\log(1+t)/t$ убывает, поэтому
+$\log(1+t)\ge(\log5/4)\,t\ge2t/5$ при $0\le t\le4$ и
+\[
+ \sum_{k=2}^K\frac{\lambda_k}{\Lambda_{k-1}}
+ \le\frac52\log\frac{\Lambda_K}{\lambda_1}.
+\]
+Кроме того,
+$\lambda_k/\Lambda_{k-1}=(2/3+\lambda_k/\Lambda_{k-1})\alpha_k\le14\alpha_k/3$
+и $\lambda_k\Lambda_{k-1}\le4\lambda_{k-1}\Lambda_{k-1}$.
+По лемме~\ref{lem:energies} и неравенству Коши--Буняковского
+\begin{align*}
+ &\sum_{k=2}^K\lambda_k\norm{F(y_{k-1})}
+ \le\Bigl(\sum_{k=2}^K\lambda_k\Lambda_{k-1}\norm{F(y_{k-1})}^2\Bigr)^{1/2}
+ \Bigl(\sum_{k=2}^K\frac{\lambda_k}{\Lambda_{k-1}}\Bigr)^{1/2}
+ \le6R\sqrt{\frac52\log\frac{\Lambda_K}{\lambda_1}},\\
+ &\sum_{k=2}^K\frac{\lambda_k}{\Lambda_{k-1}}\norm{u_{k-1}-y_{k-1}}
+ \le\Bigl(\frac{14}3\cdot\frac{37}3R^2\Bigr)^{1/2}
+ \Bigl(\frac52\log\frac{\Lambda_K}{\lambda_1}\Bigr)^{1/2}
+ \le12R\sqrt{\log\frac{\Lambda_K}{\lambda_1}}.
+\end{align*}
+Пусть $N_A$ --- число итераций $k\ge2$ с
+$\lambda_k=1/(6(L_0+L_1B_k))$. Тогда
+\begin{align*}
+ N_A&\le6\sum_{k=2}^K\lambda_k(L_0+L_1B_k)\\
+ &\le6L_0\Lambda_K+6L_1R\Bigl(6\sqrt{\tfrac52}+\frac32\cdot12\Bigr)
+ \sqrt{\log\frac{\Lambda_K}{\lambda_1}}
+ \le6L_0\Lambda_K+165L_1R\sqrt{\log\frac{\Lambda_K}{\lambda_1}},
+\end{align*}
+поскольку $6\sqrt{5/2}<19/2$.
+На каждой из остальных $K-1-N_A$ итераций шаг увеличивается в четыре раза,
+а на итерациях первого типа уменьшается не более чем в четыре раза. Поэтому
+\[
+ (K-1-N_A)\log4-N_A\log4\le\log\frac{\lambda_K}{\lambda_1}
+ \le\log\frac{\Lambda_K}{\lambda_1},
+\]
+откуда
+\[
+ K\le1+2N_A+\frac1{\log4}\log\frac{\Lambda_K}{\lambda_1}.
+\]
+\item \emph{Остановка.} Пока $\Lambda_{K-1}<3R/\varepsilon$, имеем
+\begin{gather*}
+ \Lambda_K<\frac{3R}\varepsilon+\frac1{6L_0},\\
+ \log\frac{\Lambda_K}{\lambda_1}\le\mathcal H.
+\end{gather*}
+Подстановка даёт
+\[
+ K\le1+2\Bigl(\frac{18L_0R}\varepsilon+1+165L_1R\sqrt{\mathcal H}\Bigr)+\frac{\mathcal H}{\log4}
+ \le3+\frac{36L_0R}\varepsilon+330L_1R\sqrt{\mathcal H}+\mathcal H.
+\]
+Бесконечное число итераций с $\Lambda_K<3R/\varepsilon$ противоречило бы
+этой оценке. При $\Lambda_K\ge3R/\varepsilon$ лемма~\ref{lem:energies}
+гарантирует остановку.
+\item \emph{Положение точки.} По неравенству
+$(x+y)^2\le\frac65x^2+6y^2$ и лемме~\ref{lem:energies}
+\[
+ \norm{y_K-z^\ast}^2
+ \le\frac65\left(\norm{y_K-u_K}^2+5\norm{u_K-z^\ast}^2\right)
+ \le\frac{74}5R^2<16R^2.\qedhere
+\]
+\end{itemize}
+\end{proof}
+
+\subsection{Итоговая оценка}
+
+\begin{proof}[Доказательство теоремы~\ref{thm:upper}\proofup{thm:upper}]
+Если \method{ABSEIL} выдаёт точку $s$ без запуска \method{BELAY}, то она
+удовлетворяет $\norm{F(s)}\le\varepsilon$ и $\norm{s-z^\ast}\le R$
+по~\eqref{eq:stage-one}, а значит $\norm{s-z_0}\le2R$. Иначе выдаётся точка
+$y_K$ второго этапа, и по предложению~\ref{prop:adaptive}
+и~\eqref{eq:stage-one}
+$\norm{y_K-z_0}\le\norm{y_K-z^\ast}+\norm{z^\ast-z_0}<4R+R=5R$.
+Оценим число обращений к оракулу. Первый этап делает $J$ шагов, второй ---
+$K$ итераций, всего обращений не больше $1+J+2K$.
+\begin{itemize}
+\item \emph{Случай $L_1R<1$.} Тогда $J=0$, $s=z_0$ и по
+лемме~\ref{lem:gronwall}(б)
+$L_1\norm{F(z_0)}\le L_0(e^{L_1R}-1)\le2L_0$. Поэтому
+$\mathcal H\le\log(3+54L_0R/\varepsilon)$ и
+\[
+ K\le3+\frac{36L_0R}\varepsilon+330\sqrt{\mathcal H}+\mathcal H
+ \lesssim1+\frac{L_0R}\varepsilon.
+\]
+\item \emph{Случай $L_1R\ge1$.} По лемме~\ref{lem:long-step}
+$J\le4(L_1R)^{6/5}$. По~\eqref{eq:stage-one}
+$L_0+L_1\norm{F(s)}\le L_0\bigl(1+4L_1Re^{(L_1R)^{2/5}}\bigr)$, поэтому
+\[
+ \mathcal H\le\log\Bigl(1+\frac{18L_0R}\varepsilon\Bigr)+\log(1+4L_1R)+(L_1R)^{2/5}.
+\]
+Используя $\sqrt{x+y+z}\le\sqrt x+\sqrt y+\sqrt z$ и неравенство
+\[
+ \log\Bigl(1+\frac{18L_0R}\varepsilon\Bigr)
+ \le\log19+\log_+\frac{L_0R}\varepsilon
+ \le\log19+\log(L_1R)+\frac{L_0R}{\varepsilon L_1R},
+\]
+которое следует из $\log x\le x$ при $x=L_0R/(\varepsilon L_1R)$,
+получаем
+\begin{align*}
+ L_1R\sqrt{\mathcal H}
+ &\le L_1R\sqrt{\log19+\log(L_1R)}+\sqrt{\frac{L_0R}\varepsilon L_1R}
+ +L_1R\sqrt{\log(1+4L_1R)}+(L_1R)^{6/5}\\
+ &\by{\lesssim}{(\mathrm a)}\frac{L_0R}\varepsilon+(L_1R)^{6/5},
+\end{align*}
+где (а) --- неравенства $\sqrt{xy}\le(x+y)/2$, $\log(1+4x)\lesssim x^{2/5}$
+при $x\ge1$. Аналогично
+$\mathcal H\lesssim1+L_0R/\varepsilon+(L_1R)^{2/5}$. Поэтому
+\[
+ 1+J+2K\lesssim1+\frac{L_0R}\varepsilon+(L_1R)^{6/5}.
+\]
+\end{itemize}
+Наконец, при $\varepsilon=\eta/(6R)$ имеем $L_0R/\varepsilon=6L_0R^2/\eta$, а по
+лемме~\ref{lem:gap-norm}
+\[
+ \Gap_R(\hat z)\le\bigl(\norm{\hat z-z_0}+R\bigr)\norm{F(\hat z)}\le6R\cdot\frac\eta{6R}=\eta.\qedhere
+\]
+\end{proof}

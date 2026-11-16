@@ -1,0 +1,77 @@
+\section{Ограниченное множество}\label{app:constraints}
+
+\subsection{Связь критериев}
+
+Проекционные методы контролируют невязку
+$r_\gamma(z)=\norm{z-P_Z(z-\gamma F(z))}/\gamma$, а естественной мерой
+неоптимальности служит касательная невязка
+$r_{\rm tan}(z)=\dist\bigl(0,F(z)+N_Z(z)\bigr)$.
+
+\begin{lemma}[зазоры и невязки]\label{lem:residuals}
+Пусть $Z$ --- выпуклый компакт диаметра $D$, $z\in Z$, $\gamma>0$ и
+$p=P_Z(z-\gamma F(z))$. Тогда
+\begin{gather*}
+ r_\gamma(z)\le r_{\rm tan}(z),\\
+ \Gap^{\rm S}_Z(z)\le D\,r_{\rm tan}(z),\\
+ \gamma\,r_\gamma(z)^2\le\Gap^{\rm S}_Z(z).
+\end{gather*}
+Если $F$ липшицев на $[z,p]$ с постоянной $L_{zp}$, то
+$\xi_p=(z-p)/\gamma-F(z)\in N_Z(p)$ и
+$\norm{F(p)+\xi_p}\le(1+\gamma L_{zp})\,r_\gamma(z)$.
+\end{lemma}
+
+\begin{proof}
+Пусть $\xi\in N_Z(z)$. Тогда $P_Z(z+\gamma\xi)=z$, и по нерастяжимости
+проекции
+\[
+ \gamma r_\gamma(z)=\norm{P_Z(z+\gamma\xi)-P_Z(z-\gamma F(z))}\le\gamma\norm{F(z)+\xi}.
+\]
+Для $u\in Z$ имеем $\ip\xi{z-u}\ge0$, поэтому
+$\ip{F(z)}{z-u}\le\ip{F(z)+\xi}{z-u}\le D\norm{F(z)+\xi}$. Минимизируя по $\xi$,
+получаем первые два неравенства. Неравенство для проекции в точке $u=z$ даёт
+$\ip{z-\gamma F(z)-p}{z-p}\le0$, то есть
+$\gamma\Gap^{\rm S}_Z(z)\ge\gamma\ip{F(z)}{z-p}\ge\norm{z-p}^2$.
+Наконец, $\xi_p\in N_Z(p)$ по определению проекции, и
+\[
+ \norm{F(p)+\xi_p}\le\norm{F(p)-F(z)}+\frac{\norm{z-p}}\gamma
+ \le(L_{zp}+1/\gamma)\norm{z-p}.\qedhere
+\]
+\end{proof}
+
+Обратное неравенство $r_{\rm tan}(z)\lesssim r_\gamma(z)$ неверно: для
+$Z=[0,1]$, $F\equiv1$ и $0<z<\gamma$ имеем $r_{\rm tan}(z)=1$ и
+$r_\gamma(z)=z/\gamma$. Последнее утверждение леммы относится к точке $p$,
+а не к $z$.
+
+\subsection{Проверка примера на ограниченном множестве}
+\label{app:constraints-lower}
+\begin{proof}[Доказательство теоремы~\ref{thm:constrained-impossible}\proofup{thm:constrained-impossible}]
+Пусть $\Gamma\ge72\eta/D^2$, $\kappa=\Gamma D^2/(72\eta)$, $A=A^\top$ со спектром в $[-\kappa,-1]\cup[1,\kappa]$. Обозначим $a=72\eta/D^2$, $s=Db/(12\norm b)$ и $x^*=A^{-1}s$.
+Множество $Z=B(0,D/3)\times[0,D/3]\times B(0,D/3)$ имеет диаметр
+$\sqrt{(2D/3)^2+(D/3)^2+(2D/3)^2}=D$.
+
+Оператор $F(x,t,y)=(aAy,\Gamma/L_1,a(s-Ax))$ монотонен: его линейная часть кососимметрична. Во всём пространстве $\norm{DF}=a\norm A\le\Gamma\le L_1\norm F\le L_0+L_1\norm F$.
+Норма $x^*$ не больше $D/12$. Для точки $z^*=(x^*,0,0)$ получаем $F(z^*)=(0,\Gamma/L_1,0)$ и $\ip{F(z^*)}{z-z^*}=\Gamma t/L_1\ge0$ при всех $z\in Z$.
+
+Для кососимметричной линейной части $\ip{F(u)}{z-u}=\ip{F(z)}{z-u}$. Значит, зазор Минти совпадает с сильным зазором. По произведению шаров и отрезка супремум вычисляется покоординатно:
+\begin{align*}
+\Gap_Z^{\rm M}(x,t,y)
+&=a\ip{Ax^*}y+\Gamma t/L_1
++\frac{aD}{3}\norm{Ay}+\frac{aD}{3}\norm{Ax-s}\\
+&\ge\frac{aD}{3}\norm{Ax-s}=\frac{24\eta}{D}\norm{Ax-s}.
+\end{align*}
+В последней строке использованы $t\ge0$ и
+$\ip{Ax^*}y=\ip{x^*}{Ay}\ge-(D/12)\norm{Ay}$: отрицательный член поглощается положительным $D\norm{Ay}/3$.
+Из зазора $\le\eta$ следует $\norm{Ax-s}\le D/24$, а значит,
+\[
+\left\|A\frac{12\norm b}{D}x-b\right\|
+\le\frac{12\norm b}{D}\frac D{24}=\frac{\norm b}{2}.
+\]
+Два умножения на $A$ моделируют один запрос. Поэтому $1+2T\gtrsim\kappa$.
+
+Чтобы убрать единицу для ограниченных $\kappa$, возьмём в той же размерности $A=I$ и $b=\pm e_1$. Успешный ответ требует соответственно $\norm{x\mp(D/12)e_1}\le D/24$. Эти два шара не пересекаются. До первого запроса алгоритм не различает экземпляры. Если вероятность сделать хотя бы один запрос равна $p$, средняя вероятность успеха на двух экземплярах не больше $p+(1-p)/2$. Успех $\ge2/3$ требует $p\ge1/3$, значит $T\ge1/3$. Вместе с большой-$\kappa$ оценкой это даёт
+$T\gtrsim\kappa=\Theta(\Gamma D^2/\eta)$ для всех $\kappa\ge1$.
+
+Точная проекция на $Z$ не помогает извлечь сведения об $A,b$: геометрия $Z$ от них не зависит. Поскольку $\Gamma$ произвольно велико, сложность класса без контроля нормы в решении бесконечна.
+
+\end{proof}

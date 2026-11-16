@@ -1,0 +1,374 @@
+\section{Доказательства нижних оценок}\label{app:lower}
+
+Доказательства следуют порядку построения в разделе~\ref{sec:lower}: кривизна и обращение, раскрытие по одной координате, радиус, сглаживание и опорная точка, скрытие координат, затем линейное слагаемое. Ниже $f=Q+I_K$, $s=\one^\top v$ и $r=\norm v$.
+
+\subsection{Кривизна Q и свойства обратного оператора}
+\label{app:lower-chain}\label{app:lower-inverse}
+Оценки~\eqref{eq:chain-bounds} и неравенства $\vartheta\le A$, $\gamma v_i+(Bv)_i\le C$ из подраздела~\ref{sec:lower-face} проверяются так.
+\begin{itemize}
+\item \emph{Формула градиента.} Для $v\ne0$ производная первого слагаемого $Q$ по каждой координате равна $2\log(1+\ell_1s/\ell_0)/\ell_1$. Для второго слагаемого из $\partial_i r=v_i/r$ и $\partial_i s=1$ получаем
+\[
+\partial_i\left[r\log\frac{\sqrt n r}{s}\right]
+=\frac{v_i}{r}\left(1+\log\frac{\sqrt n r}{s}\right)-\frac rs,
+\]
+что даёт~\eqref{eq:perspective-gradient}.
+\item \emph{Оценки $\vartheta$ и $\gamma$.} На $K$ выполнены $r\le s\le G_1$ и $1\le\sqrt n r/s\le\sqrt n$. Поэтому первый член $\vartheta$ не больше $2\log(1+\ell_1G_1/\ell_0)/\ell_1=A$, а второй неположителен. Кроме того, $0\le\gamma v_i\le\gamma r\le4\log(e\sqrt n)/\ell_1$, откуда следует~\eqref{eq:chain-bounds}.
+\item \emph{Оценка $Bv$.} Имеем $|(Bv)_i|\le5\sqrt m\log(e\sqrt n)/\ell_1$.
+Последняя оценка следует из того, что сумма координат $v$, относящихся к одному
+блоку, не превосходит веса этого блока: $\sum_{\bl(k)=\bl(i)}v_k\le G_i$.
+Вместе с предыдущим пунктом это даёт $\gamma v_i+(Bv)_i\le C$.
+\end{itemize}
+
+\begin{proof}[Доказательство леммы~\ref{lem:curvature}\proofup{lem:curvature}]
+\leavevmode
+\begin{itemize}
+\item \emph{Гессиан второй части.} Пусть $p=v/s$, $\alpha=\one^\top\xi$ и $\xi_\perp=\xi-p\alpha$. Тогда $\one^\top p=1$, $\norm p\le1$ и $\xi=p\alpha+\xi_\perp$. Вторая часть $Q$ равна $s\,a(p)$, где $a(p)=4\norm p\log(\sqrt n\norm p)/\ell_1$. Для радиальной функции $a(p)=b(\norm p)$ при $r_p=\norm p$ имеем
+\[
+\nabla^2a(p)=\frac{b'(r_p)}{r_p}\left(I-\frac{pp^\top}{r_p^2}\right)
++b''(r_p)\frac{pp^\top}{r_p^2}.
+\]
+Здесь $b'(r_p)=4(1+\log(\sqrt n r_p))/\ell_1$ и $b''(r_p)=4/(\ell_1r_p)$, поэтому
+\[
+\nabla^2a(p)=\frac4{\ell_1r_p}\left[I+\log(\sqrt n r_p)
+\left(I-\frac{pp^\top}{r_p^2}\right)\right]\succeq\frac4{\ell_1r_p}I.
+\]
+Неравенство верно, поскольку логарифм неотрицателен, а матрица в скобках после него есть ортогональный проектор.
+\item \emph{Вторая производная вдоль прямой.} Пусть $v(t)=v+t\xi$, $s(t)=s+t\alpha$ и $p(t)=v(t)/s(t)$. Тогда $p'(0)=\xi_\perp/s$ и $p''(0)=-2\alpha\xi_\perp/s^2$. Вторая производная $s(t)a(p(t))$ в нуле равна
+\[
+2\alpha\ip{\nabla a}{p'}+s\ip{\nabla^2a\,p'}{p'}+s\ip{\nabla a}{p''}
+=\frac1s\ip{\nabla^2a\,\xi_\perp}{\xi_\perp},
+\]
+так как первое и третье слагаемые сокращаются. Значит,
+\[
+D^2Q(v)[\xi,\xi]\ge
+\frac{2\alpha^2}{\ell_0+\ell_1s}+\frac{4\norm{\xi_\perp}^2}{\ell_1\norm v}.
+\]
+\item \emph{Нижняя оценка кривизны.} Пусть $D_v=\ell_0+\ell_1s\norm p$. Так как $0\le\norm p\le1$,
+\[
+D_v-\norm p^2(\ell_0+\ell_1s)
+=\ell_0(1-\norm p^2)+\ell_1s(\norm p-\norm p^2)\ge0.
+\]
+Кроме того, $4/(\ell_1\norm v)\ge2/D_v$. Поэтому
+\[
+D^2Q(v)[\xi,\xi]\ge
+\frac{2\norm p^2\alpha^2+2\norm{\xi_\perp}^2}{D_v}
+\by{\ge}{(\mathrm a)}\frac{\norm\xi^2}{\ell_0+\ell_1\norm v},
+\]
+где (а) --- неравенство $\norm{a+b}^2\le2\norm a^2+2\norm b^2$.
+\item \emph{Обобщённая сильная монотонность.} Запись $a\in\partial f(v)$ означает $f(w)\ge f(v)+\ip a{w-v}$ для всех $w$. Функция $Q$ выпукла по доказанной оценке гессиана. Она неотрицательна и непрерывна в нуле: первое слагаемое есть $O(s^2)$, второе не больше $4\norm v\log\sqrt n/\ell_1$. Для $v,v'\in K$ положим $V=\max\{\norm v,\norm{v'}\}$. На отрезке между ними норма не больше $V$, так что интегрирование кривизны даёт сильное неравенство выпуклости с коэффициентом $1/(\ell_0+\ell_1V)$. В граничной точке используется односторонняя производная, в нуле --- непрерывное продолжение вдоль отрезка. Для любых $a\in\partial f(v)$ и $a'\in\partial f(v')$ получаем
+\begin{align*}
+f(v')&\ge f(v)+\ip a{v'-v}+\frac{\norm{v-v'}^2}{2(\ell_0+\ell_1V)},\\
+f(v)&\ge f(v')+\ip{a'}{v-v'}+\frac{\norm{v-v'}^2}{2(\ell_0+\ell_1V)}.
+\end{align*}
+Складывая, получаем
+\begin{equation}\label{eq:inverse-strong}
+\ip{a-a'}{v-v'}\ge\frac{\norm{v-v'}^2}{\ell_0+\ell_1V}.
+\end{equation}
+\item \emph{Существование решения.} Введём
+\[
+\operatorname{prox}_f(x)=\arg\min_{w\in K}\{Q(w)+\tfrac12\norm{w-x}^2\}.
+\]
+Минимум существует по компактности и единственен из-за строго выпуклого квадрата. Из условия минимума $x-\operatorname{prox}_f(x)\in\partial f(\operatorname{prox}_f(x))$ и монотонности субдифференциала следует нерастягиваемость, а значит, непрерывность этого отображения. По Брауэру непрерывное отображение $v\mapsto\operatorname{prox}_f(v-Bv+u+\sigma)$ из $K$ в себя имеет неподвижную точку. Это в точности решение~\eqref{eq:inverse-relation}.
+\item \emph{Единственность, монотонность и липшицевость.} Для решений $v,v'$ при запросах $u,u'$ подставим в~\eqref{eq:inverse-strong} $a=u+\sigma-Bv$ и $a'=u'+\sigma-Bv'$. Кососимметричность убирает $B$:
+\[
+\ip{u-u'}{v-v'}\ge\frac{\norm{v-v'}^2}{\ell_0+\ell_1V}.
+\]
+При $u=u'$ получаем $v=v'$, то есть единственность. Для разных запросов это монотонность $\Phi$. По неравенству Коши--Буняковского также
+\[
+\norm{\Phi(u)-\Phi(u')}\le
+\bigl(\ell_0+\ell_1\max\{\norm{\Phi(u)},\norm{\Phi(u')}\}\bigr)\norm{u-u'}.
+\]
+Максимум на концах не больше супремума на отрезке, поэтому выполнено условие~\eqref{eq:smooth}. Наконец, $\norm\Phi\le G_1$ и $\Phi(-\sigma)=0$, поскольку $0\in\partial f(0)$.
+\end{itemize}
+\end{proof}
+
+\subsubsection{Условия ККТ из геометрии симплекса}
+В точке $v\ne0$ имеем $\partial f(v)=\nabla Q(v)+N_K(v)$. Пусть $y\in N_K(v)$. Максимум линейной функции $\ip yw$ на $K$ равен
+$\zeta=\max\{0,G_1y_1,\ldots,G_ny_n\}$, поскольку достаточно проверить вершины. В точке $v$ он достигается. Положим $\lambda_i=\zeta/G_i-y_i\ge0$. Тогда
+\[
+\zeta=\ip yv=\zeta\sum_i v_i/G_i-\sum_i\lambda_i v_i,
+\]
+откуда $\zeta(1-\sum_i v_i/G_i)+\sum_i\lambda_i v_i=0$. Все слагаемые неотрицательны, значит каждое равно нулю. Получаем $y_i=\zeta/G_i-\lambda_i$, $\lambda_iv_i=0$ и условие дополняющей нежёсткости. Подстановка во включение~\eqref{eq:inverse-relation} с учётом~\eqref{eq:perspective-gradient} даёт условия ККТ: для некоторого $\zeta\ge0$
+\begin{equation}\label{eq:kkt}
+u_i+\sigma_i-\vartheta-\gamma v_i-(Bv)_i-\zeta/G_i
+\begin{cases}=0,&v_i>0,\\\le0,&v_i=0,
+\end{cases}
+\end{equation}
+и $\zeta(1-\sum_iv_i/G_i)=0$. Если $\zeta>0$, ответ лежит на внешней грани.
+
+\subsection{Раскрытие по одной координате}
+\label{app:lower-reveal}
+\begin{proof}[Доказательство леммы~\ref{lem:chain}\proofup{lem:chain}]
+\leavevmode
+\begin{itemize}
+\item \emph{Пункт (а).} Пусть $|u_n|\le\delta$ и $v=\Phi(u)$. Ответ $v=0$ невозможен. Иначе по определению субградиента вдоль $te_n$
+\[
+A+2C-\delta\le u_n+\sigma_n\le\lim_{t\downarrow0}\frac{Q(te_n)}t
+=\frac4{\ell_1}\log\sqrt n<C,
+\]
+что противоречит $A\ge0$ и $C>\delta$. Если $\zeta=0$, то условие~\eqref{eq:kkt} для координаты $n$ даёт
+\[
+A+2C-\delta\le u_n+\sigma_n
+\le\vartheta+\gamma v_n+(Bv)_n
+\by{\le}{(\mathrm a)}A+C,
+\]
+где (а) --- оценки подраздела~\ref{sec:lower-face}. Это противоречит $C>\delta$. Значит, $\zeta>0$, ответ лежит на внешней грани и по лемме~\ref{lem:face} $\norm{\Phi(u)}\ge G_n/\sqrt n$.
+\item \emph{Пункт (б), скачок внутри блока.} Пусть $|u_i|\le\delta$ при $i\ge j$ и $l$ --- последняя ненулевая координата $v=\Phi(u)$. Предположим, что $l>j$. По пункту (а) ответ лежит на внешней грани. Пусть сначала в блоке координаты $l$ перед ней есть координата $t\ge j$, и $\beta=5\sqrt m\log(e\sqrt n)/(\ell_1G_l)$. Вычтем условие~\eqref{eq:kkt} для $t$ из равенства для $l$. Члены $\zeta/G_i$ сокращаются, так как $G_t=G_l$. Получаем
+\begin{align*}
+-2\delta
+&\by{\ge}{(\mathrm a)}(u_l+\sigma_l)-(u_t+\sigma_t)
+\ge\gamma(v_l-v_t)+(Bv)_l-(Bv)_t\\
+&\by{=}{(\mathrm б)}(\gamma+\beta)v_l+(\beta-\gamma)v_t+2\beta\sum_{t<i<l}v_i
+\by{\ge}{(\mathrm в)}0,
+\end{align*}
+где (а) --- неравенства $\sigma_t-\sigma_l\ge4\delta$ и $|u_t|,|u_l|\le\delta$, (б) --- устройство знаков $B$, при котором члены до $t$ и после $l$ сокращаются, (в) --- неравенство $\gamma\le\beta$. Последнее следует из~\eqref{eq:chain-bounds} и оценки
+\[
+1=\sum_{i\le l}\frac{v_i}{G_i}\le\norm v\Bigl(\sum_{i\le l}G_i^{-2}\Bigr)^{1/2}
+\le\norm v\frac{\sqrt m}{G_l\sqrt{1-e^{-2}}}.
+\]
+Такое невозможно.
+\item \emph{Пункт (б), переход в другой блок.} Иначе $l$ --- первая координата блока, следующего после блока $j$ или дальше. После $l$ ответ нулевой, поэтому $(Bv)_l=0$. Пусть $r=G_l/G_j\le1/e$. Условия~\eqref{eq:kkt} для $j$ и $l$ дают $\zeta\ge G_j(A+C-\delta-\vartheta)$ и $\zeta\le G_l\bigl(A+2C+4(m-1)\delta+\delta-\vartheta\bigr)$. Сравнивая эти оценки и деля на $G_j$, получаем
+\begin{align*}
+0&\ge(1-r)(A-\vartheta)+(1-2r)C-4r(m-1)\delta-(1+r)\delta\\
+&\by{\ge}{(\mathrm a)}\frac1{\ell_1}\Bigl[\Bigl(1-\frac2e\Bigr)(5\sqrt m+4)-\frac{\sqrt m}e-\frac12\Bigr]
+\by{>}{(\mathrm б)}0,
+\end{align*}
+где (а) --- неравенства $\vartheta\le A$, $r\le1/e$, $\log(e\sqrt n)\ge1$ и определение $\delta$, (б) --- равенство выражения в скобках числу $(5-11/e)\sqrt m+7/2-8/e>0$. Противоречие.
+\item \emph{Зависимость от префикса.} Значит, $l\le j$. Оставшиеся координаты ответа решают то же включение на первых $j$ координатах, где решение единственно. Поэтому они зависят только от $u_1,\ldots,u_j$. При $j=1$ остаётся только первая координата, а равенство внешней грани даёт $\Phi(u)=G_1e_1$.
+\end{itemize}
+\end{proof}
+
+\subsection{Точный выбор длины и контроль радиуса}
+\label{app:lower-radius}
+\proofdown{lem:radius}
+\begin{lemma}[длина цепочки и радиус]\label{lem:radius}
+Пусть $h\ge2$ --- целое, $m=h^2$, $H=\lceil h\log(4h)\rceil$ и $n=mH$. Тогда
+\begin{equation}\label{eq:chain-radius}
+ \max\bigl\{\norm\sigma,\norm w\bigr\}\le\frac{128}{\ell_1}h^{5/2}\log^{3/2}(4h)
+\end{equation}
+и $h^3\log(4h)\le n\le2h^3\log(4h)$.
+\end{lemma}
+
+\begin{proof}[Доказательство леммы~\ref{lem:radius}\proofup{lem:radius}]
+Пусть $\lambda=\log(4h)$.
+\begin{itemize}
+\item \emph{Длина цепочки и логарифмы.} Имеем $h^3\lambda\le n\le2h^3\lambda$, $\log(n+1)\le6\lambda$ и $\log(e\sqrt n)\le3\lambda$. Последние оценки следуют, например, из $\lambda\le2h$ и $n\le4h^4$.
+\item \emph{Оценка сдвига.} Три части $\ell_1\sigma_i$ оцениваются отдельно:
+\begin{align*}
+2\log(1+n^3e^{H-1})&\le6\log(n+1)+2H\le22h\lambda,\\
+2(5h+4)\log(e\sqrt n)&\le44h\lambda,\\
+4\ell_1(m-\pos(i))\delta&\le h\le h\lambda.
+\end{align*}
+Поэтому $\ell_1\max_i\sigma_i\le67h\lambda$.
+\item \emph{Оценка опорной точки.} Для точки $w$ из леммы~\ref{lem:witness} при $i<n$ градиент в вершине не меньше $-4/\ell_1$, а член $G_n(Be_n)_i$ либо нулевой, либо равен $-5h\log(e\sqrt n)/\ell_1$. Все $w_i$ отрицательны, для $i=n$ это видно из явной формулы в доказательстве леммы~\ref{lem:witness}. Отсюда $\ell_1\max_i|w_i|\le67h\lambda+4+15h\lambda\le83h\lambda$.
+\item Умножая на $\sqrt n\le\sqrt2\,h^{3/2}\lambda^{1/2}$ и используя $83\sqrt2<128$, получаем
+\begin{equation}\label{eq:radius-detail}
+\max\{\norm\sigma,\norm w\}\le\frac{128}{\ell_1}h^{5/2}\lambda^{3/2}.
+\end{equation}
+\end{itemize}
+\end{proof}
+
+\subsubsection{Максимальный допустимый параметр и итоговый порядок}
+Теперь $\ell_0=L_0/4$, $\ell_1=L_1/2$, $x=L_1R$, а $h\ge256$ максимально при $2048h^{5/2}\lambda^{3/2}\le x$.
+\begin{itemize}
+\item \emph{Решение и опорная точка в шаре.} Из~\eqref{eq:radius-detail} получаем $\norm\sigma\le R/8$ и $\norm w\le R/8$.
+\item \emph{Нижние оценки $n$.} При переходе от $h$ к $h+1$ выражение $h^{5/2}\log^{3/2}(4h)$ увеличивается менее чем в $4$ раза, поэтому $x<8192h^{5/2}\lambda^{3/2}$. Значит,
+\[
+\frac{n^{5/2}}x>\frac{h^5\lambda}{8192}>4,
+\]
+\[
+\frac{n^3}{x^2}>\frac{h^4}{8192^2}>4.
+\]
+Обе строгие оценки верны при $h\ge256$.
+\item \emph{Порядок $n$.} Также $x^{6/5}=\Theta(h^3\lambda^{9/5})$ и $\log(2+x)=\Theta(\lambda)$, откуда $n=\Theta\bigl(x^{6/5}/\log^{4/5}(2+x)\bigr)$.
+\end{itemize}
+
+\subsubsection{Проверка параметров скрытия координат}
+Для нормы положим $q=L_0R/\varepsilon$, для зазора $q=L_0R^2/\eta$. Берём $\mu=L_0/[64(1+q+x)]$. После сглаживания постоянные равны $a_0=L_0/2$ и $a_1=L_1/2$.
+\begin{itemize}
+\item \emph{Условие леммы~\ref{lem:localization}.} Имеем $\mu\le a_0/(8(1+a_1R))$.
+\item \emph{Условия леммы~\ref{lem:hardness}.} Имеем $\mu\le L_0/(64q)$, то есть $\mu\le\varepsilon/(16R)$ для нормы и $\mu\le\eta/(16R^2)$ для зазора. Для нормы $M=G_1\ge G_n/\sqrt n>2\varepsilon$. Для зазора $G_n/\ell_1>4\eta$, так что в рассматриваемом режиме большого $x$ выполнено $M\ge G_n>2L_1\eta\ge\eta/R$.
+\item \emph{Решение.} Решение после сглаживания имеет норму не больше $R/8+R/16<R/4$.
+\end{itemize}
+
+\subsection{Сглаживание и опорная точка}
+\label{app:lower-smoothing}
+
+\begin{proof}[Доказательство леммы~\ref{lem:smoothing}\proofup{lem:smoothing}]
+\leavevmode
+\begin{itemize}
+\item \emph{Монотонность и ограниченность.} Свёртка $\Phi_\rho$ гладкая. Как среднее векторов из $K$ она лежит в $K$, поэтому её норма не больше $G_1$. Монотонность следует из
+\[
+\ip{\Phi_\rho(u)-\Phi_\rho(u')}{u-u'}
+=\int\ip{\Phi(u-y)-\Phi(u'-y)}{u-u'}k_\rho(y)dy\ge0.
+\]
+\item \emph{Решение.} Если $u\le-\sigma$ покоординатно, то $\ip{u+\sigma}v\le0\le Q(v)$ на $K$, значит $u+\sigma\in\partial f(0)$ и $\Phi(u)=0$. Для $u=-\sigma-\rho\one$ все $u-y$ на носителе ядра удовлетворяют этому условию. Поэтому $\Phi_\rho(u)=0$.
+\item \emph{Свойства цепочки.} При $|u_i|\le\theta=\delta/2$ для $i\ge j$ имеем $|u_i-y_i|\le\theta+\rho\le\delta$. Каждый ответ под интегралом имеет нулевой хвост после $j$, зависит только от префикса, а при малом $u_n$ лежит на внешней грани. Интегрирование сохраняет все три свойства.
+\item \emph{$(L_0,L_1)$-липшицевость.} Положим $K_{\mathrm{Lip}}=\ell_0+\ell_1G_1$. Исходный $\Phi$ глобально $K_{\mathrm{Lip}}$-липшицев, а почти всюду $\norm{D\Phi}\le\ell_0+\ell_1\norm\Phi$ по лемме~\ref{lem:class}. Для $y$ из носителя
+\[
+\norm{\Phi(u-y)-\Phi_\rho(u)}
+\le\int K_{\mathrm{Lip}}\norm{y-t}\,k_\rho(t)dt\le2K_{\mathrm{Lip}}\rho.
+\]
+Дифференцирование свёртки даёт
+\[
+\norm{D\Phi_\rho(u)}
+\le\ell_0+\ell_1\norm{\Phi_\rho(u)}+2\ell_1K_{\mathrm{Lip}}\rho
+\le2\ell_0+\ell_1\norm{\Phi_\rho(u)}.
+\]
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Доказательство леммы~\ref{lem:witness}\proofup{lem:witness}]
+\leavevmode
+\begin{itemize}
+\item \emph{Ответ в окрестности $w$.} В вершине $G_ne_n$ нормальный конус состоит из $y$, для которых $y_n\ge0$ и $y_iG_i\le y_nG_n$ при $i<n$. Это следует из сравнения значений линейной функции во всех вершинах. Пусть $r_w=G_n/[2\ell_1(G_1+G_n)]$ и $\norm\xi\le r_w$. Тогда $y=e_n/\ell_1+\xi$ принадлежит этому конусу, поскольку $y_n\ge1/\ell_1-r_w>0$ и $y_iG_i\le r_wG_1\le(1/\ell_1-r_w)G_n\le y_nG_n$.
+Следовательно, $\Phi(w+\xi)=G_ne_n$ во всём шаре. Так как $\rho\le r_w$, получаем $\Phi_\rho(w)=G_ne_n$.
+\item \emph{Последняя координата $w$.} Имеем
+\[
+\ell_1w_n=2\log\frac{1+n^3}{1+n^3e^{H-1}}+4\log\sqrt n+1
+-2(5\sqrt m+4)\log(e\sqrt n)\le-3,
+\]
+поскольку первый логарифм неположителен, а $4\log\sqrt n<4\log(e\sqrt n)$.
+При $|u_n|\le\delta$ поэтому $\ip{\Phi_\rho(w)}{u-w}=G_n(u_n-w_n)\ge G_n(3/\ell_1-\delta)\ge G_n/\ell_1$.
+\item Оценка $\norm w\le R/8$ при параметрах подраздела~\ref{sec:lower-assemble} получена в приложении~\ref{app:lower-radius}.
+\end{itemize}
+\end{proof}
+
+\subsection{Скрытие координат сохраняет класс и условие успеха}
+\label{app:lower-localization}
+
+\begin{proof}[Доказательство леммы~\ref{lem:localization}\proofup{lem:localization}]
+Обозначим исходные постоянные $(L_0,L_1)$-липшицевости через $a_0,a_1$. Поскольку $F$ ограничен, условие~\eqref{eq:smooth} делает его глобально липшицевым с постоянной $a_0+a_1M$. Производные ниже существуют почти всюду.
+\begin{itemize}
+\item \emph{Сильная монотонность.} Имеем $D\widetilde F=\chi DF+F\nabla\chi^\top+\mu I$. Монотонность $F$ даёт почти всюду $\ip{DF\xi}\xi\ge0$. Средний член имеет норму не больше $2M/L$, значит
+\[
+\ip{D\widetilde F\xi}\xi\ge(\mu-2M/L)\norm\xi^2\ge\tfrac\mu2\norm\xi^2.
+\]
+Интегрирование по почти всем параллельным отрезкам и предельный переход, как в лемме~\ref{lem:class}, дают $\mu/2$-сильную монотонность.
+\item \emph{Решение.} Нуль $z_\mu^*$ оператора $F+\mu I$ существует: отображение $z\mapsto-F(z)/\mu$ переводит шар радиуса $M/\mu$ в себя и имеет неподвижную точку по Брауэру. Он единственен по сильной монотонности. По монотонности исходного $F$
+\[
+0\le\ip{F(z_\mu^*)-F(z^*)}{z_\mu^*-z^*}
+=-\mu\ip{z_\mu^*}{z_\mu^*-z^*}.
+\]
+Отсюда $\norm{z_\mu^*}\le\norm{z^*}\le R<L$, поэтому $\chi=1$ в этой точке, и это также нуль $\widetilde F$.
+\item При $\norm z\le2R$ имеем $\widetilde F=F+\mu z$ и
+\[
+\norm{D\widetilde F}\le a_0+a_1\norm{\widetilde F}+\mu(1+2a_1R)
+\le\tfrac54a_0+a_1\norm{\widetilde F}.
+\]
+\item При $2R\le\norm z\le L$ монотонность относительно $z^*$ даёт $\ip{F(z)}z\ge\ip{F(z)}{z^*}\ge-R\norm{F(z)}$. Для $a=\norm{F(z)}$ и $b=\mu\norm z$ получаем $2\mu Ra\le ab$ и
+\begin{equation}\label{eq:noncancellation}
+\norm{F(z)+\mu z}^2\ge a^2+b^2-ab\ge(a+b)^2/4.
+\end{equation}
+Последнее неравенство эквивалентно $3(a-b)^2\ge0$. Поэтому $\norm F\le2\norm{\widetilde F}$ и $\norm{D\widetilde F}\le a_0+\mu+2a_1\norm{\widetilde F}$.
+\item При $L\le\norm z\le2L$ имеем $\norm{\widetilde F}\ge\mu\norm z-M\ge31M$ и
+\[
+\norm{D\widetilde F}\le a_0+a_1M+\frac{2M}L+\mu\le a_0+a_1M+\frac{3\mu}2.
+\]
+\item При $\norm z\ge2L$ имеем $D\widetilde F=\mu I$.
+\item Во всех четырёх случаях почти всюду $\norm{D\widetilde F}\le2a_0+2a_1\norm{\widetilde F}$. По лемме~\ref{lem:class} отсюда следует условие~\eqref{eq:smooth} с постоянными $2a_0,2a_1$. Если исходный $F\in C^2$, то и $\widetilde F\in C^2$: в окрестности нуля множитель $\chi$ постоянен, поэтому недифференцируемость нормы в нуле не мешает.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Доказательство леммы~\ref{lem:hardness}\proofup{lem:hardness}]
+\leavevmode
+\begin{itemize}
+\item \emph{Пункт (а).} Пусть $\mu\le\varepsilon/(16R)$, $M\ge\varepsilon$ и $\norm{\widetilde F(z)}\le\varepsilon$. При $L\le\norm z\le2L$ норма $\widetilde F$ не меньше $31M>\varepsilon$, а при $\norm z\ge2L$ не меньше $64M>\varepsilon$. Поэтому $\norm z<L$. Если $\norm z\le2R$, то $\norm{F(z)}\le\varepsilon+\mu\norm z\le\varepsilon+\varepsilon/8<2\varepsilon$. Если $2R\le\norm z<L$, то по~\eqref{eq:noncancellation} $\norm{F(z)}\le2\norm{\widetilde F(z)}\le2\varepsilon$.
+\item \emph{Пункт (б), оценка $\norm z$.} Пусть $\norm{z^*}\le R/4$, $\mu\le\eta/(16R^2)$, $M\ge\eta/R$ и $\Gap_R^{\widetilde F}(z)\le\eta$. Пусть $r=\norm{z-z_\mu^*}\ge R/2$ и $u=z_\mu^*+(R/2)(z-z_\mu^*)/r$. Тогда $\norm u\le3R/4$ и на нужном отрезке $\widetilde F=F+\mu I$. Поэтому
+\begin{align*}
+\eta&\ge\ip{\widetilde F(u)}{z-u}
+=\frac{r-R/2}{R/2}\ip{\widetilde F(u)-\widetilde F(z_\mu^*)}{u-z_\mu^*}\\
+&\ge\frac{r-R/2}{R/2}\,\mu R^2/4
+=\frac{\mu R}{2}(r-R/2).
+\end{align*}
+Значит, $r\le R/2+2\eta/(\mu R)$, и при $r<R/2$ эта оценка также верна. Отсюда
+\begin{equation}\label{eq:output-localization}
+\norm z\le3R/4+2\eta/(\mu R)
+\le3L/16+2M/\mu\le L/4.
+\end{equation}
+\item \emph{Пункт (б), оценка $\Gap^F_R(z)$.} В шаре радиуса $R$ выполнено $\widetilde F(u)=F(u)+\mu u$, так что
+\begin{align*}
+\Gap_R^F(z)&\le\Gap_R^{\widetilde F}(z)+\mu R\norm z+\mu R^2\\
+&\le\eta+\mu R\left(3R/4+2\eta/(\mu R)\right)+\mu R^2\\
+&=3\eta+\tfrac74\mu R^2<4\eta.
+\end{align*}
+\end{itemize}
+\end{proof}
+
+\subsection{Случайное вложение}
+\label{app:lower-hiding}
+\begin{proof}[Доказательство предложения~\ref{prop:random-hiding}\proofup{prop:random-hiding}]
+\leavevmode
+\begin{itemize}
+\item \emph{Принадлежность классу.} Обозначим $F_0(z)=U\Phi(U^\top z)$. Так как $U^\top U=I$, имеем $\norm{F_0(z)}=\norm{\Phi(U^\top z)}$, $\norm{U^\top(z-z')}\le\norm{z-z'}$ и
+\[
+\ip{F_0(z)-F_0(z')}{z-z'}=\ip{\Phi(U^\top z)-\Phi(U^\top z')}{U^\top z-U^\top z'}\ge0.
+\]
+Поэтому $F_0$ монотонен, удовлетворяет условию~\eqref{eq:smooth} с теми же постоянными, ограничен числом $M$ и имеет нуль $Uu^*$ нормы $\norm{u^*}\le R$. По лемме~\ref{lem:localization} оператор $F_U$ принадлежит $\mathcal P_d$ с постоянными $2L_0$, $2L_1$.
+\item \emph{Зазор при вложении.} Ограничивая точки в супремуме векторами вида $Uu$, получаем
+\[
+\Gap_R^{F_0}(z)\ge\sup_{\norm u\le R}\ip{U\Phi(u)}{z-Uu}
+=\Gap_R^\Phi(U^\top z).
+\]
+\item \emph{Идеальный процесс.} Зафиксируем случайность алгоритма. После $t$ раскрытий вспомогательный оракул знает только первые $t$ позиций. На запрос с $\norm z\ge2L$ он возвращает $\mu z$ без раскрытия координат. На запрос с $\norm z<2L$ он раскрывает $\pi(t+1)$ и возвращает $\chi(\norm z/L)U\Phi(\widetilde u)+\mu z$, где
+\[
+\widetilde u_i=
+\begin{cases}
+z_{\pi(i)},&i\le t,\\
+\operatorname{clip}_{[-\theta,\theta]}(z_{\pi(t+1)}),&i=t+1,\\
+0,&i>t+1,
+\end{cases}
+\]
+а $\operatorname{clip}_{[-\theta,\theta]}(a)=\max\{-\theta,\min\{a,\theta\}\}$. По условию~(а) вектор $\Phi(\widetilde u)$ имеет нулевой хвост после $t+1$, поэтому идеальный ответ зависит только от раскрытых позиций. Клипирование нужно, чтобы это было верно на любой истории, включая истории с большим значением новой координаты. Если же в запросе все нераскрытые координаты не больше $\theta$ по модулю, то по условию~(а) идеальный ответ совпадает с реальным.
+\item \emph{Вероятность угадывания.} У вектора $z$ с $\norm z<2L$ не больше $4L^2/\theta^2$ координат, превышающих $\theta$ по модулю: каждая такая координата даёт в $\norm z^2<4L^2$ вклад больше $\theta^2$. В идеальном процессе условно на прошлую историю нераскрытые позиции равномерны среди не меньше $d-n$ оставшихся. Поэтому для одной нераскрытой позиции
+\[
+\Pr\{|z_{\pi(i)}|>\theta\mid\text{идеальная история}\}
+\le\frac{4L^2}{(d-n)\theta^2}.
+\]
+Назовём угадыванием событие: среди первых $\min\{\tau,N\}$ запросов идеального процесса и, при $\tau\le N$, выданной точки есть точка $z$ с $\norm z<2L$ и нераскрытой позицией $\pi(i)$, для которой $|z_{\pi(i)}|>\theta$. Выданную точку алгоритм мог не запрашивать, но она тоже может угадать скрытую координату. Суммируя по не более чем $n$ нераскрытым позициям и не более чем $N+1$ точкам, получаем
+\[
+p_{\rm bad}\le\frac{4(N+1)nL^2}{(d-n)\theta^2}\le\frac1{12}.
+\]
+Условие ставится на идеальную историю, без дополнительного условия <<раньше угадываний не было>>. Иначе равномерность нераскрытых позиций могла бы нарушиться.
+\item \emph{Без угадывания успех невозможен.} Пусть угадывания не было и $\tau\le N$. Тогда реальные ответы совпадают с идеальными и раскрыто не больше $N<n$ позиций, так что позиция $\pi(n)$ не раскрыта. Если $\norm{\hat z}<2L$, то $|\hat z_{\pi(n)}|\le\theta$, и по условию~(б) $\norm{U\Phi(U^\top\hat z)}>2\varepsilon$. Если же успех означает малый зазор, то предыдущий пункт даёт $\Gap_R^{F_0}(\hat z)\ge\Gap_R^\Phi(U^\top\hat z)>4\eta$. В обоих случаях по лемме~\ref{lem:hardness} точка $\hat z$ не является успешным ответом. Если же $\norm{\hat z}\ge2L$, та же лемма исключает успех. Поэтому $\Pr\{\text{успех}\}\le\Pr\{\tau>N\}+p_{\rm bad}$.
+\item \emph{Число запросов.} Пусть $T=\sup_U\E\tau(F_U)$. После усреднения по $U$ и случайности алгоритма по неравенству Маркова
+\[
+\frac23\le\Pr\{\tau>N\}+p_{\rm bad}
+\le\frac{T}{N+1}+\frac1{12},
+\]
+откуда $T\ge7(N+1)/12$. Распределение вложения выбирается независимо от случайности алгоритма, поэтому найдётся фиксированная матрица $U$, на которой алгоритм делает в среднем не меньше $7(N+1)/12$ обращений к оракулу.
+\end{itemize}
+\end{proof}
+
+\subsection{Линейные системы: точность, вероятность и время в среднем}
+\label{app:lower-linear}
+\begin{proof}[Доказательство леммы~\ref{lem:linear-budget}\proofup{lem:linear-budget}]
+\leavevmode
+\begin{itemize}
+\item \emph{Внешний результат.} При $\kappa\ge2$ и достаточно большой размерности $d$ достижение относительной невязки $1/d$ с вероятностью $5/6$ для всех симметричных матриц со спектром в $[-\kappa,-1]\cup[1,\kappa]$ требует $\Omega(\kappa\log d)$ произвольных адаптивных умножений при жёстком бюджете. Это используемая форма теорем 2.6--2.8 \citet{derezinski2026}. Спектральный подкласс сохраняется в их доказательстве.
+\item \emph{Гарантированный успех.} Пусть решатель относительной невязки $1/2$ успешен с вероятностью $2/3$ и использует в среднем не больше $T$ умножений на любой системе. После каждого запуска проверим невязку дополнительным умножением и повторим независимый запуск при неудаче. Вероятность дойти до $j$-го запуска не больше $(1/3)^{j-1}$, поэтому средняя стоимость проверенного успеха не больше
+\[
+\sum_{j\ge1}(1/3)^{j-1}(T+1)=\tfrac32(T+1).
+\]
+Стоимость запуска может зависеть от его успеха: важно лишь, что событие дойти до него зависит от предыдущих запусков.
+\item \emph{Уточнение.} Начнём с $x=0$ и $r=b$. Решаем $Au=r$ проверенной процедурой и обновляем $x\leftarrow x+u$, $r\leftarrow r-Au$. Остаток уменьшается вдвое. После $\lceil\log_2d\rceil$ поправок относительная невязка не больше $1/d$, а средняя стоимость не больше $C(T+1)\log d$. Если $r=0$ раньше, останавливаемся.
+\item \emph{Жёсткий бюджет.} Оборвём всю процедуру после $\lceil6C(T+1)\log d\rceil$ умножений. По неравенству Маркова вероятность не успеть не больше $1/6$. Внешний результат даёт $C'(T+1)\log d\ge c\kappa\log d$, откуда $1+T\gtrsim\kappa$. При $1\le\kappa<2$ вывод следует из единицы. Размерность можно выбирать достаточно большой, поскольку сложность берётся равномерно по всем размерностям.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Доказательство предложения~\ref{prop:linear-lower}\proofup{prop:linear-lower}]
+\leavevmode
+\begin{itemize}
+\item \emph{Принадлежность классу.} Для сведений подраздела~\ref{sec:linear-lower} линейная часть оператора есть $S=a\begin{psmallmatrix}0&A\\-A&0\end{psmallmatrix}$. Так как $A=A^\top$, имеем $S^\top=-S$ и $\norm S=a\norm A$. Это проверяет монотонность и $(L_0,L_1)$-липшицевость. Два запроса к $A$ моделируют одно значение $F$.
+\item \emph{Оценка для нормы.} При $a=2\varepsilon/R$ и $s=R$ из $\norm{F(x,y)}\le\varepsilon$ следует $\norm{A(\norm b/R)x-b}\le\norm b/2$. Поэтому лемма~\ref{lem:linear-budget} даёт первую оценку предложения.
+\item \emph{Зазор аффинного оператора.} Для $F(z)=Sz+c$ с $S^\top=-S$ имеем $\ip{F(u)}{z-u}=\ip c z+\ip u{-Sz-c}$. Максимум по шару равен $\ip c z+R\norm{F(z)}$. Поскольку $\ip{Sz}z=0$ и $F(z)=S(z-z^*)$, имеем $\ip c z=\ip{F(z)}z=\ip{F(z)}{z^*}$. Если $\norm{z^*}\le R/4$, получаем $\Gap_R^F(z)\ge3R\norm{F(z)}/4$.
+\item \emph{Оценка для зазора.} При $a=16\eta/R^2$ и $s=R/4$ успешный ответ поэтому даёт
+\[
+\left\|A\frac{4\norm b}{R}x-b\right\|
+\le\frac{4\norm b}{R}\frac{\norm{F(x,y)}}a
+\le\frac{4\norm b}{R}\frac{4\eta}{3R}\frac{R^2}{16\eta}
+=\frac{\norm b}{3}.
+\]
+Для нормы и зазора применяем лемму~\ref{lem:linear-budget} к полученному решателю, тратящему в среднем не больше $2T$ умножений. Когда выбранное $\kappa<1$, отношения $L_0R/\varepsilon<2$ или $L_0R^2/\eta<16$ ограничены и покрываются единицей.
+\end{itemize}
+\end{proof}

@@ -1,0 +1,186 @@
+\section{Постановка задачи и основной результат}\label{sec:setting}
+
+Рассматривается оператор $F\colon\R^d\to\R^d$. Заданы числа $L_0,R>0$,
+$L_1\ge0$ и начальная точка $z_0\in\R^d$. Все общие предположения собраны ниже.
+
+\begin{assumption}[монотонность]\label{asm:monotone}
+Оператор $F$ непрерывен и $\ip{F(u)-F(v)}{u-v}\ge0$ при всех $u,v\in\R^d$.
+\end{assumption}
+
+\begin{assumption}[$(L_0,L_1)$-липшицевость]\label{asm:smooth}
+При всех $u,v\in\R^d$
+\begin{equation}\label{eq:smooth}
+ \norm{F(u)-F(v)}\le\Bigl(L_0+L_1\sup_{w\in[u,v]}\norm{F(w)}\Bigr)\norm{u-v}.
+\end{equation}
+\end{assumption}
+
+\begin{assumption}[точка решения]\label{asm:root}
+Существует точка $z^\ast$, для которой $F(z^\ast)=0$ и $\norm{z^\ast-z_0}\le R$.
+\end{assumption}
+
+Предположение~\ref{asm:root} выделяет класс разрешимых задач, и все оценки
+работы, верхние и нижние, относятся к этому классу. Без него задача может
+не иметь решения, как для постоянного оператора $F\equiv c\ne0$.
+
+Предположение~\ref{asm:smooth} --- это условие симметричной $(L_0,L_1)$-гладкости
+\citep[предположение~1.3]{gorbunov2024methods}, записанное для оператора вместо
+градиента. Для операторов его называют $(L_0,L_1)$-липшицевостью
+\citep{choudhury2025,greenberg2026}. Оно совпадает с условием $\alpha$-симметричной
+обобщённой гладкости из работы \citet{vankov2024} при $\alpha=1$.
+Неравенство~\eqref{eq:smooth} требуется во всём пространстве, поскольку
+метод может запрашивать оператор и вне шара $B(z_0,R)$. Не предполагается
+ни сильная монотонность оператора, ни то, что он является потенциальным,
+то есть градиентом некоторой функции. Следующая лемма показывает,
+что для непрерывно дифференцируемых операторов условие~\eqref{eq:smooth}
+равносильно оценке нормы якобиана $\norm{DF(z)}\le L_0+L_1\norm{F(z)}$,
+которой $(L_0,L_1)$-липшицевость оператора задана во введении.
+
+\proofdown{lem:class}
+\begin{lemma}[характеризация класса]\label{lem:class}
+\leavevmode
+\begin{enumerate}
+\item[(а)] Непрерывный оператор $F$ удовлетворяет~\eqref{eq:smooth} тогда
+и только тогда, когда для любых $x,v\in\R^d$ отображение $t\mapsto F(x+tv)$
+локально абсолютно непрерывно и при почти всех $t$
+\[
+ \Bigl\|\frac{d}{dt}F(x+tv)\Bigr\|\le\bigl(L_0+L_1\norm{F(x+tv)}\bigr)\norm v.
+\]
+\item[(б)] Если $F\in C^1(\R^d)$, то $F$ удовлетворяет~\eqref{eq:smooth} тогда
+и только тогда, когда $\norm{DF(z)}\le L_0+L_1\norm{F(z)}$ при всех $z\in\R^d$.
+\item[(в)] Если $F$ локально липшицев и $\norm{DF(z)}\le L_0+L_1\norm{F(z)}$
+при почти всех $z$, то $F$ удовлетворяет~\eqref{eq:smooth}.
+\end{enumerate}
+\end{lemma}
+
+Главное следствие условия~\eqref{eq:smooth} --- оценка скорости изменения
+оператора вдоль отрезка. Она заменяет липшицевость во всех доказательствах
+этой работы.
+
+\proofdown{lem:gronwall}
+\begin{lemma}[следствия леммы Гронуолла]\label{lem:gronwall}
+Пусть $F$ удовлетворяет~\eqref{eq:smooth}. Тогда для любых $u,v\in\R^d$
+\begin{align*}
+ \text{(а)}\quad L_0+L_1\norm{F(v)}&\le\bigl(L_0+L_1\norm{F(u)}\bigr)e^{L_1\norm{u-v}},\\
+ \text{(б)}\quad \norm{F(v)-F(u)}&\le\bigl(L_0+L_1\norm{F(u)}\bigr)\frac{e^{L_1\norm{u-v}}-1}{L_1}\\
+ &\le\bigl(L_0+L_1\norm{F(u)}\bigr)\norm{u-v}e^{L_1\norm{u-v}}.
+\end{align*}
+\end{lemma}
+
+При $L_1=0$ дробь $(e^{L_1\norm{u-v}}-1)/L_1$ в лемме~\ref{lem:gronwall}
+понимается как $\norm{u-v}$. Доказательство леммы использует условие~\eqref{eq:smooth}
+только на отрезке $[u,v]$: если отображение
+$t\mapsto F(u+t(v-u))$ абсолютно непрерывно на $[0,1]$ и оценка
+леммы~\ref{lem:class}(а) с некоторой постоянной $A>0$ вместо $L_0$ выполнена
+лишь для точек отрезка $[u,v]$, то (а) и (б) верны с $A$ вместо $L_0$.
+
+В частности, по предположению~\ref{asm:root} лемма~\ref{lem:gronwall}(б)
+при $u=z^\ast$ даёт $\norm{F(z_0)}\le(L_0/L_1)(e^{L_1R}-1)$. Эта оценка
+достигается: для выпуклой функции
+$f(z)=L_0L_1^{-2}\bigl(e^{L_1\norm z}-1-L_1\norm z\bigr)$ оператор
+$F=\nabla f$ удовлетворяет предположениям~\ref{asm:monotone}--\ref{asm:root}
+с $z^\ast=0$ \citep{rudomanov2026everest}, и
+$\norm{F(z)}=(L_0/L_1)(e^{L_1\norm z}-1)$.
+Таким образом, норма оператора в начальной точке может быть экспоненциально
+большой по $L_1R$.
+
+\paragraph{Модель оракула.}
+Алгоритму известны $L_0$, $L_1$, $R$, $z_0$ и требуемая точность. Информацию
+об операторе он получает только от оракула, который на запрос $z\in\R^d$
+возвращает точное значение $F(z)$. Запросы разрешены во всём пространстве.
+Точки запросов, момент остановки $\tau$ и выдаваемая точка $\hat z$ являются
+измеримыми функциями от полученных ответов оракула и случайных величин
+алгоритма. Сложность измеряется числом обращений к оракулу
+\citep[раздел~1.1]{nesterov2018lectures}. Слово <<рандомизированный>> относится
+к алгоритму: ответы оракула не содержат шума.
+
+\paragraph{Критерии точности.}
+Основной критерий --- норма оператора в выданной точке: $\norm{F(\hat z)}\le\varepsilon$.
+Для сравнения с теорией вариационных неравенств рассмотрим также зазор Минти
+\citep{minty1962}, вычисленный по шару $B(z_0,R)$:
+\begin{equation}\label{eq:gap}
+ \Gap_R(z)=\sup_{u\in B(z_0,R)}\ip{F(u)}{z-u}.
+\end{equation}
+Шар здесь задаёт только множество, по которому берётся супремум: запросы
+и выдаваемая точка могут лежать вне его. Поскольку $z^\ast\in B(z_0,R)$
+и $\ip{F(z^\ast)}{z-z^\ast}=0$, зазор неотрицателен. Супремум по всему
+пространству брать нельзя: для $F(z)=Sz$ с ненулевой кососимметричной
+матрицей $S$ имеем $\sup_{u\in\R^d}\ip{Su}{z-u}=\sup_{u\in\R^d}\ip{Su}z=+\infty$
+при $Sz\ne0$. Малая норма оператора влечёт малый $\Gap_R(z)$.
+
+\proofdown{lem:gap-norm}
+\begin{lemma}[зазор и норма оператора]\label{lem:gap-norm}
+При предположениях~\ref{asm:monotone} и~\ref{asm:root} для любой точки $z\in\R^d$
+выполнено $0\le\Gap_R(z)\le\bigl(\norm{z-z_0}+R\bigr)\norm{F(z)}$.
+\end{lemma}
+
+\paragraph{Оракульная сложность.}
+Через $\mathcal P_d$ обозначим множество операторов $F\colon\R^d\to\R^d$,
+удовлетворяющих предположениям~\ref{asm:monotone}--\ref{asm:root}.
+Пусть $\tau_{\mathsf M}(F)$ --- число обращений алгоритма $\mathsf M$ к оракулу
+на операторе $F$, а $\hat z_{\mathsf M}(F)$ --- выданная им точка.
+
+\begin{definition}[оракульная сложность]\label{def:complexity}
+Алгоритм называется допустимым, если для любых $d$ и $F\in\mathcal P_d$
+он почти наверное останавливается и
+\[
+ \Pr\bigl\{\norm{F(\hat z_{\mathsf M}(F))}\le\varepsilon\bigr\}\ge\frac23.
+\]
+Сложность алгоритма и минимаксная сложность определяются как
+\begin{equation}\label{eq:minimax}
+\begin{gathered}
+ \mathcal T(\mathsf M)=\sup_{d\ge1}\sup_{F\in\mathcal P_d}\E\tau_{\mathsf M}(F),
+ \\
+ \mathcal T^\ast(\varepsilon)=\inf_{\mathsf M\ \text{допустим}}\mathcal T(\mathsf M).
+\end{gathered}
+\end{equation}
+\end{definition}
+
+Через $\mathcal T^\ast_{\det}(\varepsilon)$ обозначим ту же величину, где
+инфимум берётся по детерминированным алгоритмам, для которых
+$\norm{F(\hat z_{\mathsf M}(F))}\le\varepsilon$ на каждом операторе.
+Величины $\mathcal T^\ast_{\Gap}(\eta)$ и $\mathcal T^\ast_{\Gap,\det}(\eta)$
+определяются так же с заменой условия $\norm{F(\hat z)}\le\varepsilon$
+на $\Gap_R(\hat z)\le\eta$.
+
+Очевидно, $\mathcal T^\ast\le\mathcal T^\ast_{\det}$. Класс $\mathcal P_d$
+инвариантен относительно сдвигов, поэтому в нижних оценках мы считаем $z_0=0$.
+
+\begin{theorem}[двусторонняя оценка сложности]\label{thm:main}
+Существуют абсолютные постоянные $c,C>0$, для которых при
+$L_0R/\varepsilon\ge1$
+\begin{equation}\label{eq:main}
+ c\Bigl(1+\frac{L_0R}{\varepsilon}+\frac{(L_1R)^{6/5}}{\log^{4/5}(2+L_1R)}\Bigr)
+ \le1+\mathcal T^\ast(\varepsilon)\le1+\mathcal T^\ast_{\det}(\varepsilon)
+ \le C\Bigl(1+\frac{L_0R}{\varepsilon}+(L_1R)^{6/5}\Bigr),
+\end{equation}
+а при $L_0R^2/\eta\ge1$
+\begin{equation}\label{eq:main-gap}
+ c\Bigl(1+\frac{L_0R^2}{\eta}+\frac{(L_1R)^{6/5}}{\log^{4/5}(2+L_1R)}\Bigr)
+ \le1+\mathcal T^\ast_{\Gap}(\eta)\le1+\mathcal T^\ast_{\Gap,\det}(\eta)
+ \le C\Bigl(1+\frac{L_0R^2}{\eta}+(L_1R)^{6/5}\Bigr).
+\end{equation}
+\end{theorem}
+
+Нижние оценки остаются верными на подклассе операторов из $C^2(\R^d)$.
+Верхние оценки доказаны в теореме~\ref{thm:upper}: их даёт метод \method{ABSEIL}
+(подраздел~\ref{sec:method}), который выдаёт точку из шара $B(z_0,5R)$
+и использует известные $L_0$, $L_1$, $R$. Слагаемое $L_0R/\varepsilon$ (соответственно $L_0R^2/\eta$)
+в нижних оценках получено в предложении~\ref{prop:linear-lower}, а нелинейное
+слагаемое --- в теореме~\ref{thm:nonlinear-lower}. Две нижние оценки
+объединяются неравенством $\max\{x,y\}\ge(x+y)/2$.
+
+Верхняя и нижняя оценки различаются лишь множителем $\log^{4/5}(2+L_1R)$
+при нелинейном слагаемом. В частности, если $L_0R/\varepsilon\ge(L_1R)^{6/5}$,
+то $1+\mathcal T^\ast$ и $1+\mathcal T^\ast_{\det}$ равны $\Theta(1+L_0R/\varepsilon)$,
+а при $L_1=0$ получается классическая оценка для липшицевых операторов.
+Условие $L_0R/\varepsilon\ge1$ существенно для нижней оценки: если, например,
+$(L_0/L_1)(e^{L_1R}-1)\le\varepsilon$, то по лемме~\ref{lem:gronwall} точка
+$z_0$ подходит без обращений к оракулу.
+
+Все три величины $L_0R/\varepsilon$, $L_0R^2/\eta$ и $L_1R$ безразмерны.
+Если $\widetilde F(x)=\gamma F(z_0+\beta x)$ при $\gamma,\beta>0$, то
+$\widetilde F$ удовлетворяет предположениям с параметрами
+$\gamma\beta L_0$, $\beta L_1$, $R/\beta$, а точности переходят в
+$\gamma\varepsilon$ и $\gamma\eta/\beta$. Поэтому сложность по норме
+оператора может зависеть только от $L_0R/\varepsilon$ и $L_1R$, а сложность
+по зазору --- только от $L_0R^2/\eta$ и $L_1R$.

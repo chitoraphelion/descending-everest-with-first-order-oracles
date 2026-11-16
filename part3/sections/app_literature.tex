@@ -1,0 +1,81 @@
+\clearpage
+\section{Сводная таблица известных оценок}\label{app:literature}
+% В узких колонках таблицы формулам разрешено переноситься.
+\relpenalty=500 \binoppenalty=700
+
+\begin{center}
+\footnotesize
+\captionof{table}{Монотонные операторы: число обращений к оракулу оператора.}
+\label{tab:literature}
+\renewcommand\arraystretch{1.25}\setlength\tabcolsep{4pt}
+% Ячейки выравниваются по середине высоты строки.
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
+\renewcommand\tabularxcolumn[1]{m{#1}}
+\begin{tabularx}{\linewidth}{@{}M{.27\linewidth}M{.13\linewidth}M{.19\linewidth}Y@{}}
+\toprule
+Метод и работа & Гладкость & Критерий & Оценка\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Липшицев оператор}}\\
+\method{Mirror-Prox}\textsuperscript{\dag}\newline\citet[предложение~2.2]{nemirovski2004}
+ & $L$ & зазор Минти среднего на~$Z$
+ & $\displaystyle O\Bigl(1+\frac{LD^2}{\eta}\Bigr)$\\
+Нижняя оценка\textsuperscript{\ddag}\newline\citet{nemirovsky1992}
+ & $L$, линейный & зазор Минти на шаре
+ & $\displaystyle \Omega\Bigl(\frac{LD^2}{\eta}\Bigr)$\\
+Итерации Халперна\newline\citet[теорема~2.10]{diakonikolas2020}
+ & $L$ & $\norm{F(\hat z)}\le\varepsilon$
+ & $\displaystyle O\Bigl(\frac{LR}{\varepsilon}\log\frac{LR}{\varepsilon}\Bigr)$\\
+\method{EAG}\textsuperscript{\S}\newline\citet[теоремы~1--3]{yoon2021}
+ & $L$ & $\norm{F(z_k)}\le\varepsilon$
+ & $\displaystyle O\Bigl(1+\frac{LR}{\varepsilon}\Bigr)$\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{$(L_0,L_1)$-липшицев оператор и острый рост}}\\
+\method{EG}, метод Попова\textsuperscript{\P}\newline\citet[теоремы~5.2, 5.3, 6.3]{vankov2024},\newline
+\method{PF-AEG}\textsuperscript{\P}\newline\citet[теоремы~3.4,~3.5]{chu2026}
+ & $\alpha$-sym.\ & $\dist^2(z_k,U^\ast)$
+ & линейная скорость при $p\le2$, $O\bigl(k^{-2/(p-2)}\bigr)$ при $p>2$\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{$(L_0,L_1)$-липшицев оператор без дополнительных условий}}\\
+\method{EG}\newline\citet[теорема~3.6]{choudhury2025},\newline
+\method{PolyakEG}\newline\citet[теорема~3.4]{yoon2026polyak},\newline
+\method{EG}, \method{PEG}\textsuperscript{\dag\dag}\newline\citet[теоремы~3.1, 3.2]{greenberg2026}
+ & sym.\ $(L_0,L_1)$ & $\min_{k\le K}\norm{F(x_k)}\le\varepsilon$
+ & $\displaystyle O\Bigl(1+\Bigl(\frac{L_0R}{\varepsilon}+L_1R\Bigr)^2\Bigr)$\\
+\method{MAEG}\textsuperscript{\ddag\ddag}\newline\citet{sun2026}
+ & непрерывный & $\norm{F(y_k)}\le\varepsilon$
+ & оценки через $L_0,L_1,R,\varepsilon$ нет\\
+LongTails\textsuperscript{\S\S}\newline\citet{tyurin2026longtails}
+ & sym.\ $(L_0,L_1)$ & $\norm{F(\hat z)}\le\varepsilon$
+ & $\displaystyle O\Bigl(1+\frac{L_0R}{\varepsilon}+(L_1R)^{4/3}\Bigr)$\\
+\midrule
+\method{ABSEIL} и нижняя оценка\textsuperscript{\P\P}\newline\textbf{Эта статья}, теорема~\ref{thm:main}
+ & sym.\ $(L_0,L_1)$ & $\norm{F(\hat z)}\le\varepsilon$
+ & $\displaystyle O\Bigl(1+\frac{L_0R}{\varepsilon}+(L_1R)^{6/5}\Bigr)$,\newline
+ $\displaystyle\Omega\Bigl(1+\frac{L_0R}{\varepsilon}+\frac{(L_1R)^{6/5}}{\log^{4/5}(2+L_1R)}\Bigr)$\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\scriptsize
+\emph{Обозначения.} $R=\norm{z_0-z^\ast}$, $D$ --- диаметр компакта $Z$,
+$U^\ast$ --- множество решений, $O(\cdot)$ и $\Omega(\cdot)$ скрывают абсолютные постоянные.
+Оператор монотонен, задача на всём $\R^d$, если не оговорено иное.\par
+\emph{Гладкость.} $L$: оператор липшицев с постоянной $L$.
+sym.: симметричная $(L_0,L_1)$-липшицевость~\eqref{eq:smooth},
+$\norm{F(u)-F(v)}\le\bigl(L_0+L_1\sup_{w\in[u,v]}\norm{F(w)}\bigr)\norm{u-v}$.
+Для $C^1$ это равносильно $\norm{DF(z)}\le L_0+L_1\norm{F(z)}$.
+$\alpha$-sym.: $\alpha$-симметричная обобщённая гладкость \citep{vankov2024},
+при $\alpha=1$ совпадает с sym.\par\smallskip
+\textsuperscript{\dag}~На компакте с точными проекциями, столько же проекций.\quad
+\textsuperscript{\S}~Нижняя оценка того же порядка --- для методов в линейной оболочке.\par
+\textsuperscript{\ddag}~Для детерминированных методов в формулировке \citet[с.~242]{nemirovski2004}:
+при бюджете $N\le d/4$ есть билинейные задачи с зазором $\Omega(LD^2/N)$ на шарах радиуса $D$.\par
+\textsuperscript{\P}~При условии острого роста $\ip{F(u)}{u-u^\ast}\ge\mu\dist(u,U^\ast)^p$, $\mu>0$.
+Оно не следует из монотонности: для кососимметричного оператора левая часть равна нулю.
+У \citet{chu2026} постоянные зависят от траектории.\par
+\textsuperscript{\dag\dag}~Допускаются ограничения. Для зазора Минти среднего шаг зависит от $\norm{F(z^\ast)}$
+и множителя $e^{L_1\norm{z_0-z^\ast}}$.\par
+\textsuperscript{\ddag\ddag}~Шаги проходят локальную проверку. При принятых шагах
+$\norm{F(y_k)}\le2R/\bigl((1-2\rho)\Lambda_k\bigr)$, но $\Lambda_k$ не оценено через $L_0,L_1,R,\varepsilon$.\par
+\textsuperscript{\S\S}~Теорема \texttt{RadiusGeneralizedMonotone}.\quad
+\textsuperscript{\P\P}~Верхняя оценка детерминированная, нижняя --- для рандомизированных
+методов при $L_0R/\varepsilon\ge1$. То же для $\Gap_R(\hat z)\le\eta$ с $L_0R^2/\eta$ вместо $L_0R/\varepsilon$.\par
+\end{center}
