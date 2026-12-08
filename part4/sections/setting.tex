@@ -1,0 +1,118 @@
+\section{Постановка задачи и основной результат}\label{sec:setting}
+
+\subsection{Класс функций}
+
+\begin{definition}[класс функций]\label{def:class}
+Через $\F_{L_0,L_1}^d$, где $L_0>0$ и $L_1\ge0$, обозначается класс выпуклых
+дифференцируемых функций $f:\R^d\to\R$, для которых при всех $x,y\in\R^d$
+\begin{equation}\label{eq:class}
+ \norm{\nabla f(x)-\nabla f(y)}
+ \le\Bigl(L_0+L_1\sup_{u\in[x,y]}\norm{\nabla f(u)}\Bigr)\norm{x-y} .
+\end{equation}
+Функции этого класса называются \emph{$(L_0,L_1)$-гладкими}.
+\end{definition}
+
+Неравенство~\eqref{eq:class} --- условие симметричной $(L_0,L_1)$-гладкости
+\citep[предположение~1.3]{gorbunov2024methods}. Оно требуется во всём
+пространстве, поскольку метод может запрашивать градиент в любой точке.
+При $L_1=0$ получается класс $L_0$-гладких выпуклых функций (с $L_0$-липшицевым градиентом).
+Класс $\F_{L_0,L_1}^d$ инвариантен относительно сдвигов и ортогональных
+преобразований аргумента.
+
+\begin{lemma}[характеризация класса, {\citealp[лемма~2.2]{rudomanov2026everest}}]\label{lem:class}
+Пусть функция $f:\R^d\to\R$ выпукла и дифференцируема.
+\begin{enumerate}
+\item[(а)] $f\in\F_{L_0,L_1}^d$ тогда и только тогда, когда для любых
+$x,v\in\R^d$ отображение $t\mapsto\nabla f(x+tv)$ локально абсолютно
+непрерывно и при почти всех $t$
+\[
+ \Bigl\|\frac{d}{dt}\nabla f(x+tv)\Bigr\|\le\bigl(L_0+L_1\norm{\nabla f(x+tv)}\bigr)\norm v .
+\]
+\item[(б)] Если $f\in C^2(\R^d)$, то $f\in\F_{L_0,L_1}^d$ тогда и только тогда, когда при всех $x$
+\[
+ 0\preceq\nabla^2f(x)\preceq\bigl(L_0+L_1\norm{\nabla f(x)}\bigr)I .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{assumption}\label{asm:problem}
+Функция $f$ принадлежит $\F_{L_0,L_1}^d$ и достигает минимума $f^\ast$
+в точке $x^\ast$, для которой $\norm{x^0-x^\ast}\le R$.
+\end{assumption}
+
+О начальной невязке $f(x^0)-f^\ast$ методу ничего не известно.
+
+\subsection{Стохастический оракул}
+
+На запрос $x\in\R^d$ стохастический оракул $\mathcal O$ возвращает вектор
+$\mathcal O(x,\xi)=g(x,\xi)$, где $\xi$ --- случайный элемент вероятностного
+пространства $(\Xi,P)$, а $g:\R^d\times\Xi\to\R^d$ --- измеримое отображение. При каждом обращении
+используется новая реализация $\xi$, не зависящая от предыдущих.
+
+\begin{assumption}[несмещённость и лёгкие хвосты]\label{asm:light}
+При всех $x\in\R^d$ выполнено $\E g(x,\xi)=\nabla f(x)$. При $\sigma>0$
+\begin{equation}\label{eq:light}
+ \E\exp\Bigl(\frac{\norm{g(x,\xi)-\nabla f(x)}^2}{\sigma^2}\Bigr)\le e ,
+\end{equation}
+а при $\sigma=0$ почти наверное $g(x,\xi)=\nabla f(x)$.
+\end{assumption}
+
+При $\sigma>0$ положим $\tilde e=g(x,\xi)-\nabla f(x)$. По~\eqref{eq:light}
+\begin{equation}\label{eq:light-tail}
+\begin{aligned}
+ \E\norm{\tilde e}^2/\sigma^2
+ &\by{\le}{\text{Йенсен}}\log\E\exp(\norm{\tilde e}^2/\sigma^2)\le1,\\
+ \Prob\bigl\{\norm{\tilde e}>\eta\bigr\}
+ &\by{\le}{\text{Марков}}\exp(-\eta^2/\sigma^2)\E\exp(\norm{\tilde e}^2/\sigma^2)
+ \le\exp(1-\eta^2/\sigma^2)\quad(\eta\ge0).
+\end{aligned}
+\end{equation}
+
+\paragraph{Модель метода.}
+Метод знает $x^0$, $L_0$, $L_1$, $R$, $\sigma$, $\varepsilon$, $\delta$, но не
+знает $f$, $f^\ast$ и $x^\ast$. Метод может использовать внутреннюю рандомизацию:
+он задаётся измеримыми правилами
+\[
+ x^k=M_k\bigl(\omega,\,g(x^1,\xi^1),\dots,g(x^{k-1},\xi^{k-1})\bigr),\qquad
+ \hat x=\hat M\bigl(\omega,\,g(x^1,\xi^1),\dots,g(x^N,\xi^N)\bigr),
+\]
+где $\omega$ --- внутренний случайный элемент, не зависящий от выборок оракула.
+Запросы разрешены в любых точках, выход может не совпадать ни с одной точкой запроса;
+значение функции оракул не сообщает. Детерминированные методы соответствуют случаю без $\omega$.
+
+\begin{definition}[оракульная сложность]\label{def:complexity}
+Точка $\hat x$ называется \emph{$(\varepsilon,\delta)$-решением}, если
+\[
+ \Prob\bigl\{f(\hat x)-f^\ast\le\varepsilon\bigr\}\ge1-\delta .
+\]
+\emph{Оракульная сложность} $\mathcal T^\ast(\varepsilon,\delta)$ --- наименьшее $N$,
+при котором для каждой размерности $d$ найдётся метод, делающий на каждой траектории
+не больше $N$ обращений к оракулу и выдающий $(\varepsilon,\delta)$-решение для каждой
+функции из предположения~\ref{asm:problem} и каждого оракула из предположения~\ref{asm:light}.
+\end{definition}
+
+\subsection{Основной результат}
+
+\begin{theorem}[оракульная сложность при лёгких хвостах]\label{thm:main}
+При $0<\delta\le1/4$ и $4\varepsilon\le L_0R^2$ выполнено
+\[
+ 1+\mathcal T^\ast(\varepsilon,\delta)
+ =\Theta\Bigl(1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+ +\frac{\sigma^2R^2}{\varepsilon^2}\log\frac e\delta\Bigr).
+\]
+\end{theorem}
+
+Верхняя оценка доказана в теореме~\ref{thm:upper} и верна при всех $\varepsilon>0$.
+Нижняя оценка доказана в теореме~\ref{thm:lower}.
+\begin{itemize}
+\item \emph{Слагаемые.} Величина $\sqrt{L_0R^2/\varepsilon}$ --- сложность $L_0$-гладких выпуклых
+задач при точном градиенте \citep{nemirovski1979slozhnost,nesterov2018lectures},
+$L_1R$ --- цена области больших градиентов, а $(\sigma R/\varepsilon)^2\log(e/\delta)$ ---
+статистическая сложность одномерной задачи с $L_1=0$.
+\item \emph{Частные случаи.} При $L_1=0$ восстанавливается оценка для гладких функций,
+а при $\sigma=0$ --- точная сложность $\Theta\bigl(1+\sqrt{L_0R^2/\varepsilon}+L_1R\bigr)$
+без логарифмов для рандомизированных методов \citep[теорема~4.10]{rudomanov2026everest}.
+\item \emph{Нижняя оценка.} Справедлива для произвольных рандомизированных методов без
+ограничений на норму точек запроса и для произвольного выхода $\hat x$
+(определение~\ref{def:complexity}, раздел~\ref{sec:lower}).
+\end{itemize}

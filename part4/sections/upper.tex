@@ -1,0 +1,220 @@
+\section{Верхняя оценка}\label{sec:upper}
+
+В этом разделе построен метод для стохастического оракула с лёгкими хвостами
+(предположение~\ref{asm:light}); его обобщение на оракул с конечным моментом порядка
+$p\in(1,2]$ приведено в разделе~\ref{sec:heavy}. Метод состоит из двух этапов ---
+\method{RAPPEL} и \method{DRUNK-HUSKY}\footnote{Названия этапов отсылают к горному спуску
+в условиях шума: \emph{rappel} (дюльфер) --- спуск со скалы фиксированными шагами по верёвке,
+а \emph{drunk husky} --- ускоренный стохастический спуск на упряжке хаски.} --- и принимает
+количество итераций второго этапа $K$. На первом этапе (\method{RAPPEL}) постоянные шаги
+вдоль нормированного стохастического градиента выводят траекторию из области больших
+градиентов в точку $w\in B(x^\ast,R)$ с контролируемой нормой градиента. На втором этапе
+(\method{DRUNK-HUSKY}) из точки $w$ запускается модификация ускоренного стохастического
+метода подобных треугольников.
+
+\subsection{Первый этап: метод \texorpdfstring{\method{RAPPEL}}{RAPPEL}}\label{sec:upper-first}
+
+Ниже считаем, что $L_1R\ge1$ (в противном случае достаточно заменить $L_1$ на $1/R$).
+Пусть $\gamma\ge0$ --- параметр метода, задающий уровень абсолютной ошибки стохастического
+градиента в евклидовой норме: ниже он выбирается в~\eqref{eq:light-params} так, чтобы
+с высокой вероятностью неравенство $\norm{g(x,\xi)-\nabla f(x)}\le\gamma$ выполнялось
+одновременно на всех обращениях к оракулу.
+Введём пороговое значение нормы стохастического градиента
+\begin{equation}\label{eq:threshold}
+ H=\frac{L_0}{L_1}\exp\bigl(1+2\sqrt{L_1R}\bigr)+2\gamma\sqrt{L_1R} .
+\end{equation}
+
+\begin{algorithm}[ht]
+\caption{\method{RAPPEL} (первый этап)}\label{alg:first}
+\begin{algorithmic}[1]
+\Require $x^0$, $L_0$, $L_1$, $R$, $\gamma$
+\State $x\gets x^0$
+\For{$k=1,\ldots,\lfloor L_1R\rfloor+1$}
+ \State $g\gets\mathcal O(x,\xi_k)$
+ \If{$\norm{g}\le H$}
+  \State \Return $(x,g)$
+ \EndIf
+ \State $x\gets x-\sqrt{R/L_1}\,g/\norm{g}$
+\EndFor
+\State \Return $(x,g)$
+\end{algorithmic}
+\end{algorithm}
+\FloatBarrier
+
+Из неравенства в точке минимума \citep[лемма~3.2]{rudomanov2026everest}
+(самостоятельный вывод приведён в приложении~\ref{app:upper-first}) при $\nabla f(x)\ne0$ следует
+\begin{equation}\label{eq:depth}
+ \Bigl\langle\frac{\nabla f(x)}{\norm{\nabla f(x)}},x-x^\ast\Bigr\rangle
+ \ge\frac{\log\bigl(1+L_1\norm{\nabla f(x)}/L_0\bigr)-1}{L_1}.
+\end{equation}
+
+\begin{lemma}[первый этап]\label{lem:first}
+Алгоритм~\ref{alg:first} делает не больше $\lfloor L_1R\rfloor+1$ обращений к оракулу.
+Если абсолютная ошибка каждого стохастического градиента не превосходит $\gamma$, то алгоритм
+останавливается на проверке $\norm{g}\le H$ и выдаёт точку $w$ и стохастический градиент $g$ в ней,
+для которых $\norm{w-x^\ast}\le R$ и
+\[
+ f(w)-f^\ast\le R(\norm{g}+\gamma)\le R(H+\gamma).
+\]
+\end{lemma}
+
+\begin{proof}
+Положим $h=\sqrt{R/L_1}$ и предположим, что $\norm{x-x^\ast}\le R$ и $\norm{g}>H$. Тогда
+\[
+ \norm{\nabla f(x)}\ge\norm{g}-\gamma
+ >\frac{L_0}{L_1}\exp\bigl(1+2\sqrt{L_1R}\bigr),\qquad
+ \left\langle\frac{\nabla f(x)}{\norm{\nabla f(x)}},x-x^\ast\right\rangle
+ \by{>}{\eqref{eq:depth}}2h .
+\]
+Поскольку $\norm{g/\norm{g}-\nabla f(x)/\norm{\nabla f(x)}}\le 2\gamma/\norm{g}$
+и $\norm{g}>2\gamma\sqrt{L_1R}$, имеем
+\begin{align*}
+ \Bigl\langle\frac{g}{\norm{g}},x-x^\ast\Bigr\rangle
+ &>2h-\frac{2\gamma R}{\norm{g}}\ge h,\\
+ \Bigl\|x-h\frac{g}{\norm{g}}-x^\ast\Bigr\|^2-\norm{x-x^\ast}^2
+ &=h^2-2h\Bigl\langle\frac{g}{\norm{g}},x-x^\ast\Bigr\rangle<-h^2.
+\end{align*}
+Число таких шагов строго меньше $R^2/h^2=L_1R$, поэтому алгоритм останавливается на проверке
+$\norm{g}\le H$ в точке $w\in B(x^\ast,R)$. По выпуклости
+$f(w)-f^\ast\le R\norm{\nabla f(w)}\le R(\norm{g}+\gamma)\le R(H+\gamma)$.
+\end{proof}
+
+\subsection{Второй этап: метод \texorpdfstring{\method{DRUNK-HUSKY}}{DRUNK-HUSKY}}\label{sec:upper-second}
+
+Пусть $(w,g)$ --- выход первого этапа и $\Delta=R(\norm{g}+\gamma)$ --- полученная
+верхняя оценка начальной невязки $f(w)-f^\ast$. Если $\Delta\le\varepsilon$, метод сразу
+выдаёт $w$. Иначе запускается второй этап --- адаптивная версия классического
+ускоренного стохастического метода подобных треугольников (SSTM,
+\citealp{gasnikov2018universal,gorbunov2020stochastic}; ср.~AC-SA в~\citealp{lan2020first}).
+
+Метод поддерживает текущее приближение $x$, вспомогательную точку $v$ и накапливаемый
+коэффициент $A>0$, а его анализ опирается на стандартную потенциальную функцию
+\begin{equation}\label{eq:potential}
+ \mathcal E(A,x,v)=A\bigl(f(x)-f^\ast\bigr)+\frac12\norm{v-x^\ast}^2 .
+\end{equation}
+При начальном значении $A_0=R^2/(10\Delta)$ выполнено $\mathcal E(A_0,w,w)\le\frac35 R^2$; если в ходе
+работы удаётся удержать $\mathcal E(A,x,v)\le\frac32 R^2$, то остановка при $A\ge 3R^2/(2\varepsilon)$
+немедленно гарантирует $f(x)-f^\ast\le\varepsilon$ и одновременно ограничивает траекторию
+вспомогательной точки: $\norm{v-x^\ast}\le\sqrt3\,R$ (без каких-либо проекций).
+
+В классическом SSTM для $L_0$-гладких задач \citep{gasnikov2018universal,gorbunov2020stochastic}
+итерация $k$ по стохастическому градиенту $g_k$ в точке $y_k$ имеет вид
+\[
+ y_k=(1-r_k)x_k+r_k v_k,\qquad
+ A_{k+1}=A_k+\alpha_k,\qquad
+ v_{k+1}=v_k-\alpha_k g_k,\qquad
+ x_{k+1}=\frac{A_k x_k+\alpha_k v_{k+1}}{A_{k+1}}
+\]
+с расписанием $r_k$ порядка $1/\sqrt{L_0A_k}$ и $\alpha_k=A_k r_k/(1-r_k)$,
+при котором $A_k$ растёт квадратично как $k^2/L_0$. В алгоритме~\ref{alg:second} эти же
+формулы обновления сохраняются без изменений; из-за $(L_0,L_1)$-гладкости и стохастичности
+при выборе $r_k$ и $\alpha_k$ алгоритм поддерживает три инварианта:
+\begin{itemize}
+\item \emph{Инвариант $r_k\le r_{\max}$:} на старте, когда $A_k$ экспоненциально мало,
+фиксированный потолок $r_{\max}$ уравновешивает число шагов экспоненциального роста $A_k$
+и число шагов в области больших градиентов. Как только $A_k$ вырастает, включается
+стандартный ускоренный режим $r_k=\bigl(12(L_0+2L_1\gamma)A_k\bigr)^{-1/2}$.
+\item \emph{Локальная гладкость $\alpha_k r_k\le 2/(5L_k)$:} поскольку кривизна в точке $y_k$
+заранее неизвестна, по первому ответу оракула $g_{k,1}=\mathcal O(y_k,\xi_{k,1})$ вычисляется
+локальная оценка гладкости $L_k=L_0+L_1(\norm{g_{k,1}}+\gamma)$, и при большом $L_k$ шаг $\alpha_k$
+уменьшается так, чтобы эффективный градиентный шаг $\alpha_k r_k\le 2/(5L_k)$ оставался в
+области контроля роста градиента ($L_1\alpha_k r_k\norm{g_{k,2}}\le 4/5$).
+\item \emph{Контроль дисперсии $\alpha_k\le\alpha_{\max}$:} стандартный потолок шага для
+стохастического ускоренного метода \citep{lan2020first,gasnikov2018universal}, ограничивающий
+накопление дисперсии за $K$ итераций. Для обновления $v_{k+1}$ и $x_{k+1}$ используется второй
+независимый ответ оракула $g_{k,2}=\mathcal O(y_k,\xi_{k,2})$ (при $\sigma=0$ достаточно $g_{k,2}=g_{k,1}$).
+\end{itemize}
+
+\begin{algorithm}[ht]
+\caption{\method{DRUNK-HUSKY} (второй этап, адаптивный SSTM)}\label{alg:second}
+\begin{algorithmic}[1]
+\Require $w$, $L_0$, $L_1$, $R$, $\varepsilon$, $\Delta>\varepsilon$, $\gamma$, $\alpha_{\max}$, $K$
+\State $x_0,v_0\gets w$,\quad $A_0\gets R^2/(10\Delta)$,\quad
+$r_{\max}\gets\min\Bigl\{\dfrac12,\;\dfrac17\Bigl(\dfrac{\log(15\Delta/\varepsilon)}{(L_1R)^2}\Bigr)^{1/3}\Bigr\}$
+\For{$k=0,\ldots,K-1$}
+ \State $r_k\gets\min\Bigl\{r_{\max},\,\bigl(12(L_0+2L_1\gamma)A_k\bigr)^{-1/2}\Bigr\}$
+ \State $y_k\gets(1-r_k)x_k+r_k v_k$
+ \State $g_{k,1}\gets\mathcal O(y_k,\xi_{k,1})$
+ \State $L_k\gets L_0+L_1(\norm{g_{k,1}}+\gamma)$
+ \State $\alpha_k\gets\min\Bigl\{\alpha_{\max},\;\dfrac{A_k r_k}{1-r_k},\;\dfrac{2}{5L_k r_k}\Bigr\}$
+ \State $g_{k,2}\gets\mathcal O(y_k,\xi_{k,2})$ \Comment{$\sigma=0$: $g_{k,2}\gets g_{k,1}$}
+ \State $A_{k+1}\gets A_k+\alpha_k$
+ \State $v_{k+1}\gets v_k-\alpha_k g_{k,2}$
+ \State $x_{k+1}\gets\dfrac{A_k x_k+\alpha_k v_{k+1}}{A_{k+1}}$
+ \If{$A_{k+1}\ge 3R^2/(2\varepsilon)$}
+  \State \Return $x_{k+1}$
+ \EndIf
+\EndFor
+\State \Return $x_K$
+\end{algorithmic}
+\end{algorithm}
+\FloatBarrier
+
+Выход обоих этапов --- последняя точка: первый этап возвращает точку $w$,
+второй --- точку $x_K$ (или $x_{k+1}$ при остановке по~потенциалу).
+Гарантия теоремы~\ref{thm:upper} даётся для этой точки: без выбора лучшей итерации
+и без финального усреднения.
+
+\proofdown{lem:second-energy}
+\begin{lemma}[одна итерация второго этапа]\label{lem:second-energy}
+Пусть $\mathcal E(A,x,v)$ --- потенциал~\eqref{eq:potential}.
+Если на итерации $k$ алгоритма~\ref{alg:second} выполнены неравенства
+$\norm{g_{k,1}-\nabla f(y_k)}\le\gamma$ и $\norm{g_{k,2}-\nabla f(y_k)}\le\gamma$, то
+\begin{equation}\label{eq:second-energy}
+\begin{aligned}
+ &\mathcal E(A_{k+1},x_{k+1},v_{k+1})-\mathcal E(A_k,x_k,v_k)\\
+ &\qquad\le-\frac{\alpha_k^2}6\norm{\nabla f(y_k)}^2
+    -\alpha_k\ip{g_{k,2}-\nabla f(y_k)}{v_k-x^\ast}
+    +\frac{11}6\alpha_k^2\norm{g_{k,2}-\nabla f(y_k)}^2 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+Условие $\alpha_k\le A_k r_k/(1-r_k)$ гарантирует, что обновление
+$x_{k+1}=(A_k x_k+\alpha_k v_{k+1})/A_{k+1}$ является выпуклой комбинацией точки $x_k$
+и градиентного шага $\tilde x_{k+1}=(1-r_k)x_k+r_k v_{k+1}=y_k-\alpha_k r_k g_{k,2}$
+с весом $\alpha_k/(A_{k+1}r_k)\in(0,1]$. Отрицательное слагаемое
+$-\frac{\alpha_k^2}6\norm{\nabla f(y_k)}^2$ в~\eqref{eq:second-energy} ограничивает
+число шагов с большой локальной кривизной (когда активно условие $\alpha_k=2/(5L_k r_k)$),
+а число остальных шагов оценивается по росту коэффициента $A_k$ и ограничению
+$\alpha_k\le\alpha_{\max}$ (лемма~\ref{lem:second-count} в приложении~\ref{app:upper-energy}).
+
+\subsection{Выбор параметров и оценка сложности}\label{sec:upper-parameters}
+
+Для достижения $(\varepsilon,\delta)$-точности достаточно взять количество итераций второго этапа
+\begin{equation}\label{eq:light-budget}
+ K=\left\lceil C\left(1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+   +\frac{\sigma^2R^2}{\varepsilon^2}\log\frac{16}{\delta}\right)\right\rceil
+\end{equation}
+с абсолютной постоянной $C=75$ (приложение~\ref{app:upper-total}).
+При таком количестве итераций $K\ge1$ параметры $\gamma$ и $\alpha_{\max}$ выбираются в виде
+\begin{equation}\label{eq:light-params}
+ \gamma=\sigma\sqrt{\log\frac{16}{\delta}+\log(3eK)},\qquad
+ \alpha_{\max}=
+ \begin{cases}
+  \dfrac{R}{4\sigma\sqrt{K\log(16/\delta)}},&\sigma>0,\\[2ex]
+  +\infty,&\sigma=0.
+ \end{cases}
+\end{equation}
+Параметр $\alpha_{\max}$ зависит только от количества итераций $K$, радиуса $R$ и масштаба
+шума $\sigma$, но не от целевой точности $\varepsilon$. После прохождения геометрической фазы
+накопленный коэффициент растёт как $\Omega(K\alpha_{\max})=\Omega\bigl(R\sqrt{K}/(\sigma\sqrt{\log(16/\delta)})\bigr)$,
+что обеспечивает невязку порядка $\sigma R\sqrt{\log(16/\delta)/K}$ при любом конечном $K$.
+Выбор шага $\sqrt{R/L_1}$ на первом этапе уравновешивает затраты двух этапов в области больших
+градиентов: первый этап делает не более $\lfloor L_1R\rfloor+1$ шагов и сводит экспоненциальный
+вклад в $\log(15\Delta/\varepsilon)$ к величине порядка $\sqrt{L_1R}$, после чего второй этап
+при выбранном $r_{\max}$ тратит на область больших градиентов
+$O\bigl((L_1R\cdot\sqrt{L_1R})^{2/3}\bigr)=O(L_1R)$ итераций.
+
+\proofdown{thm:upper}
+\begin{theorem}[верхняя оценка]\label{thm:upper}
+При $\varepsilon>0$, $0<\delta\le1/4$ и предположениях~\ref{asm:problem}
+и~\ref{asm:light} методы \method{RAPPEL} (алгоритм~\ref{alg:first}) и \method{DRUNK-HUSKY}
+(алгоритм~\ref{alg:second}) с количеством итераций~\eqref{eq:light-budget}
+и параметрами~\eqref{eq:light-params} выдают $(\varepsilon,\delta)$-решение за
+\[
+ O\Bigl(1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+ +\frac{\sigma^2R^2}{\varepsilon^2}\log\frac e\delta\Bigr)
+\]
+обращений к оракулу на каждой траектории.
+\end{theorem}

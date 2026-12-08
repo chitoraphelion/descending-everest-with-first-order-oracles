@@ -1,0 +1,141 @@
+\clearpage
+\section{Сводная таблица известных оценок}\label{app:literature}
+% В узких колонках таблиц формулам разрешено переноситься.
+\relpenalty=500 \binoppenalty=700
+
+В таблице~\ref{tab:literature} собраны оценки числа обращений к стохастическому
+оракулу для выпуклых $(L_0,L_1)$-гладких функций на $\R^d$.
+Всюду $\Delta$ --- известная методу верхняя оценка начальной невязки,
+$\lambda=1+\log(1+\Delta/\varepsilon)$.
+При $\Delta>\varepsilon$ это тот же порядок, что у логарифма в алгоритме~\ref{alg:second}:
+в таблице $\Delta$ относится к начальной точке, а в алгоритме --- к результату первого этапа.
+Если известен только радиус $R$, то для начальной точки $\lambda$ может иметь порядок $L_1R$
+при фиксированном $L_0R^2/\varepsilon$.
+
+\begin{center}
+\footnotesize
+\captionof{table}{Выпуклые $(L_0,L_1)$-гладкие функции, стохастический градиент: число обращений к оракулу.}
+\label{tab:literature}
+\renewcommand\arraystretch{1.15}\setlength\tabcolsep{3.5pt}
+\newcolumntype{M}[1]{>{\raggedright\arraybackslash}m{#1}}
+\renewcommand\tabularxcolumn[1]{m{#1}}
+\begin{tabularx}{\linewidth}{@{}M{.21\linewidth}M{.14\linewidth}M{.17\linewidth}Y@{}}
+\toprule
+Метод и работа & Шум & Известно & Оценка\\
+\midrule
+Clipped SGD\newline\citet[теорема~1]{gaash2025clippedsgd}
+ & лёгкие хвосты
+ & $L_0,L_1,R,$ $\sigma,\varepsilon,\delta$
+ & $O\bigl(1+(\frac{L_0R^2}{\varepsilon}+(L_1R)^2)\ell_\delta+\frac{\sigma^2R^2}{\varepsilon^2}\ell_\delta^3\bigr)$\\
+Clipped SGD\newline\citet[теорема~2]{chezhegov2025heavytailed}
+ & момент $p$
+ & $L_0,L_1,R,\Delta,$ $\sigma_p,p,\varepsilon,\delta$
+ & $\widetilde O\bigl(\frac{L_0R^2}{\varepsilon}+(L_1R)^2+(\frac{\sigma_pR}\varepsilon)^{\frac p{p-1}}\max\{L_1R,\log\frac1\delta\}\bigr)$\\
+ARC-SG\newline\citet[теорема~3, зам.~6]{dvinskikh2026localize}
+ & лёгкие хвосты
+ & $L_0,L_1,R,$ $\sigma,\varepsilon,\delta$
+ & $\widetilde O\bigl((1+L_1R)^2+\sqrt{(1+L_1R)\frac{L_0R^2}{\varepsilon}}+(1+L_1R)^3\frac{\sigma^2R^2}{\varepsilon^2}+(1+L_1R)^4\frac{\sigma^2L_1^2}{L_0^2}\bigr)$\\
+Clip-SSTM\newline\citet[теорема~2]{elbakkali2026acceleration}
+ & дисперсия
+ & $L_0,L_1,R,\Delta,$ $\sigma,\varepsilon,\delta$
+ & $O\bigl(\bigl((1+L_1R)[\mu+\log((1+L_1R)H_\Delta)]+\sqrt{\frac{L_0R^2}{\varepsilon}}+\frac{\sigma^2R^2}{\varepsilon^2}\bigr)H_\Delta\bigr)$\\
+RCSAG\newline\citet[теорема~9, прил.~C]{lobanov2026heavy}
+ & дисперсия
+ & $L_0,L_1,R,\Delta,$ $\sigma,\varepsilon,\delta$
+ & $\widetilde O\bigl(\lambda+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R\,J+\frac{\sigma^2R^2}{\varepsilon^2}\bigr)$\\
+clipped-SGD с медианой\newline\citet[следствие~5.3]{puchkin2024breaking}
+ & симм.\ плотн., $L_1=0$
+ & $L_0,R,$ $\bar\sigma,m,\varepsilon,\delta$
+ & $\widetilde O\bigl(m\bigl[\frac{L_0R^2}{\varepsilon}+\frac{m\bar\sigma^2R^2}{\varepsilon^2}\bigr]\bigr)$\\
+Clipped AdamW$^\ast$\newline\citet[следствие~5]{kovalev2026nonsmooth}
+ & дисперсия
+ & $L_0,L_1,R,$ $\sigma,\varepsilon$
+ & $\widetilde O\bigl((L_1R)^4+\frac{L_0R^2}{\varepsilon}+\frac{\sigma^2R^2}{\varepsilon^2}\bigr)$\\
+Clipped AdamW$^\ast$\newline\citet[теорема~3]{kovalev2026generalized}
+ & дисперсия
+ & $L_0,L_1,R,$ $\sigma,\varepsilon$
+ & $O\bigl((1+\frac{L_0R^2}{\varepsilon}+(L_1R)^2+\frac{\sigma^2R^2}{\varepsilon^2})(1+L_1R+\log\frac{L_0R^2}{\varepsilon})\bigr)$\\
+\midrule
+\method{RAPPEL} + \method{DRUNK-HUSKY}\newline\textbf{Эта работа}, теорема~\ref{thm:main}
+ & лёгкие хвосты
+ & $L_0,L_1,R,$ $\sigma,\varepsilon,\delta$
+ & $\Theta\bigl(1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R+\frac{\sigma^2R^2}{\varepsilon^2}\log\frac e\delta\bigr)$\\
+\textbf{Эта работа},\newline теорема~\ref{thm:heavy-moderate}
+ & момент $p$
+ & $L_0,L_1,R,$ $\sigma_p,p,\varepsilon,\delta$
+ & $\Theta\bigl(1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R+(\frac{\sigma_pR}\varepsilon)^{\frac p{p-1}}\log\frac e\delta\bigr)$ при условии~\eqref{eq:moderate}\\
+\textbf{Эта работа},\newline теорема~\ref{thm:structured}(а)
+ & симм.\ плотн.
+ & $L_0,L_1,R,$ $\bar\sigma,m,\varepsilon,\delta$
+ & $O_a\bigl(m\bigl[1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R+\frac{m\bar\sigma^2R^2}{\varepsilon^2}\log\frac e\delta\bigr]\bigr)$ при условии~\eqref{eq:moderate-Q}\\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\scriptsize
+$^\ast$Гарантия для точности в среднем: $\E f(\hat x)-f^\ast\le\varepsilon$; остальные строки ---
+для $(\varepsilon,\delta)$-решения. Для clipped SGD $\ell_\delta$ --- логарифм от $1/\delta$ и параметров задачи.
+Для Clip-SSTM $\mu=\log(2+\Delta/(L_0R^2))$ и $H_\Delta=\log\bigl(e(2+L_0R^2/\varepsilon+L_1R+\sigma R/\varepsilon+\mu)/\delta\bigr)$.
+Для RCSAG $J=\min\bigl\{\lambda,\,1+\log(1+L_1^2\Delta/L_0)\bigr\}$, оценка получена из $(H_0,H_1)$-гладкости
+при $H_0=CL_0$, $H_1=CL_1^2$. Работы \citet{elbakkali2026acceleration} и \citet{lobanov2026heavy} допускают
+и момент порядка $p\in(1,2]$; приведён случай $p=2$. Нижние оценки в строках <<Эта работа>> верны
+при $4\varepsilon\le L_0R^2$ и $\delta\le1/4$, обе границы не содержат лишних логарифмов
+\citep[геометрическая часть --- из][теорема~4.10]{rudomanov2026everest}. Для медианы $m>3/\min_j\beta_j$, $\bar\sigma$ определено
+в~\eqref{eq:median-var}.
+\end{center}
+
+\subsection{Гарантии clipped AdamW в нашем классе}\label{app:adamw}
+
+Обозначим через $\Delta(x)=f(x)-f^\ast$ невязку в точке $x$, а через $\Delta_0=\Delta(x^0)$ ---
+начальную невязку. По несмещённости оракула и оценкам~\eqref{eq:grad-gap} и~\eqref{eq:light-tail}
+для второго момента стохастического градиента выполнено
+\begin{align*}
+ \E\norm{g(x,\xi)}^2
+ &=\norm{\nabla f(x)}^2+\E\norm{g(x,\xi)-\nabla f(x)}^2\\
+ &\by{\le}{\eqref{eq:grad-gap},\,\eqref{eq:light-tail}}
+ \sigma^2+10L_0\Delta(x)+25L_1^2\Delta(x)^2 .
+\end{align*}
+Для начальной точки $x^0\in B(x^\ast,R)$ из \citet[лемма~A.2]{rudomanov2026everest} следует оценка
+\[
+ \Delta_0\le\frac{L_0R^2}{2}\,e^{L_1R}.
+\]
+
+\begin{itemize}
+\item В \citet[теорема~3]{kovalev2026generalized} предположение~(A2) выполнено с вогнутой функцией
+\[
+ \ell^2(v)=\sigma^2+10L_0\sqrt v+25L_1^2v .
+\]
+Выбирая параметр
+\[
+ \alpha^{-1}=\max\biggl\{2,\;\biggl(\frac{16R\,\ell(\varepsilon^2)}{\varepsilon}\biggr)^2\biggr\},
+\]
+получаем, что для достижения $\E f(\hat x)-f^\ast\le\varepsilon$ достаточно
+\begin{align*}
+ K
+ &=\biggl\lceil\frac1\alpha\log\frac{6\Delta_0^2}{\varepsilon^2}\biggr\rceil\\
+ &\le C\Bigl(1+\frac{\sigma^2R^2}{\varepsilon^2}+\frac{L_0R^2}{\varepsilon}+L_1^2R^2\Bigr)
+       \Bigl(1+L_1R+\log\frac{L_0R^2}{\varepsilon}\Bigr)
+\end{align*}
+итераций (по одному обращению к оракулу на итерацию).
+
+\item В \citet[следствие~5]{kovalev2026nonsmooth} разложим стохастический градиент $g=g(x,\xi)$ в сумму $g=v+u$, где
+\[
+ v=\nabla f(x)\cdot\min\biggl\{1,\;\frac{5L_1\Delta(x)}{\norm{\nabla f(x)}}\biggr\},\qquad
+ u=g-v .
+\]
+Тогда $\norm v\le 5L_1\Delta(x)$, а для второго момента остатка $u$ из~\eqref{eq:grad-gap} следует
+\begin{align*}
+ \E\norm u^2
+ &=\bigl(\norm{\nabla f(x)}-5L_1\Delta(x)\bigr)_+^2+\E\norm{g-\nabla f(x)}^2\\
+ &\by{\le}{\eqref{eq:grad-gap}} 25L_0\Delta(x)+\sigma^2 .
+\end{align*}
+Тем самым выполнено предположение~4 указанной работы с $\nu=1$ и постоянными $(\sigma,\,25L_0,\,5L_1)$.
+Применяя следствие~5, получаем оценку числа обращений
+\[
+ K=\widetilde O\Bigl((L_1R)^4+\frac{L_0R^2}{\varepsilon}+\frac{\sigma^2R^2}{\varepsilon^2}\Bigr),
+\]
+где слагаемое $(L_1R)^4$ содержит множитель
+\[
+ \log\Bigl(e+\frac{\Delta_0L_1^2}{L_0}\Bigr)\le 1+L_1R .
+\]
+\end{itemize}
+По сравнению с~\eqref{eq:intro-main} обе оценки дают $L_0R^2/\varepsilon$ вместо $\sqrt{L_0R^2/\varepsilon}$,
+$(L_1R)^3$ или $(L_1R)^4$ вместо $L_1R$, и гарантируют сходимость в среднем, а не $(\varepsilon,\delta)$-решение.

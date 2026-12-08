@@ -1,0 +1,225 @@
+\section{Оракул с конечным моментом}\label{sec:heavy}
+
+В этом разделе условие лёгких хвостов~\eqref{eq:light} заменяется
+более слабым.
+
+\begin{assumption}[конечный центральный момент]\label{asm:heavy}
+При некоторых $p\in(1,2]$ и $\sigma_p\ge0$ для всех $x\in\R^d$
+\[
+ \E g(x,\xi)=\nabla f(x),\qquad
+ \E\norm{g(x,\xi)-\nabla f(x)}^p\le\sigma_p^p .
+\]
+\end{assumption}
+
+При $p=2$ это ограниченная дисперсия. Параметры $p$ и $\sigma_p$ известны методу.
+Через $\mathcal T^\ast_p(\varepsilon,\delta)$ обозначим оракульную сложность
+из определения~\ref{def:complexity}, в котором предположение~\ref{asm:light}
+заменено предположением~\ref{asm:heavy}.
+
+\subsection{Результат}\label{sec:heavy-results}
+
+Будем говорить, что вероятность ошибки \emph{не меньше полиномиально малой по параметрам задачи},
+если при некотором $a\ge1$
+\begin{equation}\label{eq:moderate}
+ \log\frac e\delta\le a\log\Bigl(e+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+ +\Bigl(\frac{\sigma_pR}{\varepsilon}\Bigr)^{\frac p{p-1}}\Bigr).
+\end{equation}
+Правая часть не меньше $a$, поэтому~\eqref{eq:moderate} выполнено при любом
+$\delta\ge e^{1-a}$, в частности при $\delta=1/4$ и $a=3$. Вероятность ошибки
+фиксируется до начала работы, и условие проверяется по известным методу параметрам.
+
+\proofdown{thm:heavy-moderate}
+\begin{theorem}[конечный момент]\label{thm:heavy-moderate}
+Пусть $1<p\le2$, $0<\delta\le1/4$, $4\varepsilon\le L_0R^2$ и выполнено
+условие~\eqref{eq:moderate}. Тогда
+\[
+ 1+\mathcal T^\ast_p(\varepsilon,\delta)
+ =\Theta_{p,a}\Bigl(1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+ +\Bigl(\frac{\sigma_pR}{\varepsilon}\Bigr)^{\frac p{p-1}}\log\frac e\delta\Bigr).
+\]
+\end{theorem}
+
+Нижняя оценка верна без условия~\eqref{eq:moderate}, верхняя --- при всех
+$\varepsilon>0$. По сравнению с теоремой~\ref{thm:main} изменилось лишь
+статистическое слагаемое: показатель $2$ заменился на $p/(p-1)\in[2,\infty)$.
+
+\subsection{Верхняя оценка}\label{sec:heavy-upper}
+
+Перенесём двухэтапную схему раздела~\ref{sec:upper} на оракул с конечным $p$-м моментом.
+Пусть необработанный ответ $U$ в точке $x$ удовлетворяет
+$\E\norm{U-\nabla f(x)}^p\le\sigma_p^p$ и $\norm{\E U-\nabla f(x)}\le\varrho$
+(для оракула из предположения~\ref{asm:heavy} берём $\varrho=0$).
+Считая $L_1R\ge1$, задаём количество итераций второго этапа
+\[
+ K=O_{p,a}\Bigl(1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+   +\Bigl(\frac{\sigma_pR}{\varepsilon}\Bigr)^{\frac p{p-1}}\log\frac{16}{\delta}\Bigr)
+\]
+с достаточно большой постоянной $C_{p,a}$ (приложение~\ref{app:upper-heavy}) и полагаем
+\begin{equation}\label{eq:clip-params}
+ T=\frac{\varepsilon K}{64\,R\log(16/\delta)},\qquad
+ \gamma=\frac T2,\qquad \tau=2T,\qquad \alpha_{\max}=\frac{3R^2}{\varepsilon K}.
+\end{equation}
+По сравнению с методами \method{RAPPEL} и \method{DRUNK-HUSKY} (алгоритмы~\ref{alg:first} и~\ref{alg:second}) меняются только два элемента:
+\begin{itemize}
+\item \emph{Робастная оценка градиента $\widetilde\nabla f(x)$:} вместо одиночного ответа оракула
+$g(x,\xi)$ (и первого ответа $g_{k,1}$ на втором этапе) выбираем наименьшее целое $m_0\ge1$, при котором
+\[
+ 2K\bigl[4(6\sigma_p/T)^p\bigr]^{m_0}\le\frac\delta{16},
+\]
+и запрашиваем $2m_0-1$ независимых ответов оракула. Для каждого ответа находим наименьший шар
+с центром в нём, содержащий не меньше $m_0$ ответов; за $\widetilde\nabla f(x)$ принимаем центр
+шара наименьшего радиуса (при равенстве --- первый). При достаточно большом $C_{p,a}$ основание
+$4(6\sigma_p/T)^p\le 1/2$, а условие~\eqref{eq:moderate} обеспечивает $m_0=O_{p,a}(1)$ равномерно
+по параметрам задачи (приложение~\ref{app:upper-heavy}).
+\item \emph{Усечённый шаг на втором этапе (clipped-SSTM, \citealp{gorbunov2020stochastic}):} вместо $g_{k,2}$ используется отсечение нового
+независимого ответа $U_k$ вокруг $\widetilde\nabla f(y_k)$, $g_{k,2}=\Pi_{B(\widetilde\nabla f(y_k),T)}(U_k)$.
+На втором этапе сохраняются те же формулы обновления, но с учётом неравных границ ошибки $\gamma=T/2$
+и $\tau=2T$ берутся
+\begin{gather*}
+ L_k=L_0+L_1\Bigl(\norm{\widetilde\nabla f(y_k)}+\frac{\gamma+\tau}{2}\Bigr),\\
+ r_k=\min\Bigl\{r_{\max},\;\bigl(12(L_0+L_1(3\gamma+\tau)/2)A_k\bigr)^{-1/2}\Bigr\}.
+\end{gather*}
+\end{itemize}
+Доказательство сходимости приведено в приложении~\ref{app:upper-heavy}.
+
+В практических реализациях при конечной дисперсии ($p=2$) вычисление шара наименьшего радиуса
+на $2m_0-1$ точках можно опустить и использовать отсечение по одному ответу, а при
+симметричном шуме без конечной дисперсии --- покоординатную медиану из теоремы~\ref{thm:structured}.
+
+\subsection{Нижние оценки}\label{sec:heavy-lower}
+
+Возьмём функции $f_\pm$ из~\eqref{eq:two-points} с минимумами в $\pm R$.
+Их производные удовлетворяют $|f_\pm'(x)|<2\varepsilon/R$ при всех $x$.
+\emph{Стирающий оракул} с параметром $r\in[0,1)$ на запрос $x$ с вероятностью $r$
+возвращает нуль, а с вероятностью $1-r$ --- число $f_\pm'(x)/(1-r)$. Он несмещён, и
+\begin{equation}\label{eq:erasure}
+ \E\bigl|g(x,\xi)-f_\pm'(x)\bigr|^p
+ =|f_\pm'(x)|^p\Bigl[r+\frac{r^p}{(1-r)^{p-1}}\Bigr]
+ \le\Bigl(\frac{2\varepsilon}R\Bigr)^p\Bigl[r+\frac{r^p}{(1-r)^{p-1}}\Bigr].
+\end{equation}
+С вероятностью $r^N$ все $N$ ответов нулевые, и тогда выход метода
+распределён одинаково для обоих знаков.
+
+\proofdown{prop:erasure}
+\begin{proposition}[стирающий оракул]\label{prop:erasure}
+Пусть $4\varepsilon\le L_0R^2$.
+\begin{enumerate}
+\item[(а)] Если $1<p\le2$ и $0<\delta\le1/4$, то
+\[
+ 1+\mathcal T^\ast_p(\varepsilon,\delta)
+ =\Omega_p\Bigl(\Bigl(\frac{\sigma_pR}{\varepsilon}\Bigr)^{\frac p{p-1}}\log\frac e\delta\Bigr).
+\]
+\item[(б)] Если $p=1$ и $\sigma_1R\ge4\varepsilon$, то никакой метод с конечным числом
+обращений не выдаёт $(\varepsilon,\delta)$-решение при $\delta<1/2$.
+\end{enumerate}
+\end{proposition}
+
+При выбранном в доказательстве $r$ нулевые ответы редки, когда
+$\sigma_pR/\varepsilon$ мало, а информативные ответы редки, когда это
+отношение велико. При $p=1$ правая часть~\eqref{eq:erasure} равна
+$2r|f_\pm'(x)|<4\varepsilon/R$ при любом $r<1$, и $r$ можно устремить к единице.
+
+\subsection{Шум со структурированной плотностью}\label{sec:heavy-structured}
+
+\citet{puchkin2024breaking} показали, что для шума со специальной структурой
+плотности моменты не нужны: достаточно заменить ответ медианой нескольких ответов.
+Схема подраздела~\ref{sec:heavy-upper} переносится на этот класс, поскольку ей нужен
+лишь обработанный ответ с конечным вторым моментом и малым смещением.
+
+\proofdown{prop:biased}
+\begin{proposition}[ответ с малым смещением]\label{prop:biased}
+Пусть каждое обращение к обработанному оракулу расходует $k$ новых независимых
+ответов исходного оракула и в любой точке $x$ выдаёт вектор $Q(x)$, для которого
+\[
+ \norm{\E Q(x)-\nabla f(x)}\le\varrho,\qquad \E\norm{Q(x)-\nabla f(x)}^2\le\sigma_Q^2 .
+\]
+Пусть $0<\delta\le1/4$, $a\ge1$ и
+\begin{equation}\label{eq:moderate-Q}
+ \log\frac e\delta\le a\log\Bigl(e+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+ +\frac{\sigma_Q^2R^2}{\varepsilon^2}\Bigr).
+\end{equation}
+При $\varrho\le\varepsilon/(32R)$ алгоритмы~\ref{alg:first} и~\ref{alg:second}
+с обработанными ответами выдают $(\varepsilon,\delta)$-решение и расходуют
+\[
+ O_a\Bigl(k\Bigl[1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+ +\frac{\sigma_Q^2R^2}{\varepsilon^2}\log\frac e\delta\Bigr]\Bigr)
+\]
+обращений к исходному оракулу.
+\end{proposition}
+
+Масштаб $\varepsilon/R$ для допустимого смещения появляется уже
+в одномерной задаче. Для функций~\eqref{eq:two-points} один и тот же
+детерминированный ответ $Q(x)=(f_+'(x)+f_-'(x))/2$ имеет смещение
+не больше $2\varepsilon/R$ по отношению к каждому из двух градиентов.
+При этом множества $\varepsilon$-решений разделены нулём по~\eqref{eq:sign}.
+
+\begin{assumption}[симметричная плотность, {\citealp[предложение~4.1]{puchkin2024breaking}}]\label{asm:symmetric}
+При всех $x$ и $j=1,\dots,d$ компонента $\nu_j$ шума $\nu=g(x,\xi)-\nabla f(x)$
+имеет симметричную плотность $p_j$, причём при некоторых $B_j>0$ и $\beta_j>0$
+\[
+ p_j(u)\le\frac{B_j}{\max\{1,|u|^{1+\beta_j}\}}\qquad\text{при всех }u\in\R .
+\]
+Масштаб шума обозначим
+\begin{equation}\label{eq:median-var}
+ \bar\sigma^2=\sum_{j=1}^d\max\Bigl\{1,\Bigl(\frac{4B_j}{\beta_j}\Bigr)^{2/\beta_j}\Bigr\}.
+\end{equation}
+\end{assumption}
+
+При $\beta_j\le1$ условие допускает шум без математического ожидания.
+Например, распределение Коши удовлетворяет ему при $\beta_j=1$.
+Пусть целое $m$ удовлетворяет $m>3/\min_j\beta_j$.
+По \citet[предложение~4.1 и оценка~(18)]{puchkin2024breaking} покоординатная медиана
+${\rm Med}$ $2m+1$ независимых ответов в точке $x$ несмещена и
+$\E\norm{{\rm Med}-\nabla f(x)}^2\le(2m+1)\bar\sigma^2$.
+
+В общем случае \citep[предположение~2.1]{puchkin2024breaking} плотность компоненты
+шума --- сумма симметричной части с тяжёлыми хвостами и антисимметричной части с
+конечным вторым моментом. Сглаженная медиана средних ${\rm SMoM}_{m,n}(\theta)$
+расходует $(2m+1)n$ ответов, её смещение убывает как $1/n$, а второй момент ошибки
+ограничен \citep[лемма~4.5]{puchkin2024breaking}.
+
+\proofdown{thm:structured}
+\begin{theorem}[шум со структурированной плотностью]\label{thm:structured}
+Пусть $0<\delta\le1/4$ и $a\ge1$.
+\begin{enumerate}
+\item[(а)] Пусть выполнено предположение~\ref{asm:symmetric}, $m>3/\min_j\beta_j$
+целое и выполнено~\eqref{eq:moderate-Q} с $\sigma_Q^2=(2m+1)\bar\sigma^2$.
+Тогда при всех $\varepsilon>0$ метод с покоординатной медианой
+выдаёт $(\varepsilon,\delta)$-решение за
+\[
+ O_a\Bigl((2m+1)\Bigl[1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+ +(2m+1)\frac{\bar\sigma^2R^2}{\varepsilon^2}\log\frac e\delta\Bigr]\Bigr)
+\]
+обращений к оракулу.
+\item[(б)] Если выполнено предположение~2.1 работы \citet{puchkin2024breaking},
+параметры $m,\theta$ удовлетворяют условиям её леммы~4.5, а $n$ таково, что
+смещение ${\rm SMoM}_{m,n}(\theta)$ не больше $\varepsilon/(32R)$, второй момент её
+ошибки не больше $\sigma_Q^2$ и выполнено условие~\eqref{eq:moderate-Q}, то метод
+со сглаженной медианой средних выдаёт $(\varepsilon,\delta)$-решение за
+\[
+ O_a\Bigl((2m+1)\,n\,\Bigl[1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R
+ +\frac{\sigma_Q^2R^2}{\varepsilon^2}\log\frac e\delta\Bigr]\Bigr)
+\]
+обращений к оракулу.
+\end{enumerate}
+\end{theorem}
+
+\begin{itemize}
+\item \emph{Сравнение с работой \citet{puchkin2024breaking}.} Там рассматриваются гладкие функции,
+а оценки clipped-SGD и clipped-SSTM получены с точностью до
+логарифмических множителей. Теорема~\ref{thm:structured} переносит их на класс
+$(L_0,L_1)$-гладких функций, заданный только радиусом, без логарифмических множителей.
+\item \emph{Размерность.} Предположение~\ref{asm:symmetric} покоординатное, поэтому
+$\bar\sigma^2$ обычно растёт линейно по $d$. В теоремах~\ref{thm:main}
+и~\ref{thm:heavy-moderate} условия на шум сформулированы через норму, и размерность
+в оценки не входит.
+\item \emph{Несимметричный шум.} В пункте~(б) множитель $n$ порядка $R/\varepsilon$ стоит
+и при геометрических слагаемых, как и в оценках \citet{puchkin2024breaking}.
+\item \emph{Нижние оценки.} Метод, получающий точный градиент, может сам прибавить
+к нему независимый шум известного закона. Поэтому слагаемые $\sqrt{L_0R^2/\varepsilon}$
+и $L_1R$ необходимы и в классе предположения~\ref{asm:symmetric}
+\citep[теорема~4.10]{rudomanov2026everest}. Гауссовский шум
+удовлетворяет предположению~\ref{asm:symmetric} с $\beta_j=2$, поэтому статистическое
+слагаемое тоже необходимо (теорема~\ref{thm:lower-stat}). Точная зависимость
+от $B_j$ и $\beta_j$ нами не исследуется.
+\end{itemize}

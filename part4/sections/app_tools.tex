@@ -1,0 +1,231 @@
+\section{Вспомогательные утверждения}\label{app:tools}
+
+\subsection{Неравенства для функций класса}\label{app:tools-ineq}
+
+\begin{lemma}[следствия леммы Гронуолла, {\citealp[лемма~A.1]{rudomanov2026everest}}]\label{lem:gronwall}
+Пусть $f\in\F_{L_0,L_1}^d$. Для любых $x,y\in\R^d$ выполнены неравенства
+\begin{align*}
+ &(\text{а}) & L_0+L_1\norm{\nabla f(y)}
+ &\le\bigl(L_0+L_1\norm{\nabla f(x)}\bigr)\exp\bigl(L_1\norm{y-x}\bigr),\\[4pt]
+ &(\text{б}) & \norm{\nabla f(y)-\nabla f(x)}
+ &\le\bigl(L_0+L_1\norm{\nabla f(x)}\bigr)\frac{\exp\bigl(L_1\norm{y-x}\bigr)-1}{L_1},
+\end{align*}
+где при $L_1=0$ дробь понимается как $\norm{y-x}$.
+\end{lemma}
+
+\begin{lemma}[лемма о спуске, {\citealp[лемма~3.1]{rudomanov2026everest}}]\label{lem:descent}
+Для любой точки $y\in\R^d$ точка
+\[
+ y^+=y-\frac{\nabla f(y)}{4\bigl(L_0+L_1\norm{\nabla f(y)}\bigr)}
+\]
+удовлетворяет неравенству
+\[
+ f(y^+)\le f(y)-\frac{5\norm{\nabla f(y)}^2}{24\bigl(L_0+L_1\norm{\nabla f(y)}\bigr)}.
+\]
+В частности, при $\Delta=f(y)-f^\ast$ выполнены оценки
+\begin{equation}\label{eq:grad-gap}
+\begin{gathered}
+ \norm{\nabla f(y)}^2\le 5\Delta\bigl(L_0+L_1\norm{\nabla f(y)}\bigr),\\[3pt]
+ \norm{\nabla f(y)}\le 5\bigl(\sqrt{L_0\Delta}+L_1\Delta\bigr),\\[3pt]
+ \norm{\nabla f(y)}^2\le 10L_0\Delta+25L_1^2\Delta^2 .
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+Покажем, как две последние оценки в~\eqref{eq:grad-gap} выводятся из первой.
+Из квадратного неравенства
+\[
+ \norm{\nabla f(y)}^2-5L_1\Delta\norm{\nabla f(y)}-5L_0\Delta\le 0
+\]
+следует оценка через больший корень:
+\begin{align*}
+ \norm{\nabla f(y)}
+ &\le\frac{5L_1\Delta+\sqrt{25L_1^2\Delta^2+20L_0\Delta}}{2}\\
+ &\le\frac{5L_1\Delta+5L_1\Delta+2\sqrt{5L_0\Delta}}{2}\\
+ &=5L_1\Delta+\sqrt{5L_0\Delta}\\
+ &\le 5\bigl(\sqrt{L_0\Delta}+L_1\Delta\bigr).
+\end{align*}
+Для квадрата нормы применим неравенство Юнга к произведению $5L_1\Delta\norm{\nabla f(y)}$:
+\begin{align*}
+ \norm{\nabla f(y)}^2
+ &\le 5L_0\Delta+5L_1\Delta\norm{\nabla f(y)}\\
+ &\le 5L_0\Delta+\frac{25L_1^2\Delta^2+\norm{\nabla f(y)}^2}{2}.
+\end{align*}
+Перенося половину $\norm{\nabla f(y)}^2$ в левую часть и умножая на $2$, получаем
+\[
+ \norm{\nabla f(y)}^2\le 10L_0\Delta+25L_1^2\Delta^2 .
+\]
+
+В доказательстве первого этапа используется функция
+\begin{equation}\label{eq:phi}
+ \Phi(G)=\frac{L_0}{L_1^2}\Bigl[\Bigl(1+\frac{L_1G}{L_0}\Bigr)
+      \log\Bigl(1+\frac{L_1G}{L_0}\Bigr)-\frac{L_1G}{L_0}\Bigr],
+ \qquad G\ge0,\quad L_1>0.
+\end{equation}
+
+\subsection{Вероятностные неравенства}\label{app:exp-bound}
+
+\begin{lemma}[субгауссовская производящая функция моментов]\label{lem:sg-mgf}
+Если случайная величина $Z$ удовлетворяет условиям $\E Z=0$ и $\E e^{Z^2}\le e$, то
+\[
+ \E e^{uZ}\le e^{u^2}\qquad\text{при всех }u\in\R .
+\]
+\end{lemma}
+
+\begin{proof}
+Рассмотрим два случая в зависимости от величины $|u|$.
+
+\begin{itemize}
+\item Случай $|u|>1$.
+По неравенству $uZ\le(u^2+Z^2)/2$ и неравенству Йенсена для вогнутой функции $t\mapsto\sqrt t$ получаем
+\begin{align*}
+ \E e^{uZ}
+ &\le e^{u^2/2}\,\E\bigl[e^{Z^2/2}\bigr]\\
+ &\le e^{u^2/2}\bigl(\E e^{Z^2}\bigr)^{1/2}\\
+ &\le e^{(u^2+1)/2}\\
+ &\le e^{u^2},
+\end{align*}
+где последнее неравенство выполнено, поскольку $u^2>1$.
+
+\item Случай $|u|\le1$.
+Разлагая экспоненту в степенной ряд и пользуясь тем, что $|u|^m\le u^2$ при всех $m\ge2$, имеем для любого $z\in\R$:
+\begin{align*}
+ e^{uz}-1-uz
+ &=\sum_{m=2}^\infty\frac{(uz)^m}{m!}\\
+ &\le u^2\sum_{m=2}^\infty\frac{|z|^m}{m!}\\
+ &=u^2\bigl(e^{|z|}-1-|z|\bigr).
+\end{align*}
+Чтобы оценить $e^s-1-s$ при $s\ge0$ через $e^{s^2}-1$, оценим нечётные степени через соседние чётные:
+\[
+ s^3\le\frac14 s^2+s^4,\qquad
+ s^{2j+1}\le\frac12\bigl(s^{2j}+s^{2j+2}\bigr)\qquad(j\ge2).
+\]
+Подставляя эти оценки в ряд для $e^s-1-s$, получаем
+\begin{align*}
+ e^s-1-s
+ &=\frac{s^2}{2}+\frac{s^3}{6}+\frac{s^4}{24}+\sum_{j=2}^\infty\Bigl(\frac{s^{2j+1}}{(2j+1)!}+\frac{s^{2j+2}}{(2j+2)!}\Bigr)\\
+ &\le\Bigl(\frac12+\frac1{24}\Bigr)s^2
+    +\Bigl(\frac16+\frac1{24}+\frac1{240}\Bigr)s^4\\
+ &\qquad+\sum_{j=3}^\infty\Bigl(\frac1{2(2j-1)!}+\frac1{(2j)!}+\frac1{2(2j+1)!}\Bigr)s^{2j}.
+\end{align*}
+Проверим коэффициенты при чётных степенях $s^{2j}$:
+\begin{gather*}
+ \frac12+\frac1{24}=\frac{13}{24}=\frac{13}{24\cdot 1!},\qquad
+ \frac16+\frac1{24}+\frac1{240}=\frac{17}{80}<\frac{13}{48}=\frac{13}{24\cdot 2!},\\
+ \frac1{2(2j-1)!}+\frac1{(2j)!}+\frac1{2(2j+1)!}<\frac{13}{24\cdot j!}\qquad(j\ge3).
+\end{gather*}
+Следовательно, для всех $s\ge0$ выполнено
+\[
+ e^s-1-s\le\frac{13}{24}\sum_{j=1}^\infty\frac{s^{2j}}{j!}=\frac{13}{24}\bigl(e^{s^2}-1\bigr).
+\]
+Подставляя $z=Z$, беря математическое ожидание и пользуясь условиями $\E Z=0$, $\E e^{Z^2}\le e$ и неравенством $(13/24)(e-1)<1$, получаем
+\begin{align*}
+ \E e^{uZ}
+ &\le 1+\frac{13}{24}u^2\bigl(\E e^{Z^2}-1\bigr)\\
+ &\le 1+\frac{13}{24}(e-1)u^2\\
+ &<1+u^2\\
+ &\le e^{u^2}.\qedhere
+\end{align*}
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[максимальное экспоненциальное неравенство]\label{lem:exp-bound}
+Пусть $(\F_i)_{i=0}^n$ --- возрастающая последовательность $\sigma$-алгебр,
+$X_i$ измерима относительно $\F_i$, а $c_i\ge0$ --- относительно $\F_{i-1}$.
+Если $\E[\exp(X_i)\mid\F_{i-1}]\le\exp(c_i)$ и $\sum_{i=1}^n c_i\le C$ почти наверное, то при любом $b>0$
+\[
+ \Prob\Bigl\{\max_{1\le k\le n}\sum_{i=1}^k X_i>C+b\Bigr\}\le e^{-b}.
+\]
+\end{lemma}
+
+\begin{proof}
+Определим последовательность случайных величин $M_0=1$ и
+\[
+ M_k=\exp\biggl(\sum_{i=1}^k(X_i-c_i)\biggr),\qquad k=1,\dots,n,
+\]
+а также момент остановки
+\[
+ \tau=\min\Bigl(\bigl\{k\in\{1,\dots,n\}:M_k>e^b\bigr\}\cup\{n\}\Bigr).
+\]
+Для каждого $k=1,\dots,n$ событие $\{\tau\ge k\}$ и случайные величины $M_{k-1},c_k$ измеримы
+относительно $\F_{k-1}$. По свойству башни условного математического ожидания имеем
+\begin{align*}
+ \E\bigl[M_{\tau\wedge k}-M_{\tau\wedge(k-1)}\bigr]
+ &=\E\bigl[\one\{\tau\ge k\}(M_k-M_{k-1})\bigr]\\
+ &=\E\Bigl[\one\{\tau\ge k\}\,M_{k-1}\bigl(e^{-c_k}\E[\exp(X_k)\mid\F_{k-1}]-1\bigr)\Bigr]\\
+ &\le 0.
+\end{align*}
+Суммируя эти неравенства по $k=1,\dots,n$, получаем
+\[
+ \E[M_\tau]\le\E[M_0]=1.
+\]
+Поскольку $c_i\ge0$ и $\sum_{i=1}^n c_i\le C$ почти наверное, при каждом $k\in\{1,\dots,n\}$
+выполнено $\sum_{i=1}^k c_i\le C$. Значит, если $\max_{1\le k\le n}\sum_{i=1}^k X_i>C+b$, то
+\[
+ \max_{1\le k\le n}\sum_{i=1}^k(X_i-c_i)>b,
+\]
+откуда $\max_{1\le k\le n} M_k>e^b$, и по определению момента остановки $\tau$ выполнено $M_\tau>e^b$.
+Применяя неравенство Маркова к неотрицательной величине $M_\tau$, получаем
+\begin{align*}
+ \Prob\Bigl\{\max_{1\le k\le n}\sum_{i=1}^k X_i>C+b\Bigr\}
+ &\le\Prob\bigl\{M_\tau>e^b\bigr\}\\
+ &\le e^{-b}\E[M_\tau]\\
+ &\le e^{-b}.\qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[максимальное неравенство Бернштейна]\label{lem:bernstein}
+Пусть случайные величины $Z_1,\dots,Z_n$ согласованы с возрастающим семейством
+$\sigma$-алгебр (фильтрацией) $(\F_i)_{i=0}^n$ и почти наверное удовлетворяют условиям
+\[
+ \E[Z_i\mid\F_{i-1}]=0,\qquad
+ |Z_i|\le M,\qquad
+ \sum_{i=1}^n \E[Z_i^2\mid\F_{i-1}]\le V_0
+\]
+для детерминированных постоянных $M>0$ и $V_0\ge0$. Тогда при любом $b>0$ с вероятностью
+не меньше $1-e^{-b}$ выполнено
+\[
+ \max_{1\le k\le n}\sum_{i=1}^k Z_i\le\sqrt{2V_0b}+\frac{Mb}{3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Если $V_0=0$, то $Z_i=0$ почти наверное и оценка тривиальна. Далее считаем $V_0>0$.
+Возьмём произвольное $\lambda\in(0,3/M)$. Пользуясь условиями $\E[Z_i\mid\F_{i-1}]=0$, $|Z_i|\le M$
+и элементарным неравенством $j!\ge 2\cdot 3^{j-2}$ при всех $j\ge2$, получаем
+\begin{align*}
+ \E\bigl[e^{\lambda Z_i}\mid\F_{i-1}\bigr]
+ &=1+\sum_{j=2}^\infty\frac{\lambda^j\E[Z_i^j\mid\F_{i-1}]}{j!}\\
+ &\le 1+\frac{\lambda^2\E[Z_i^2\mid\F_{i-1}]}{2}\sum_{j=2}^\infty\Bigl(\frac{\lambda M}{3}\Bigr)^{j-2}\\
+ &=1+\frac{\lambda^2\E[Z_i^2\mid\F_{i-1}]}{2(1-\lambda M/3)}\\
+ &\le\exp\biggl(\frac{\lambda^2\E[Z_i^2\mid\F_{i-1}]}{2(1-\lambda M/3)}\biggr).
+\end{align*}
+Применим лемму~\ref{lem:exp-bound} к величинам
+\[
+ X_i=\lambda Z_i,\qquad
+ c_i=\frac{\lambda^2\E[Z_i^2\mid\F_{i-1}]}{2(1-\lambda M/3)}.
+\]
+По условию на сумму условных дисперсий почти наверное выполнено
+\[
+ \sum_{i=1}^n c_i\le\frac{\lambda^2 V_0}{2(1-\lambda M/3)}.
+\]
+Следовательно, после деления на $\lambda>0$ с вероятностью не меньше $1-e^{-b}$ имеем
+\[
+ \max_{1\le k\le n}\sum_{i=1}^k Z_i\le\frac{\lambda V_0}{2(1-\lambda M/3)}+\frac{b}{\lambda}.
+\]
+Выберем параметр
+\[
+ \lambda=\biggl(\sqrt{\frac{V_0}{2b}}+\frac{M}{3}\biggr)^{-1}\in\Bigl(0,\frac3M\Bigr).
+\]
+Для этого значения выполнено тождество
+\[
+ 1-\frac{\lambda M}{3}=\lambda\sqrt{\frac{V_0}{2b}}.
+\]
+Подставляя его в полученную оценку, приходим к требуемому неравенству:
+\begin{align*}
+ \frac{\lambda V_0}{2(1-\lambda M/3)}+\frac{b}{\lambda}
+ &=\frac{\lambda V_0}{2\lambda\sqrt{V_0/(2b)}}+b\biggl(\sqrt{\frac{V_0}{2b}}+\frac{M}{3}\biggr)\\
+ &=\sqrt{\frac{V_0b}{2}}+\sqrt{\frac{V_0b}{2}}+\frac{Mb}{3}\\
+ &=\sqrt{2V_0b}+\frac{Mb}{3}.\qedhere
+\end{align*}
+\end{proof}

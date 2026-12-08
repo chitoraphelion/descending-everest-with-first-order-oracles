@@ -1,0 +1,1011 @@
+\section{Доказательства верхней оценки}\label{app:upper}
+
+\subsection{Неравенство в точке минимума}\label{app:upper-first}
+
+Докажем оценку~\eqref{eq:depth} для любой точки $x\in\R^d$ с $\nabla f(x)\ne0$.
+Обозначим единичное направление градиента через
+\[
+ e=\frac{\nabla f(x)}{\norm{\nabla f(x)}}.
+\]
+Для произвольного $q\ge0$ рассмотрим точку $x^\ast+qe$. По формуле Ньютона--Лейбница,
+неравенству Коши--Буняковского, лемме~\ref{lem:gronwall}(б) и равенству $\nabla f(x^\ast)=0$ получаем
+\begin{align*}
+ f(x^\ast+qe)-f^\ast
+ &=\int_0^q\ip{\nabla f(x^\ast+se)}{e}\,ds\\
+ &\le\int_0^q\norm{\nabla f(x^\ast+se)-\nabla f(x^\ast)}\,ds\\
+ &\le\int_0^q\frac{L_0}{L_1}\bigl(e^{L_1s}-1\bigr)\,ds\\
+ &=\frac{L_0}{L_1^2}\bigl(e^{L_1q}-1-L_1q\bigr).
+\end{align*}
+С другой стороны, по выпуклости функции $f$ в точке $x$ выполнено
+\begin{align*}
+ f(x^\ast+qe)-f^\ast
+ &\ge\bigl(f(x)-f^\ast\bigr)+\ip{\nabla f(x)}{x^\ast+qe-x}\\
+ &\ge\ip{\nabla f(x)}{x^\ast-x}+q\norm{\nabla f(x)}.
+\end{align*}
+Сравнивая верхнюю и нижнюю оценки на $f(x^\ast+qe)-f^\ast$, получаем для всех $q\ge0$:
+\[
+ \ip{\nabla f(x)}{x-x^\ast}
+ \ge q\norm{\nabla f(x)}-\frac{L_0}{L_1^2}\bigl(e^{L_1q}-1-L_1q\bigr).
+\]
+Максимум правой части по $q\ge0$ достигается при
+\[
+ q=\frac{1}{L_1}\log\Bigl(1+\frac{L_1\norm{\nabla f(x)}}{L_0}\Bigr)
+\]
+и равен $\Phi(\norm{\nabla f(x)})$ из~\eqref{eq:phi}. Полагая $t=L_1\norm{\nabla f(x)}/L_0>0$ и
+деля на $\norm{\nabla f(x)}$, приходим к~\eqref{eq:depth}:
+\begin{align*}
+ \Bigl\langle\frac{\nabla f(x)}{\norm{\nabla f(x)}},x-x^\ast\Bigr\rangle
+ &\ge\frac{\Phi(\norm{\nabla f(x)})}{\norm{\nabla f(x)}}\\
+ &=\frac{1}{L_1}\Bigl[\Bigl(1+\frac1t\Bigr)\log(1+t)-1\Bigr]\\
+ &\ge\frac{\log(1+t)-1}{L_1}\\
+ &=\frac{\log\bigl(1+L_1\norm{\nabla f(x)}/L_0\bigr)-1}{L_1}.
+\end{align*}
+
+\subsection{Потенциал и число итераций второго этапа}\label{app:upper-energy}
+
+\begin{proof}[Доказательство леммы~\ref{lem:second-energy}\proofup{lem:second-energy}]
+Положим $\tilde e_k=g_{k,2}-\nabla f(y_k)$. По условию леммы выполнены оценки
+$\norm{g_{k,1}-\nabla f(y_k)}\le\gamma$ и $\norm{\tilde e_k}\le\gamma$.
+По неравенству треугольника и определению $L_k=L_0+L_1(\norm{g_{k,1}}+\gamma)$ отсюда следуют
+\begin{align*}
+ L_0+L_1\norm{\nabla f(y_k)}
+ &\le L_0+L_1\bigl(\norm{g_{k,1}}+\norm{\nabla f(y_k)-g_{k,1}}\bigr)\\
+ &\le L_0+L_1(\norm{g_{k,1}}+\gamma)\\
+ &=L_k
+\end{align*}
+и аналогично для второго стохастического градиента:
+\begin{align*}
+ L_1\norm{g_{k,2}}
+ &\le L_1\bigl(\norm{g_{k,1}}+\norm{g_{k,1}-\nabla f(y_k)}+\norm{\tilde e_k}\bigr)\\
+ &\le L_1(\norm{g_{k,1}}+2\gamma)\\
+ &\le 2L_k .
+\end{align*}
+
+\paragraph{Шаг 1. Выпуклое представление точки $x_{k+1}$}
+Введём вспомогательную точку и вес
+\[
+ \tilde x_{k+1}=(1-r_k)x_k+r_k v_{k+1}=y_k-\alpha_k r_k g_{k,2},\qquad
+ \theta_k=\frac{\alpha_k}{A_{k+1}r_k}.
+\]
+Поскольку $\alpha_k\le A_k r_k/(1-r_k)$, имеем $\alpha_k(1-r_k)\le A_k r_k$, то есть
+$\alpha_k\le (A_k+\alpha_k)r_k=A_{k+1}r_k$, откуда $\theta_k\in(0,1]$. При этом
+\begin{align*}
+ (1-\theta_k)x_k+\theta_k\tilde x_{k+1}
+ &=(1-\theta_k)x_k+\theta_k\bigl((1-r_k)x_k+r_k v_{k+1}\bigr)\\
+ &=(1-\theta_k r_k)x_k+\theta_k r_k v_{k+1}\\
+ &=\Bigl(1-\frac{\alpha_k}{A_{k+1}}\Bigr)x_k+\frac{\alpha_k}{A_{k+1}}v_{k+1}\\
+ &=\frac{A_k x_k+\alpha_k v_{k+1}}{A_{k+1}}\\
+ &=x_{k+1}.
+\end{align*}
+
+\paragraph{Шаг 2. Локальная квадратичная оценка на отрезке $[y_k,\tilde x_{k+1}]$}
+По определению $\alpha_k$ выполнено $\alpha_k\le 2/(5L_k r_k)$, откуда
+\[
+ \alpha_k r_k\le\frac{2}{5L_k},\qquad
+ L_1\alpha_k r_k\norm{g_{k,2}}
+ \le\frac{2L_1\norm{g_{k,2}}}{5L_k}
+ \le\frac{4}{5}.
+\]
+Функция $u\mapsto(e^u-1-u)/u^2$ возрастает при $u>0$, поэтому при всех $u\in(0,4/5]$
+\[
+ \frac{e^u-1-u}{u^2}
+ \le\frac{e^{4/5}-1-4/5}{(4/5)^2}
+ =\frac{25}{16}\Bigl(e^{4/5}-\frac95\Bigr)
+ <\frac23 .
+\]
+Интегрируя вдоль отрезка $[y_k,\tilde x_{k+1}]$ (где $\tilde x_{k+1}-y_k=-\alpha_k r_k g_{k,2}$)
+и применяя лемму~\ref{lem:gronwall}(б) вместе с $L_0+L_1\norm{\nabla f(y_k)}\le L_k$, получаем
+\begin{align*}
+ f(\tilde x_{k+1})-f(y_k)
+ &=-\alpha_k r_k\ip{\nabla f(y_k)}{g_{k,2}}
+   +\int_0^{\alpha_k r_k}\ip{\nabla f(y_k-sg_{k,2})-\nabla f(y_k)}{-g_{k,2}}\,ds\\
+ &\le -\alpha_k r_k\ip{\nabla f(y_k)}{g_{k,2}}
+   +\bigl(L_0+L_1\norm{\nabla f(y_k)}\bigr)\norm{g_{k,2}}
+    \int_0^{\alpha_k r_k}\frac{e^{L_1s\norm{g_{k,2}}}-1}{L_1}\,ds\\
+ &\le -\alpha_k r_k\ip{\nabla f(y_k)}{g_{k,2}}
+   +L_k\frac{e^{L_1\alpha_k r_k\norm{g_{k,2}}}-1-L_1\alpha_k r_k\norm{g_{k,2}}}{L_1^2}\\
+ &\le -\alpha_k r_k\ip{\nabla f(y_k)}{g_{k,2}}
+   +\frac23 L_k(\alpha_k r_k)^2\norm{g_{k,2}}^2\\
+ &\le -\alpha_k r_k\ip{\nabla f(y_k)}{g_{k,2}}
+   +\frac4{15}\alpha_k r_k\norm{g_{k,2}}^2 ,
+\end{align*}
+где в последнем переходе подставлено $L_k\alpha_k r_k\le 2/5$.
+
+\paragraph{Шаг 3. Изменение функциональной части потенциала}
+По выпуклости $f$ и равенству $x_{k+1}=(1-\theta_k)x_k+\theta_k\tilde x_{k+1}$ имеем
+\begin{align*}
+ A_{k+1}\bigl(f(x_{k+1})-f^\ast\bigr)-A_k\bigl(f(x_k)-f^\ast\bigr)
+ &\le A_{k+1}\Bigl[(1-\theta_k)\bigl(f(x_k)-f^\ast\bigr)+\theta_k\bigl(f(\tilde x_{k+1})-f^\ast\bigr)\Bigr]\\
+ &\qquad -A_k\bigl(f(x_k)-f^\ast\bigr)\\
+ &=\frac{\alpha_k}{r_k}\Bigl[f(\tilde x_{k+1})-(1-r_k)f(x_k)-r_k f^\ast\Bigr],
+\end{align*}
+поскольку $A_{k+1}\theta_k=\alpha_k/r_k$ и $A_{k+1}(1-\theta_k)-A_k=\alpha_k-\alpha_k/r_k=-\alpha_k(1-r_k)/r_k$.
+Применим выпуклость $f$ в точке $y_k$ к значениям $f(x_k)$ и $f^\ast$:
+\begin{align*}
+ (1-r_k)f(x_k)+r_k f^\ast
+ &\ge f(y_k)+\ip{\nabla f(y_k)}{(1-r_k)(x_k-y_k)+r_k(x^\ast-y_k)}\\
+ &=f(y_k)-r_k\ip{\nabla f(y_k)}{v_k-x^\ast},
+\end{align*}
+где использовано тождество $(1-r_k)(y_k-x_k)+r_k(y_k-x^\ast)=r_k(v_k-x^\ast)$, вытекающее из
+$y_k=(1-r_k)x_k+r_k v_k$. Подставляя эту оценку и результат шага~2, получаем
+\begin{align*}
+ A_{k+1}\bigl(f(x_{k+1})-f^\ast\bigr)-A_k\bigl(f(x_k)-f^\ast\bigr)
+ &\le\frac{\alpha_k}{r_k}\bigl(f(\tilde x_{k+1})-f(y_k)\bigr)
+    +\alpha_k\ip{\nabla f(y_k)}{v_k-x^\ast}\\
+ &\le\alpha_k\ip{\nabla f(y_k)}{v_k-x^\ast}
+    -\alpha_k^2\ip{\nabla f(y_k)}{g_{k,2}}
+    +\frac4{15}\alpha_k^2\norm{g_{k,2}}^2 .
+\end{align*}
+
+\paragraph{Шаг 4. Изменение квадратичной части и сложение}
+Для обновления $v_{k+1}=v_k-\alpha_k g_{k,2}$ выполнено точное тождество
+\[
+ \frac12\bigl(\norm{v_{k+1}-x^\ast}^2-\norm{v_k-x^\ast}^2\bigr)
+ =-\alpha_k\ip{g_{k,2}}{v_k-x^\ast}+\frac{\alpha_k^2}{2}\norm{g_{k,2}}^2 .
+\]
+Складывая его с оценкой шага~3 и пользуясь равенством $\nabla f(y_k)-g_{k,2}=-\tilde e_k$, получаем
+\begin{align*}
+ \mathcal E(A_{k+1},x_{k+1},v_{k+1})-\mathcal E(A_k,x_k,v_k)
+ &\le -\alpha_k\ip{\tilde e_k}{v_k-x^\ast}
+     -\alpha_k^2\ip{\nabla f(y_k)}{g_{k,2}}
+     +\frac{23}{30}\alpha_k^2\norm{g_{k,2}}^2\\
+ &= -\alpha_k\ip{\tilde e_k}{v_k-x^\ast}
+    -\frac7{30}\alpha_k^2\norm{g_{k,2}}^2
+    +\alpha_k^2\ip{\tilde e_k}{g_{k,2}}.
+\end{align*}
+Подставим сюда $g_{k,2}=\nabla f(y_k)+\tilde e_k$:
+\begin{align*}
+ -\frac7{30}\norm{g_{k,2}}^2+\ip{\tilde e_k}{g_{k,2}}
+ &=-\frac7{30}\norm{\nabla f(y_k)}^2
+   -\frac{14}{30}\ip{\tilde e_k}{\nabla f(y_k)}
+   -\frac7{30}\norm{\tilde e_k}^2
+   +\ip{\tilde e_k}{\nabla f(y_k)}
+   +\norm{\tilde e_k}^2\\
+ &=-\frac7{30}\norm{\nabla f(y_k)}^2
+   +\frac8{15}\ip{\tilde e_k}{\nabla f(y_k)}
+   +\frac{23}{30}\norm{\tilde e_k}^2.
+\end{align*}
+По неравенству Юнга имеем
+\[
+ \frac8{15}\ip{\tilde e_k}{\nabla f(y_k)}
+ \le\frac1{15}\norm{\nabla f(y_k)}^2+\frac{16}{15}\norm{\tilde e_k}^2.
+\]
+Объединяя оба равенства и замечая, что
+\[
+ -\frac{7}{30}+\frac{1}{15}=-\frac{1}{6},\qquad
+ \frac{23}{30}+\frac{16}{15}=\frac{55}{30}=\frac{11}{6},
+\]
+окончательно получаем
+\[
+ \mathcal E(A_{k+1},x_{k+1},v_{k+1})-\mathcal E(A_k,x_k,v_k)
+ \le -\alpha_k\ip{\tilde e_k}{v_k-x^\ast}
+     -\frac{\alpha_k^2}{6}\norm{\nabla f(y_k)}^2
+     +\frac{11}{6}\alpha_k^2\norm{\tilde e_k}^2 .\qedhere
+\]
+\end{proof}
+
+\paragraph{Замечание о разных границах ошибки}
+То же доказательство дословно проходит в подразделе~\ref{sec:heavy-upper} при разных границах ошибки
+$\norm{\widetilde\nabla f(y_k)-\nabla f(y_k)}\le\gamma$ и $\norm{\tilde e_k}\le\tau$ (где $\tau\ge\gamma$),
+если определить локальную оценку гладкости как
+\[
+ L_k=L_0+L_1\Bigl(\norm{\widetilde\nabla f(y_k)}+\frac{\gamma+\tau}{2}\Bigr).
+\]
+Действительно, поскольку $(\gamma+\tau)/2\ge\gamma$, снова выполнены оба исходных неравенства:
+\begin{gather*}
+ L_0+L_1\norm{\nabla f(y_k)}
+ \le L_0+L_1\bigl(\norm{\widetilde\nabla f(y_k)}+\gamma\bigr)
+ \le L_k,\\
+ L_1\norm{g_{k,2}}
+ \le L_1\bigl(\norm{\widetilde\nabla f(y_k)}+\gamma+\tau\bigr)
+ \le 2L_k .
+\end{gather*}
+
+\begin{lemma}[подсчёт итераций]\label{lem:second-count}
+Пусть $\norm{w-x^\ast}\le R$, $f(w)-f^\ast\le\Delta$ при $\Delta>\varepsilon$,
+и на всех выполненных итерациях $k$ алгоритма~\ref{alg:second} верны условия
+леммы~\ref{lem:second-energy} и для $\tilde e_k=g_{k,2}-\nabla f(y_k)$ выполнено
+\begin{equation}\label{eq:errors-budget}
+ \sum_{k}\Bigl(-\alpha_k\ip{\tilde e_k}{v_k-x^\ast}+\frac{11}{6}\alpha_k^2\norm{\tilde e_k}^2\Bigr)\le\frac{9}{10} R^2 .
+\end{equation}
+Если
+\begin{equation}\label{eq:count-cond}
+ K\ge\frac{3R^2}{2\varepsilon\,\alpha_{\max}}
+    +\max\biggl\{3\log\frac{15\Delta}{\varepsilon},\;11\Bigl(L_1R\log\frac{15\Delta}{\varepsilon}\Bigr)^{2/3}\biggr\}
+    +9\sqrt{\frac{(L_0+2L_1\gamma)R^2}{\varepsilon}} ,
+\end{equation}
+то алгоритм~\ref{alg:second} достигает $A_{k+1}\ge 3R^2/(2\varepsilon)$ и выдаёт точку с невязкой не больше $\varepsilon$.
+(При разных границах ошибки $\gamma\le\tau$ в последнем слагаемом вместо $L_0+2L_1\gamma$ стоит $L_0+L_1(3\gamma+\tau)/2$.)
+\end{lemma}
+
+\begin{proof}
+При начальном значении $A_0=R^2/(10\Delta)$ и начальных точках $x_0=v_0=w$ имеем
+\begin{align*}
+ \mathcal E(A_0,x_0,v_0)
+ &=A_0\bigl(f(w)-f^\ast\bigr)+\frac12\norm{w-x^\ast}^2\\
+ &\le\frac{R^2}{10\Delta}\cdot\Delta+\frac12 R^2\\
+ &=\frac35 R^2.
+\end{align*}
+Суммируя~\eqref{eq:second-energy} по всем выполненным итерациям $k=0,\dots,m-1$ и подставляя~\eqref{eq:errors-budget}, получаем
+\begin{equation}\label{eq:sum-energy}
+ \mathcal E(A_m,x_m,v_m)+\frac16\sum_{k=0}^{m-1} \alpha_k^2\norm{\nabla f(y_k)}^2
+ \le\mathcal E(A_0,x_0,v_0)+\frac{9}{10}R^2
+ \le\frac32 R^2 .
+\end{equation}
+Если на некоторой итерации выполнено $A_m\ge 3R^2/(2\varepsilon)$, то из~\eqref{eq:sum-energy} немедленно следует
+\[
+ f(x_m)-f^\ast\le\frac{\mathcal E(A_m,x_m,v_m)}{A_m}\le\frac{3R^2/2}{3R^2/(2\varepsilon)}=\varepsilon .
+\]
+
+Предположим от противного, что после всех $K$ итераций выполнено $A_K<3R^2/(2\varepsilon)$.
+Разобьём множество итераций $\{0,\dots,K-1\}$ на четыре подмножества по активному аргументу
+в определении $\alpha_k$ в строке~7 алгоритма~\ref{alg:second} и оценим мощность каждого подмножества.
+
+\begin{itemize}
+\item Случай 1: $\alpha_k=\alpha_{\max}$.
+Так как $\alpha_k>0$ на всех шагах и
+\[
+ \sum_{k=0}^{K-1}\alpha_k=A_K-A_0<\frac{3R^2}{2\varepsilon},
+\]
+число итераций с $\alpha_k=\alpha_{\max}$ строго меньше
+\[
+ \frac{3R^2}{2\varepsilon\,\alpha_{\max}}.
+\]
+
+\item Случай 2: $\alpha_k=A_k r_k/(1-r_k)$ при $r_k=r_{\max}$.
+На каждом таком шаге выполнено $A_{k+1}=A_k+\alpha_k=A_k/(1-r_{\max})$, поэтому логарифм
+веса $A_k$ увеличивается на
+\[
+ \log A_{k+1}-\log A_k
+ =\log\frac{1}{1-r_{\max}}
+ =-\log(1-r_{\max})
+ \ge r_{\max}.
+\]
+Суммарный рост $\log A_k$ за все итерации строго меньше
+\[
+ \log\frac{A_K}{A_0}
+ <\log\frac{3R^2/(2\varepsilon)}{R^2/(10\Delta)}
+ =\log\frac{15\Delta}{\varepsilon}.
+\]
+Следовательно, число итераций в случае~2 строго меньше
+\[
+ \frac{1}{r_{\max}}\log\frac{15\Delta}{\varepsilon}.
+\]
+
+\item Случай 3: $\alpha_k=A_k r_k/(1-r_k)$ при $r_k=\bigl(12(L_0+2L_1\gamma)A_k\bigr)^{-1/2}$.
+Снова $A_{k+1}=A_k/(1-r_k)$. Пользуясь элементарным неравенством
+$(1-r)^{-1/2}-1\ge r/2$ при $r\in(0,1)$, получаем
+\begin{align*}
+ \sqrt{A_{k+1}}-\sqrt{A_k}
+ &=\sqrt{A_k}\Bigl(\frac1{\sqrt{1-r_k}}-1\Bigr)\\
+ &\ge\frac12\sqrt{A_k}\,r_k\\
+ &=\frac{1}{2\sqrt{12(L_0+2L_1\gamma)}}\\
+ &=\frac{1}{4\sqrt{3(L_0+2L_1\gamma)}} .
+\end{align*}
+Поскольку $\sqrt{A_K}<\sqrt{3/(2\varepsilon)}\,R$, число таких итераций строго меньше
+\[
+ 4\sqrt{3(L_0+2L_1\gamma)}\cdot\sqrt{\frac{3R^2}{2\varepsilon}}
+ =6\sqrt2\,\sqrt{\frac{(L_0+2L_1\gamma)R^2}{\varepsilon}}
+ <9\sqrt{\frac{(L_0+2L_1\gamma)R^2}{\varepsilon}} .
+\]
+
+\item Случай 4: $\alpha_k=2/(5L_k r_k)<A_k r_k/(1-r_k)$.
+По построению алгоритма $r_k\le 1/2$ и $12(L_0+2L_1\gamma)A_k r_k^2\le 1$, поэтому
+\begin{align*}
+ \frac{2}{5L_k r_k}
+ &<\frac{A_k r_k}{1-r_k}\\
+ &\le 2A_k r_k\\
+ &\le\frac{1}{6(L_0+2L_1\gamma)r_k}.
+\end{align*}
+Умножая крайние части на $r_k$ и выражая $L_k$, находим
+\[
+ L_k>\frac{12}{5}(L_0+2L_1\gamma).
+\]
+С другой стороны, из условия $\norm{g_{k,1}-\nabla f(y_k)}\le\gamma$ следует
+\begin{align*}
+ L_k
+ &=L_0+L_1(\norm{g_{k,1}}+\gamma)\\
+ &\le (L_0+2L_1\gamma)+L_1\norm{\nabla f(y_k)}\\
+ &<\frac{5}{12}L_k+L_1\norm{\nabla f(y_k)}.
+\end{align*}
+Перенося $(5/12)L_k$ в левую часть, получаем
+\[
+ L_k<\frac{12}{7}L_1\norm{\nabla f(y_k)}.
+\]
+Подставляя эту оценку в $\alpha_k\norm{\nabla f(y_k)}$ и пользуясь $r_k\le r_{\max}$, имеем
+\begin{align*}
+ \alpha_k\norm{\nabla f(y_k)}
+ &=\frac{2\norm{\nabla f(y_k)}}{5L_k r_k}\\
+ &>\frac{2\cdot 7}{5\cdot 12\,L_1 r_k}\\
+ &\ge\frac{7}{30L_1 r_{\max}}.
+\end{align*}
+Из~\eqref{eq:sum-energy} следует $\sum_{k=0}^{K-1}\alpha_k^2\norm{\nabla f(y_k)}^2\le 9R^2$,
+поэтому число итераций в случае~4 строго меньше
+\[
+ \frac{9R^2}{\bigl(7/(30L_1 r_{\max})\bigr)^2}
+ =\frac{8100}{49}(L_1R)^2r_{\max}^2 .
+\]
+\end{itemize}
+
+Оценим теперь сумму числа итераций в случаях~2 и~4 для выбора $r_{\max}$ из алгоритма~\ref{alg:second}:
+\begin{itemize}
+\item Если $r_{\max}=1/2$, то минимум в определении $r_{\max}$ достигается на первом аргументе,
+откуда
+\[
+ \frac12\le\frac17\biggl(\frac{\log(15\Delta/\varepsilon)}{(L_1R)^2}\biggr)^{1/3},
+ \qquad\text{то есть}\qquad
+ (L_1R)^2\le\frac{8}{343}\log\frac{15\Delta}{\varepsilon}.
+\]
+Подставляя $r_{\max}=1/2$ и это неравенство, получаем для суммы случаев~2 и~4:
+\begin{align*}
+ \frac{1}{r_{\max}}\log\frac{15\Delta}{\varepsilon}+\frac{8100}{49}(L_1R)^2r_{\max}^2
+ &\le 2\log\frac{15\Delta}{\varepsilon}
+     +\frac{8100}{49}\cdot\frac{8}{343}\cdot\frac14\log\frac{15\Delta}{\varepsilon}\\
+ &=\Bigl(2+\frac{16200}{16807}\Bigr)\log\frac{15\Delta}{\varepsilon}\\
+ &<3\log\frac{15\Delta}{\varepsilon}.
+\end{align*}
+\item Если минимум в определении $r_{\max}$ достигается на втором аргументе, то есть
+\[
+ r_{\max}=\frac{1}{7}\biggl(\frac{\log(15\Delta/\varepsilon)}{(L_1R)^2}\biggr)^{1/3},
+\]
+то прямая подстановка даёт
+\begin{align*}
+ \frac{1}{r_{\max}}\log\frac{15\Delta}{\varepsilon}+\frac{8100}{49}(L_1R)^2r_{\max}^2
+ &=\Bigl(7+\frac{8100}{49\cdot 49}\Bigr)\Bigl(L_1R\log\frac{15\Delta}{\varepsilon}\Bigr)^{2/3}\\
+ &=\Bigl(7+\frac{8100}{2401}\Bigr)\Bigl(L_1R\log\frac{15\Delta}{\varepsilon}\Bigr)^{2/3}\\
+ &<11\Bigl(L_1R\log\frac{15\Delta}{\varepsilon}\Bigr)^{2/3}.
+\end{align*}
+\end{itemize}
+Складывая оценки по всем четырём случаям, получаем, что общее число итераций $K$ строго меньше
+правой части~\eqref{eq:count-cond}. Полученное противоречие завершает доказательство.
+\end{proof}
+
+\subsection{Оценка случайных ошибок при лёгких хвостах}\label{app:upper-noise}
+
+Фиксируем успешную реализацию первого этапа, на которой $\norm{w-x^\ast}\le R$ и
+$f(w)-f^\ast\le\Delta=R(\norm{g}+\gamma)$, и обозначим $b=\log(16/\delta)>4$.
+Зададим возрастающее семейство $\sigma$-алгебр (фильтрацию), описывающее историю
+наблюдений, доступную методу перед выбором $g_{k,2}$ на итерации $k$:
+\[
+ \F_k=\sigma\bigl(\text{выборки первого этапа};\ g_{0,1},g_{0,2},\dots,g_{k-1,1},g_{k-1,2};\ g_{k,1}\bigr),
+ \qquad k=0,\dots,K-1,
+\]
+и обозначим через $\F_K$ всю историю обоих этапов. Тогда $\alpha_k$ и $v_k$ измеримы
+относительно $\F_k$, а второй стохастический градиент $g_{k,2}$ на итерации $k$ не зависит
+от $\F_k$. (В подразделе~\ref{app:upper-heavy} будет использоваться другая фильтрация $\mathcal G_k$,
+где роль $g_{k,1}$ играет робастная оценка $\widetilde\nabla f(y_k)$.)
+
+Дополняя суммы нулями после остановки алгоритма~\ref{alg:second} до $K$ слагаемых,
+на каждой траектории имеем детерминированные оценки весов:
+\begin{equation}\label{eq:weight-noise}
+ \alpha_k\le\alpha_{\max},\qquad
+ \sum_{k=0}^{K-1}\alpha_k\le\frac{3R^2}{\varepsilon},\qquad
+ \sum_{k=0}^{K-1}\alpha_k^2\le K\alpha_{\max}^2 .
+\end{equation}
+Проверим вторую из этих оценок: на каждой итерации до остановки выполнено
+$A_k<3R^2/(2\varepsilon)$ и $r_k\le 1/2$, откуда
+\[
+ \alpha_k\le\frac{A_k r_k}{1-r_k}\le A_k,
+\]
+и поэтому даже на последнем шаге накопленный вес удовлетворяет
+\[
+ \sum_{k=0}^{K-1}\alpha_k\le A_{k+1}=A_k+\alpha_k\le 2A_k<\frac{3R^2}{\varepsilon}.
+\]
+Чтобы контролировать норму $\norm{v_k-x^\ast}$ без проекций (по схеме индукции
+из~\citealp{gorbunov2020stochastic}), введём $\F_k$-измеримый индикатор
+\[
+ \chi_k=\one\bigl\{\norm{v_k-x^\ast}\le\sqrt3\,R\bigr\}.
+\]
+
+\begin{lemma}[оценка ошибок при лёгких хвостах]\label{lem:noise-budget}
+Пусть $K\ge\max\{100,\,L_1R+1\}$, параметры $\gamma$ и $\alpha_{\max}$ выбраны
+по~\eqref{eq:light-params}, и $b=\log(16/\delta)>4$. Тогда суммарное число обращений
+алгоритмов~\ref{alg:first} и~\ref{alg:second} не превосходит $3K$, и с вероятностью
+не меньше $1-3e^{-b}>1-\delta$ одновременно выполнены:
+\begin{enumerate}
+\item[(а)] условия лемм~\ref{lem:first} и~\ref{lem:second-energy} (все индивидуальные ошибки
+оракула не превосходят $\gamma$);
+\item[(б)] оценка траектории $\norm{v_m-x^\ast}<\sqrt3\,R$ на всех выполненных
+итерациях $m$ и оценка суммарной ошибки~\eqref{eq:errors-budget}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}
+\item Сначала подсчитаем обращения и оценим индивидуальные ошибки.
+Первый этап делает не более $\lfloor L_1R\rfloor+1\le K$ обращений, второй --- не более $2K$
+(по два на итерацию), поэтому суммарное число обращений к оракулу не превосходит $3K$.
+При $\sigma=0$ все ошибки нулевые. При $\sigma>0$ по~\eqref{eq:light-tail}, объединению
+событий по всем обращениям и выбору $\gamma=\sigma\sqrt{b+\log(3eK)}$ в~\eqref{eq:light-params} имеем
+\begin{align*}
+ \Prob\bigl\{\exists j:\norm{g(x_j,\xi_j)-\nabla f(x_j)}>\gamma\bigr\}
+ &\le 3K\exp\Bigl(1-\frac{\gamma^2}{\sigma^2}\Bigr)\\
+ &=3K\exp\bigl(1-b-\log(3eK)\bigr)\\
+ &=e^{-b}.
+\end{align*}
+
+\item Оценим условные производящие функции моментов.
+При $\sigma>0$ положим $\tilde e_k=g_{k,2}-\nabla f(y_k)$ и рассмотрим случайную величину
+\[
+ Z_k=-\frac{\chi_k\ip{\tilde e_k}{v_k-x^\ast}}{\sqrt3\,R\sigma}.
+\]
+Поскольку $\E[\tilde e_k\mid\F_k]=0$ и $\chi_k\norm{v_k-x^\ast}\le\sqrt3\,R$, выполнено
+\[
+ \E[Z_k\mid\F_k]=0,\qquad
+ Z_k^2\le\frac{\chi_k^2\norm{\tilde e_k}^2\norm{v_k-x^\ast}^2}{3R^2\sigma^2}
+ \le\frac{\norm{\tilde e_k}^2}{\sigma^2},
+\]
+откуда по~\eqref{eq:light} следует $\E[e^{Z_k^2}\mid\F_k]\le e$.
+Применяя условный вариант леммы~\ref{lem:sg-mgf} к $Z_k$ с параметром $\sqrt3\,uR\sigma\alpha_k$
+(для произвольного $u>0$), получаем для линейного слагаемого
+\[
+ \E\bigl[\exp\bigl(-u\chi_k\alpha_k\ip{\tilde e_k}{v_k-x^\ast}\bigr)\,\big|\,\F_k\bigr]
+ =\E\bigl[\exp\bigl(\sqrt3\,uR\sigma\alpha_k Z_k\bigr)\,\big|\,\F_k\bigr]
+ \le\exp\bigl(3u^2R^2\sigma^2\alpha_k^2\bigr).
+\]
+Для квадратичного слагаемого положим $t_k=\alpha_k^2/\alpha_{\max}^2\in[0,1]$. По условному
+неравенству Йенсена для вогнутой функции $x\mapsto x^{t_k}$ и условию~\eqref{eq:light} имеем
+\begin{align*}
+ \E\biggl[\exp\biggl(\frac{\alpha_k^2\norm{\tilde e_k}^2}{\alpha_{\max}^2\sigma^2}\biggr)\,\bigg|\,\F_k\biggr]
+ &=\E\biggl[\Bigl(\exp\frac{\norm{\tilde e_k}^2}{\sigma^2}\Bigr)^{t_k}\,\bigg|\,\F_k\biggr]\\
+ &\le\Bigl(\E\bigl[\exp(\norm{\tilde e_k}^2/\sigma^2)\,\big|\,\F_k\bigr]\Bigr)^{t_k}\\
+ &\le\exp(t_k)\\
+ &=\exp\Bigl(\frac{\alpha_k^2}{\alpha_{\max}^2}\Bigr).
+\end{align*}
+
+\item Максимальные оценки и суммарная ошибка $(9/10)R^2$.
+Применим лемму~\ref{lem:exp-bound} к обоим слагаемым, используя~\eqref{eq:weight-noise}.
+\begin{itemize}
+\item Для линейного слагаемого возьмём $X_k=-u\chi_k\alpha_k\ip{\tilde e_k}{v_k-x^\ast}$ и
+$c_k=3u^2R^2\sigma^2\alpha_k^2$. Тогда
+\[
+ \sum_{k=0}^{K-1}c_k
+ =3u^2R^2\sigma^2\sum_{k=0}^{K-1}\alpha_k^2
+ \le 3u^2R^2\sigma^2K\alpha_{\max}^2 .
+\]
+По лемме~\ref{lem:exp-bound} после деления на $u>0$ с вероятностью не меньше $1-e^{-b}$ выполнено
+\[
+ \max_{1\le m\le K}\sum_{k=0}^{m-1} -\chi_k\alpha_k\ip{\tilde e_k}{v_k-x^\ast}
+ \le 3uR^2\sigma^2K\alpha_{\max}^2+\frac{b}{u}.
+\]
+Выбирая оптимальное значение
+\[
+ u=\frac{\sqrt b}{\sqrt3\,R\sigma\alpha_{\max}\sqrt K},
+\]
+получаем с вероятностью не меньше $1-e^{-b}$:
+\[
+ \max_{1\le m\le K}\sum_{k=0}^{m-1} -\chi_k\alpha_k\ip{\tilde e_k}{v_k-x^\ast}
+ \le 2\sqrt3\,R\sigma\alpha_{\max}\sqrt{Kb}.
+\]
+
+\item Для квадратичного слагаемого возьмём $X_k=\alpha_k^2\norm{\tilde e_k}^2/(\alpha_{\max}^2\sigma^2)$
+и $c_k=\alpha_k^2/\alpha_{\max}^2$. По~\eqref{eq:weight-noise} выполнено $\sum_{k=0}^{K-1}c_k\le K$,
+поэтому по лемме~\ref{lem:exp-bound} после умножения на $\alpha_{\max}^2\sigma^2$ с вероятностью
+не меньше $1-e^{-b}$ имеем
+\[
+ \sum_{k=0}^{K-1}\alpha_k^2\norm{\tilde e_k}^2
+ \le\sigma^2\alpha_{\max}^2(K+b).
+\]
+\end{itemize}
+Подставляя $\alpha_{\max}=R/(4\sigma\sqrt{Kb})$ из~\eqref{eq:light-params} и пользуясь
+условиями $b>4$ и $K\ge100$, получаем одновременно для всех $m=1,\dots,K$:
+\begin{align}
+ \sum_{k=0}^{m-1}\Bigl(-\chi_k\alpha_k\ip{\tilde e_k}{v_k-x^\ast}+\frac{11}{6}\alpha_k^2\norm{\tilde e_k}^2\Bigr)
+ &\le 2\sqrt3\,R\sigma\alpha_{\max}\sqrt{Kb}+\frac{11}{6}\sigma^2\alpha_{\max}^2(K+b) \nonumber\\
+ &=\frac{\sqrt3}{2}R^2+\frac{11}{6}\cdot\frac{R^2}{16Kb}(K+b) \nonumber\\
+ &=\biggl(\frac{\sqrt3}{2}+\frac{11}{96}\Bigl(\frac1b+\frac1K\Bigr)\biggr)R^2 \nonumber\\
+ &<\biggl(\frac{\sqrt3}{2}+\frac{11}{96}\cdot\frac{26}{100}\biggr)R^2 \nonumber\\
+ &<\frac{9}{10} R^2 . \label{eq:prefix-budget}
+\end{align}
+
+\item Индукция по траектории.
+На пересечении трёх событий из шагов~1 и~3 (вероятность которого не меньше
+$1-3e^{-b}>1-\delta$) одновременно выполнены условия лемм~\ref{lem:first}, \ref{lem:second-energy}
+и оценка~\eqref{eq:prefix-budget}. Покажем по индукции, что $\norm{v_m-x^\ast}<\sqrt3\,R$
+для всех выполненных итераций $m$:
+\begin{itemize}
+\item База, $m=0$.
+По лемме~\ref{lem:first} имеем
+\[
+ \norm{v_0-x^\ast}=\norm{w-x^\ast}\le R<\sqrt3\,R.
+\]
+\item Шаг индукции.
+Предположим, что $\norm{v_k-x^\ast}\le\sqrt3\,R$ при всех $k<m$. Тогда $\chi_0=\dots=\chi_{m-1}=1$.
+Суммируя~\eqref{eq:second-energy} по $k=0,\dots,m-1$ с учётом $\mathcal E(A_0,x_0,v_0)\le(3/5)R^2$
+и~\eqref{eq:prefix-budget}, получаем
+\begin{align*}
+ \frac12\norm{v_m-x^\ast}^2
+ &\le\mathcal E(A_m,x_m,v_m)\\
+ &<\mathcal E(A_0,x_0,v_0)+\frac{9}{10} R^2\\
+ &\le\frac35 R^2+\frac{9}{10} R^2\\
+ &=\frac32 R^2,
+\end{align*}
+откуда $\norm{v_m-x^\ast}<\sqrt3\,R$.
+\end{itemize}
+Следовательно, $\chi_k=1$ на всех выполненных итерациях, и~\eqref{eq:prefix-budget}
+влечёт~\eqref{eq:errors-budget}.\qedhere
+\end{enumerate}
+\end{proof}
+
+\paragraph{Замечание о независимости}
+Независимость $g_{k,2}$ от $g_{k,1}$ при $\sigma>0$ существенна:
+если использовать один и тот же ответ в ветке $\alpha_k=2/(5L_k r_k)$, то большему ответу
+отвечает меньший шаг $\alpha_k$, откуда $\E[-\alpha_k(g_{k,1}-\nabla f(y_k))]>0$, и этот сдвиг
+накапливается вдоль траектории. При $\sigma=0$ переиспользование допустимо.
+
+\subsection{Число обращений к оракулу}\label{app:upper-total}
+
+\paragraph{Масштабирование}
+Рассмотрим замену переменных и масштабирование оракула
+\[
+ \tilde f(y)=\frac{f(x^0+Ry)}{\varepsilon},\qquad
+ \tilde g(y,\xi)=\frac{R}{\varepsilon}\,g(x^0+Ry,\xi).
+\]
+Эта замена переводит параметры $(L_0,L_1,R,\sigma,\varepsilon)$ в
+$(L_0R^2/\varepsilon,\,L_1R,\,1,\,\sigma R/\varepsilon,\,1)$ и сохраняет принадлежность классу.
+Поэтому без ограничения общности полагаем $R=1$ и $\varepsilon=1$. Кроме того, замена $L_1$ на
+$\max\{L_1,1/R\}$ добавляет к $S$ не больше единицы, так что считаем $L_1\ge1$ и $b=\log(16/\delta)>4$.
+(Этим же масштабированием мы пользуемся в подразделе~\ref{app:upper-heavy} и приложении~\ref{app:heavy}.)
+
+\begin{proof}[Доказательство теоремы~\ref{thm:upper}\proofup{thm:upper}]
+\begin{enumerate}
+\item Зафиксируем параметры и хорошее событие.
+Положим
+\[
+ S=1+\sqrt{L_0}+L_1+\sigma^2b\ge 2,\qquad
+ K=\lceil 75S\rceil\ge 150 .
+\]
+По лемме~\ref{lem:noise-budget} суммарное число обращений не превосходит $3K=O(S)$,
+и с вероятностью не меньше $1-3e^{-b}>1-\delta$ выполнены условия лемм~\ref{lem:first},
+\ref{lem:second-energy} и оценка~\eqref{eq:errors-budget}.
+Если $\Delta\le1$, метод завершается после первого этапа с $f(w)-f^\ast\le1$.
+Далее считаем $\Delta>1$ и проверяем условие~\eqref{eq:count-cond}.
+
+\item Введём нормированные доли
+\[
+ x=\frac{\sqrt{L_0}}{S},\qquad
+ y=\frac{L_1}{S},\qquad
+ z=\frac{\sigma^2b}{S}.
+\]
+По определению $S$ и $K$ выполнены соотношения
+\[
+ x+y+z\le 1,\qquad
+ S\le\frac{K}{75},\qquad
+ K=\lceil 75S\rceil\le 76S.
+\]
+
+\item Оценим порог $\gamma$ и начальную невязку $\Delta$.
+Используя $b>4$ и равенство $\sigma^2 b=zS$, получаем для $\gamma$:
+\begin{align*}
+ \gamma
+ &=\sigma\sqrt{b+\log(3eK)}\\
+ &=\sqrt{\sigma^2 b\Bigl(1+\frac{\log(3eK)}{b}\Bigr)}\\
+ &\le\sqrt{zS\Bigl(1+\frac14\log(3eK)\Bigr)}.
+\end{align*}
+Далее оценим отношение $\gamma/S^2$. Так как $z\le 1$ и $K\le 76S$, имеем
+\[
+ \frac{\gamma}{S^2}
+ \le\sqrt{\frac{1+\frac14\log(228eS)}{S^3}}.
+\]
+Функция $h(S)=\bigl(1+(1/4)\log(228eS)\bigr)/S^3$ строго убывает при $S\ge 2$, поскольку
+\[
+ h'(S)=\frac{\frac14-3-\frac34\log(228eS)}{S^4}<0,
+\]
+поэтому при всех $S\ge2$ выполнено
+\[
+ \frac{\gamma}{S^2}
+ \le\sqrt{\frac{1+\frac14\log(456e)}{8}}
+ <0{,}590 .
+\]
+Подставим эту оценку в неравенство $\Delta\le H+\gamma$ из леммы~\ref{lem:first}.
+Пользуясь $L_0\le S^2$, $L_1\ge 1$ и убыванием функции $u\mapsto(u+1)e^{-u}$ при $u=2\sqrt{L_1}\ge2$
+(откуда $(2\sqrt{L_1}+1)e^{-2\sqrt{L_1}}\le 3e^{-2}$), получаем
+\begin{align*}
+ 15\Delta
+ &\le 15\Bigl(\frac{L_0}{L_1}\exp\bigl(1+2\sqrt{L_1}\bigr)+(2\sqrt{L_1}+1)\gamma\Bigr)\\
+ &\le 15\Bigl(e+(2\sqrt{L_1}+1)e^{-2\sqrt{L_1}}\cdot\frac{\gamma}{S^2}\Bigr)S^2 e^{2\sqrt{L_1}}\\
+ &\le 15\bigl(e+3e^{-2}\cdot 0{,}590\bigr)S^2 e^{2\sqrt{L_1}}\\
+ &<45\,S^2 e^{2\sqrt{L_1}}\\
+ &\le\frac{45}{75^2}K^2 e^{2\sqrt{L_1}}\\
+ &=\frac{K^2}{125}\,e^{2\sqrt{L_1}}.
+\end{align*}
+Логарифмируя обе части, приходим к оценке
+\[
+ \log(15\Delta)\le 2\sqrt{L_1}+2\log K-\log 125 .
+\]
+
+\item Разделим условие~\eqref{eq:count-cond} на $K$ и оценим каждое из четырёх слагаемых
+правой части, подставляя $L_0=x^2S^2$, $L_1=yS$, $\sigma^2b=zS$ и $S\le K/75$. Заметим, что все три
+элементарные функции
+\[
+ \frac{2\log K-\log 125}{K},\qquad
+ \frac{(2\log K-\log 125)^{2/3}}{K^{1/3}},\qquad
+ \frac{1+\frac14\log(3eK)}{K}
+\]
+строго убывают при $K\ge150$ (точки максимума первых двух равны $e\sqrt{125}<31$ и
+$e^2\sqrt{125}<83$, а производная третьей отрицательна при всех $K\ge1$), поэтому на
+луче $K\ge150$ каждая из них достигает максимума в точке $K=150$.
+
+\begin{itemize}
+\item Первое слагаемое:
+\begin{align*}
+ \frac{3}{2K\alpha_{\max}}
+ &=\frac{6\sigma\sqrt{Kb}}{K}
+  =6\sqrt{\frac{zS}{K}}
+  \le\frac{6}{\sqrt{75}}\sqrt z
+  \le 0{,}693\sqrt z .
+\end{align*}
+
+\item Второе слагаемое:
+\begin{align*}
+ \frac{3\log(15\Delta)}{K}
+ &\le\frac{3(2\log K-\log 125)}{K}+\frac{6\sqrt{yS}}{K}\\
+ &\le\frac{3(2\log 150-\log 125)}{150}+\frac{6}{\sqrt{75\cdot 150}}\sqrt y\\
+ &\le 0{,}104+0{,}057\sqrt y .
+\end{align*}
+
+\item Третье слагаемое. Из полуаддитивности $(a+b)^{2/3}\le a^{2/3}+b^{2/3}$ следует
+\begin{align*}
+ \frac{11\bigl(L_1\log(15\Delta)\bigr)^{2/3}}{K}
+ &\le\frac{11\bigl(2L_1^{3/2}+L_1(2\log K-\log 125)\bigr)^{2/3}}{K}\\
+ &\le\frac{11\cdot 2^{2/3}\,L_1}{K}+\frac{11\,L_1^{2/3}(2\log K-\log 125)^{2/3}}{K}\\
+ &\le\frac{11\cdot 2^{2/3}}{75}\,y
+     +\frac{11}{75^{2/3}}\cdot\frac{(2\log 150-\log 125)^{2/3}}{150^{1/3}}\,y^{2/3}\\
+ &\le 0{,}233\,y+0{,}350\,y^{2/3}.
+\end{align*}
+
+\item Четвёртое слагаемое. Из $\sqrt{a+b}\le\sqrt a+\sqrt b$ и оценки на $\gamma$ из шага~3 вытекает
+\begin{align*}
+ \frac{9\sqrt{L_0+2L_1\gamma}}{K}
+ &\le\frac{9\sqrt{L_0}}{K}+\frac{9\sqrt{2L_1\gamma}}{K}\\
+ &\le\frac{9xS}{K}
+     +\frac{9\sqrt2}{K}\,y^{1/2}z^{1/4}S^{3/4}\Bigl(1+\frac14\log(3eK)\Bigr)^{1/4}\\
+ &\le\frac{9}{75}\,x
+     +\frac{9\sqrt2}{75^{3/4}}\Bigl(\frac{1+\frac14\log(450e)}{150}\Bigr)^{1/4}y^{1/2}z^{1/4}\\
+ &\le 0{,}120\,x+0{,}185\,y^{1/2}z^{1/4}.
+\end{align*}
+\end{itemize}
+
+\item Сведём обе ветви максимума в~\eqref{eq:count-cond} к линейным комбинациям $x,y,z$.
+По неравенству о средних применим следующие элементарные верхние оценки:
+\[
+ \sqrt z\le\frac45 z+\frac{5}{16},\qquad
+ \sqrt y\le y+\frac14,\qquad
+ y^{2/3}\le\frac23 y+\frac13,\qquad
+ y^{1/2}z^{1/4}\le\frac12 y+\frac14 z+\frac14 .
+\]
+Подставляя их в обе ветви максимума в~\eqref{eq:count-cond}, получаем для ветви со вторым слагаемым:
+\begin{align*}
+ &0{,}693\Bigl(\frac45 z+\frac{5}{16}\Bigr)
+  +0{,}104+0{,}057\Bigl(y+\frac14\Bigr)
+  +0{,}120\,x+0{,}185\Bigl(\frac12 y+\frac14 z+\frac14\Bigr)\\
+ &\qquad\le 0{,}382+0{,}120\,x+0{,}150\,y+0{,}601\,z\\
+ &\qquad\le 0{,}382+0{,}601(x+y+z)\\
+ &\qquad\le 0{,}983<1,
+\end{align*}
+а для ветви с третьим слагаемым:
+\begin{align*}
+ &0{,}693\Bigl(\frac45 z+\frac{5}{16}\Bigr)
+  +0{,}233\,y+0{,}350\Bigl(\frac23 y+\frac13\Bigr)
+  +0{,}120\,x+0{,}185\Bigl(\frac12 y+\frac14 z+\frac14\Bigr)\\
+ &\qquad\le 0{,}380+0{,}120\,x+0{,}559\,y+0{,}601\,z\\
+ &\qquad\le 0{,}380+0{,}601(x+y+z)\\
+ &\qquad\le 0{,}981<1 .
+\end{align*}
+Значит, условие~\eqref{eq:count-cond} выполнено, и по лемме~\ref{lem:second-count}
+алгоритм~\ref{alg:second} выдаёт точку с невязкой не больше $1$. Возврат к исходным параметрам
+$(L_0R^2/\varepsilon,\,L_1R,\,\sigma R/\varepsilon)$ завершает доказательство.\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Анализ оракула с конечным моментом}\label{app:upper-heavy}
+
+Установим сходимость метода из подраздела~\ref{sec:heavy-upper} при конечном $p$-м моменте
+и малом смещении (доказательство теоремы~\ref{thm:heavy-moderate} завершается в приложении~\ref{app:heavy}).
+Пусть необработанный ответ $U$ в точке $x$ удовлетворяет условиям
+\[
+ \E\norm{U-\nabla f(x)}^p\le\sigma_p^p,\qquad
+ \norm{\E U-\nabla f(x)}\le\varrho .
+\]
+Масштабируя задачу к $R=1$, $\varepsilon=1$, как в подразделе~\ref{app:upper-total},
+считаем $L_1\ge1$, $b=\log(16/\delta)>4$, $\varrho\le 1/32$, и полагаем
+\[
+ q=\frac{p}{p-1},\qquad
+ S_p=1+\sqrt{L_0}+L_1+\sigma_p^q b,\qquad
+ K=\lceil C_{p,a}S_p\rceil .
+\]
+Тогда параметры~\eqref{eq:clip-params} принимают вид
+\[
+ T=\frac{K}{64b},\qquad
+ \gamma=\frac T2,\qquad
+ \tau=2T,\qquad
+ \alpha_{\max}=\frac3K .
+\]
+Для $k=0,\dots,K-1$ обозначим через $\mathcal G_k$ $\sigma$-алгебру, порождённую
+выборками первого этапа, всех итераций $0,\dots,k-1$ второго этапа и оценкой
+$\widetilde\nabla f(y_k)$ на итерации $k$. Тогда $\widetilde\nabla f(y_k)$, $\alpha_k$ и $v_k$
+измеримы относительно $\mathcal G_k$, а новый независимый ответ $U_k$ от $\mathcal G_k$
+не зависит. (Фильтрация $\mathcal G_k$ аналогична $\F_k$ из подраздела~\ref{app:upper-noise},
+но вместо $g_{k,1}$ включает робастную оценку $\widetilde\nabla f(y_k)$.)
+
+\begin{lemma}[точность оценки малого шара]\label{lem:small-ball}
+Пусть $\widetilde\nabla f(x)$ строится по $2m_0-1$ независимым ответам, как в
+подразделе~\ref{sec:heavy-upper}. Тогда для каждой точки $x$
+\[
+ \Prob\bigl\{\norm{\widetilde\nabla f(x)-\nabla f(x)}>\gamma\bigr\}
+ \le\Bigl[4\Bigl(\frac{6\sigma_p}{T}\Bigr)^p\Bigr]^{m_0}.
+\]
+В частности, при выборе $m_0$ из подраздела~\ref{sec:heavy-upper} вероятность того,
+что хотя бы одна из не более чем $2K$ оценок $\widetilde\nabla f$ на обоих этапах
+ошибётся более чем на $\gamma$, не превосходит $e^{-b}$.
+\end{lemma}
+
+\begin{proof}
+\begin{itemize}
+\item Геометрия выигравшего шара.
+Если не менее $m_0$ из $2m_0-1$ ответов $U_1,\dots,U_{2m_0-1}$ попадают в шар
+$B(\nabla f(x),\gamma/3)$, то расстояние между любыми двумя из них не превосходит $2\gamma/3$.
+Поэтому любой из них порождает шар радиуса не больше $2\gamma/3$, содержащий не меньше $m_0$
+ответов. Значит, выигравший шар с центром $\widetilde\nabla f(x)$ также имеет радиус не больше
+$2\gamma/3$. Так как оба шара содержат не меньше $m_0$ из $2m_0-1$ ответов, они пересекаются
+хотя бы в одном ответе $U_l$. По неравенству треугольника
+\begin{align*}
+ \norm{\widetilde\nabla f(x)-\nabla f(x)}
+ &\le\norm{\widetilde\nabla f(x)-U_l}+\norm{U_l-\nabla f(x)}\\
+ &\le\frac23\gamma+\frac13\gamma\\
+ &=\gamma .
+\end{align*}
+
+\item Неравенство Маркова и объединение событий.
+Для каждого отдельного ответа $U_j$ по неравенству Маркова и равенству $\gamma=T/2$ имеем
+\begin{align*}
+ \Prob\Bigl\{\norm{U_j-\nabla f(x)}>\frac\gamma3\Bigr\}
+ &\le\frac{\E\norm{U_j-\nabla f(x)}^p}{(\gamma/3)^p}\\
+ &\le\Bigl(\frac{3\sigma_p}{\gamma}\Bigr)^p\\
+ &=\Bigl(\frac{6\sigma_p}{T}\Bigr)^p.
+\end{align*}
+Чтобы условие первого пункта нарушилось, по крайней мере $m_0$ из $2m_0-1$ независимых ответов
+должны выйти за пределы шара $B(\nabla f(x),\gamma/3)$. Пользуясь оценкой $\binom{2m_0-1}{m_0}\le 4^{m_0}$,
+получаем
+\begin{align*}
+ \Prob\bigl\{\norm{\widetilde\nabla f(x)-\nabla f(x)}>\gamma\bigr\}
+ &\le\binom{2m_0-1}{m_0}\Bigl(\frac{6\sigma_p}{T}\Bigr)^{pm_0}\\
+ &\le\Bigl[4\Bigl(\frac{6\sigma_p}{T}\Bigr)^p\Bigr]^{m_0}.
+\end{align*}
+Суммарно на обоих этапах строится не более $(\lfloor L_1\rfloor+1)+K\le 2K$ оценок
+$\widetilde\nabla f$. По выбору $m_0$ в подразделе~\ref{sec:heavy-upper} объединение событий даёт
+\[
+ 2K\Bigl[4\Bigl(\frac{6\sigma_p}{T}\Bigr)^p\Bigr]^{m_0}
+ \le\frac{\delta}{16}
+ =e^{-b}.\qedhere
+\]
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[моменты и смещение усечённого градиента]\label{lem:clip}
+Пусть $g_{k,2}=\Pi_{B(\widetilde\nabla f(y_k),T)}(U_k)$ и $\tilde e_k=g_{k,2}-\nabla f(y_k)$.
+На событии $\norm{\widetilde\nabla f(y_k)-\nabla f(y_k)}\le T/2$ почти наверное выполнены
+\begin{gather}
+ \norm{\tilde e_k}\le\min\bigl\{\norm{U_k-\nabla f(y_k)},\,2T\bigr\},\qquad
+ \norm{\tilde e_k-\E[\tilde e_k\mid\mathcal G_k]}\le 2T, \nonumber\\
+ \E\bigl[\norm{\tilde e_k}^2\mid\mathcal G_k\bigr]\le(2T)^{2-p}\sigma_p^p, \label{eq:clip-moment}\\
+ \norm{\E[\tilde e_k\mid\mathcal G_k]}\le\varrho+\Bigl(\frac2T\Bigr)^{p-1}\sigma_p^p . \label{eq:clip-bias}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+При $\norm{\widetilde\nabla f(y_k)-\nabla f(y_k)}\le T/2$ истинный градиент $\nabla f(y_k)$
+лежит в шаре отсечения $B(\widetilde\nabla f(y_k),T)$ диаметра $2T$. Так как евклидова проекция
+на выпуклое множество не увеличивает расстояния, имеем
+\[
+ \norm{\tilde e_k}
+ =\norm{\Pi_{B(\widetilde\nabla f(y_k),T)}(U_k)-\Pi_{B(\widetilde\nabla f(y_k),T)}(\nabla f(y_k))}
+ \le\min\bigl\{\norm{U_k-\nabla f(y_k)},\,2T\bigr\},
+\]
+а поскольку $g_{k,2}$ и $\E[g_{k,2}\mid\mathcal G_k]$ оба лежат в шаре диаметра $2T$,
+\[
+ \norm{\tilde e_k-\E[\tilde e_k\mid\mathcal G_k]}
+ =\norm{g_{k,2}-\E[g_{k,2}\mid\mathcal G_k]}
+ \le 2T .
+\]
+Из $\norm{\tilde e_k}\le 2T$ и $\norm{\tilde e_k}\le\norm{U_k-\nabla f(y_k)}$ сразу следует~\eqref{eq:clip-moment}:
+\begin{align*}
+ \E\bigl[\norm{\tilde e_k}^2\mid\mathcal G_k\bigr]
+ &=\E\bigl[\norm{\tilde e_k}^{2-p}\norm{\tilde e_k}^p\mid\mathcal G_k\bigr]\\
+ &\le (2T)^{2-p}\,\E\bigl[\norm{U_k-\nabla f(y_k)}^p\mid\mathcal G_k\bigr]\\
+ &\le (2T)^{2-p}\sigma_p^p .
+\end{align*}
+Для оценки смещения~\eqref{eq:clip-bias} заметим, что по неравенству треугольника
+\begin{align*}
+ \norm{g_{k,2}-U_k}
+ &=\bigl(\norm{U_k-\widetilde\nabla f(y_k)}-T\bigr)_+\\
+ &\le\bigl(\norm{U_k-\nabla f(y_k)}+\norm{\nabla f(y_k)-\widetilde\nabla f(y_k)}-T\bigr)_+\\
+ &\le\Bigl(\norm{U_k-\nabla f(y_k)}-\frac{T}{2}\Bigr)_+.
+\end{align*}
+При всех $u\ge0$ и $p\in(1,2]$ выполнено элементарное неравенство
+\[
+ \Bigl(u-\frac{T}{2}\Bigr)_+
+ \le\Bigl(\frac{2}{T}\Bigr)^{p-1}u^p
+\]
+(при $u\le T/2$ левая часть равна нулю, а при $u>T/2$ имеем $u-T/2<u<(2/T)^{p-1}u^p$).
+Следовательно,
+\begin{align*}
+ \norm{\E[\tilde e_k\mid\mathcal G_k]}
+ &=\norm{\E[U_k\mid\mathcal G_k]-\nabla f(y_k)+\E[g_{k,2}-U_k\mid\mathcal G_k]}\\
+ &\le\norm{\E[U_k\mid\mathcal G_k]-\nabla f(y_k)}+\E\bigl[\norm{g_{k,2}-U_k}\mid\mathcal G_k\bigr]\\
+ &\le\varrho+\Bigl(\frac2T\Bigr)^{p-1}\E\bigl[\norm{U_k-\nabla f(y_k)}^p\mid\mathcal G_k\bigr]\\
+ &\le\varrho+\Bigl(\frac2T\Bigr)^{p-1}\sigma_p^p .\qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[сходимость при конечном моменте]\label{prop:heavy-upper}
+Пусть $b\le 2a\log(e+S_p)$ и $\varrho\le 1/32$. При достаточно большой постоянной $C_{p,a}$,
+зависящей только от $p$ и $a$, метод подраздела~\ref{sec:heavy-upper} с вероятностью
+не меньше $1-3e^{-b}>1-\delta$ выдаёт $1$-решение и расходует не более $O_{p,a}(S_p)$
+обращений к оракулу на каждой траектории.
+\end{proposition}
+
+\begin{proof}
+Разобьём доказательство на четыре шага (ср.~\citealp{gasnikov2016stochastic,puchkin2024breaking}).
+\begin{enumerate}
+\item Оценим шумовые слагаемые с помощью мартингальных неравенств.
+Введём $\mathcal G_k$-измеримый индикатор
+\[
+ \chi_k=\one\bigl\{\norm{v_k-x^\ast}\le\sqrt3\ \text{и}\ \norm{\widetilde\nabla f(y_k)-\nabla f(y_k)}\le\gamma\bigr\},
+\]
+дополняющий индикатор из подраздела~\ref{app:upper-noise} условием точности $\widetilde\nabla f(y_k)$.
+Поскольку событие в $\chi_k$ измеримо относительно $\mathcal G_k$, для $\chi_k\tilde e_k$
+оценки леммы~\ref{lem:clip} и неравенства $\norm{\chi_k\tilde e_k}\le 2T$, $\chi_k\norm{v_k-x^\ast}\le\sqrt3$
+выполнены почти наверное.
+\begin{itemize}
+\item Слагаемое смещения. По~\eqref{eq:weight-noise} и~\eqref{eq:clip-bias} при всех $m\le K$
+\begin{align*}
+ \sum_{k=0}^{m-1} -\chi_k\alpha_k\ip{\E[\tilde e_k\mid\mathcal G_k]}{v_k-x^\ast}
+ &\le\sqrt3\Bigl(\sum_{k=0}^{K-1}\alpha_k\Bigr)\Bigl(\varrho+\Bigl(\frac2T\Bigr)^{p-1}\sigma_p^p\Bigr)\\
+ &\le 3\sqrt3\,\varrho+3\sqrt3\Bigl(\frac2T\Bigr)^{p-1}\sigma_p^p .
+\end{align*}
+
+\item Для центрированной части положим
+\[
+ Z_k=-\chi_k\alpha_k\ip{\tilde e_k-\E[\tilde e_k\mid\mathcal G_k]}{v_k-x^\ast}.
+\]
+Тогда $\E[Z_k\mid\mathcal G_k]=0$, и по лемме~\ref{lem:clip} с учётом $\alpha_{\max}=3/K$ и $T=K/(64b)$
+почти наверное выполнено
+\[
+ |Z_k|
+ \le\sqrt3\,\alpha_{\max}\cdot 2T
+ =2\sqrt3\cdot\frac3K\cdot\frac{K}{64b}
+ =\frac{3\sqrt3}{32\,b}.
+\]
+Для суммы условных дисперсий из~\eqref{eq:clip-moment} и~\eqref{eq:weight-noise} следует
+\begin{align*}
+ \sum_{k=0}^{K-1}\E[Z_k^2\mid\mathcal G_k]
+ &\le 3\sum_{k=0}^{K-1}\alpha_k^2\,\E\bigl[\norm{\tilde e_k}^2\mid\mathcal G_k\bigr]\\
+ &\le 3(2T)^{2-p}\sigma_p^p\sum_{k=0}^{K-1}\alpha_k^2\\
+ &\le 3(2T)^{2-p}\sigma_p^p K\alpha_{\max}^2=:V_0 .
+\end{align*}
+Применяя лемму~\ref{lem:bernstein} с $M=3\sqrt3/(32b)$, получаем с вероятностью не меньше $1-e^{-b}$:
+\[
+ \max_{1\le m\le K}\sum_{k=0}^{m-1} Z_k
+ \le\sqrt{2V_0b}+\frac{Mb}{3}
+ =\sqrt{2V_0b}+\frac{\sqrt3}{32} .
+\]
+
+\item Для квадратичного слагаемого заметим, что в силу $\alpha_k\le\alpha_{\max}$ и
+$\norm{\chi_k\tilde e_k}\le 2T=\tau$ отношение $\alpha_k^2\norm{\chi_k\tilde e_k}^2/(\alpha_{\max}^2\tau^2)$
+лежит в отрезке $[0,1]$. Из выпуклости экспоненты ($e^u\le 1+(e-1)u$ при $u\in[0,1]$),
+оценки~\eqref{eq:clip-moment} и неравенства $1+v\le e^v$ вытекает
+\begin{align*}
+ \E\biggl[\exp\biggl(\frac{\alpha_k^2\norm{\chi_k\tilde e_k}^2}{\alpha_{\max}^2\tau^2}\biggr)\,\bigg|\,\mathcal G_k\biggr]
+ &\le 1+\frac{(e-1)\alpha_k^2\,\E\bigl[\norm{\chi_k\tilde e_k}^2\mid\mathcal G_k\bigr]}{\alpha_{\max}^2\tau^2}\\
+ &\le 1+\frac{(e-1)\alpha_k^2(2T)^{2-p}\sigma_p^p}{\alpha_{\max}^2\tau^2}\\
+ &\le\exp\biggl(\frac{(e-1)\alpha_k^2(2T)^{2-p}\sigma_p^p}{\alpha_{\max}^2\tau^2}\biggr).
+\end{align*}
+Отсюда по лемме~\ref{lem:exp-bound} и~\eqref{eq:weight-noise} с вероятностью не меньше $1-e^{-b}$ выполнено
+\[
+ \sum_{k=0}^{K-1}\alpha_k^2\norm{\chi_k\tilde e_k}^2
+ \le (e-1)(2T)^{2-p}\sigma_p^p K\alpha_{\max}^2+\alpha_{\max}^2\tau^2b .
+\]
+\end{itemize}
+
+\item Объединим оценки и проведём индукцию по траектории.
+Подставим $T=K/(64b)$, $\tau=2T=K/(32b)$ и $\alpha_{\max}=3/K$ во все величины из шага~1
+и выразим их через отношение $\sigma_p^q b/K\le 1/C_{p,a}$ (напомним, что $q(p-1)=p$):
+\begin{gather*}
+ V_0b
+ =3\Bigl(\frac{K}{32b}\Bigr)^{2-p}\sigma_p^p\cdot\frac{9}{K}\cdot b
+ =27\cdot 32^{-(2-p)}\Bigl(\frac{\sigma_p^q b}{K}\Bigr)^{p-1},\\[4pt]
+ (2T)^{2-p}\sigma_p^p K\alpha_{\max}^2
+ =\frac{V_0}{3},\\[4pt]
+ \Bigl(\frac2T\Bigr)^{p-1}\sigma_p^p
+ =\Bigl(\frac{128b}{K}\Bigr)^{p-1}\sigma_p^p
+ =128^{p-1}\Bigl(\frac{\sigma_p^q b}{K}\Bigr)^{p-1},\\[4pt]
+ \frac{11}{6}\alpha_{\max}^2\tau^2b
+ =\frac{11}{6}\cdot\frac{9}{K^2}\cdot\frac{K^2}{1024\,b^2}\cdot b
+ =\frac{33}{2048\,b}
+ <\frac{1}{200}.
+\end{gather*}
+На пересечении трёх событий из леммы~\ref{lem:small-ball} и шага~1 (вероятность не меньше
+$1-3e^{-b}>1-\delta$), учитывая $\varrho\le 1/32$ и $b>4$, получаем для всех $m=1,\dots,K$:
+\begin{align*}
+ &\sum_{k=0}^{m-1}\Bigl(-\chi_k\alpha_k\ip{\tilde e_k}{v_k-x^\ast}
+ +\frac{11}{6}\alpha_k^2\norm{\chi_k\tilde e_k}^2\Bigr)\\
+ &\qquad\le 3\sqrt3\,\varrho+\Bigl(\sqrt{2V_0b}+\frac{\sqrt3}{32}\Bigr)
+     +\frac{11}{6}\alpha_{\max}^2\tau^2b
+     +3\sqrt3\Bigl(\frac2T\Bigr)^{p-1}\sigma_p^p+\frac{11(e-1)}{18}V_0\\
+ &\qquad\le\frac{\sqrt3}{8}+\frac{1}{200}+O_p\bigl(C_{p,a}^{-(p-1)/2}\bigr)\\
+ &\qquad<\frac{9}{10}
+\end{align*}
+при достаточно большом $C_{p,a}$. Как в шаге~4 доказательства леммы~\ref{lem:noise-budget},
+индукция по $m=0,1,\dots,K$ (вместе с точностью всех $\widetilde\nabla f$ из леммы~\ref{lem:small-ball})
+даёт $\norm{v_m-x^\ast}<\sqrt3$ и $\chi_k=1$ на всех выполненных итерациях,
+откуда следует~\eqref{eq:errors-budget}.
+
+\item Проверим условие~\eqref{eq:count-cond} для всех слагаемых правой части (при $R=1$, $\varepsilon=1$):
+\begin{itemize}
+\item Для первого слагаемого подстановка $\alpha_{\max}=3/K$ даёт
+\[
+ \frac{3}{2\alpha_{\max}}=\frac{K}{2}.
+\]
+\item Для второго и третьего слагаемых из леммы~\ref{lem:first} имеем
+\[
+ \Delta
+ \le\frac{L_0}{L_1}\exp\bigl(1+2\sqrt{L_1}\bigr)+2\sqrt{L_1}\,T,
+\]
+откуда $\log(15\Delta)\le 2\sqrt{L_1}+2\log(2K)$ и, следовательно,
+\[
+ \max\Bigl\{3\log(15\Delta),\;11\bigl(L_1\log(15\Delta)\bigr)^{2/3}\Bigr\}
+ =O\bigl(S_p+(S_p\log K)^{2/3}\bigr)
+ <\frac{K}{4}
+\]
+при достаточно большом $C_{p,a}$.
+\item Для четвёртого слагаемого имеем $\gamma=T/2$, $\tau=2T$, откуда
+\[
+ L_0+\frac{L_1(3\gamma+\tau)}{2}
+ =L_0+\frac74 L_1T
+ =L_0+\frac{7L_1K}{256b}
+ \le L_0+\frac{L_1K}{32b}.
+\]
+Извлекая корень, при $b>4$ получаем
+\[
+ 9\sqrt{L_0+\frac74 L_1T}
+ \le 9\sqrt{L_0}+\frac{9}{4\sqrt2}\sqrt{L_1K}
+ <\frac{K}{4}
+\]
+при достаточно большом $C_{p,a}$.
+\end{itemize}
+Суммируя оценки по всем четырём слагаемым, видим, что условие~\eqref{eq:count-cond} выполнено,
+и по лемме~\ref{lem:second-count} алгоритм~\ref{alg:second} выдаёт $1$-решение.
+
+\item Оценим кратность $m_0$ и общее число обращений к оракулу.
+\begin{itemize}
+\item Случай $\sigma_p=0$. Медианная оценка не требуется, и по выбору из
+подраздела~\ref{sec:heavy-upper} имеем $m_0=1$.
+\item Основание. При $\sigma_p>0$ подставим $T=K/(64b)$; из равенства $q(p-1)=p$,
+условия $b\le 2a\log(e+S_p)\le 2a\log(e+K)$ и достаточно большого $C_{p,a}$ следует
+\begin{align*}
+ 4\Bigl(\frac{6\sigma_p}{T}\Bigr)^p
+ &=4\cdot 384^p\Bigl(\frac{\sigma_p b}{K}\Bigr)^p\\
+ &=4\cdot 384^p\Bigl(\frac{\sigma_p^q b}{K}\Bigr)^{p-1}\frac{b}{K}\\
+ &\le 4\cdot 384^p\,C_{p,a}^{-(p-1)}\cdot\frac{2a\log(e+K)}{K}\\
+ &\le\min\Bigl\{\frac12,\;\frac{C'_{p,a}\log(e+K)}{K}\Bigr\}.
+\end{align*}
+\item Кратность $m_0$. Из предыдущего неравенства следует, что при некоторой
+положительной постоянной $c_{p,a}$ выполнено
+\[
+ \log\frac{1}{4(6\sigma_p/T)^p}\ge c_{p,a}\log(e+K),
+\]
+откуда по выбору $m_0$ из подраздела~\ref{sec:heavy-upper} и условию $b\le 2a\log(e+K)$ получаем
+\[
+ m_0
+ \le 1+\frac{b+\log(2K)}{c_{p,a}\log(e+K)}
+ =O_{p,a}(1).
+\]
+\item Общее число обращений. На каждой траектории алгоритм расходует не более
+\[
+ (2m_0-1)\bigl(\lfloor L_1\rfloor+1+K\bigr)+K=O_{p,a}(S_p)
+\]
+обращений к оракулу.\qedhere
+\end{itemize}
+\end{enumerate}
+\end{proof}

@@ -1,0 +1,140 @@
+% Сборка: latexmk -xelatex main.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[round,authoryear,comma]{natbib}
+\usepackage[russian]{optimstyle}
+\usepackage{tabularx,pifont,calc,fontawesome5,placeins}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\providecommand{\Prob}{}\renewcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\argmin}{arg\,min}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\method}[1]{\textcolor{optimGreen}{\texttt{#1}}}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\yes}{\textcolor{green!55!black}{\ding{51}}}
+\newcommand{\no}{\textcolor{red!80!black}{\ding{55}}}
+
+% Списки --- только треугольники; формулы в строке не переносятся.
+\setlist[itemize]{label=$\vartriangleright$}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=10em
+% Знак отношения с обоснованием под ним: \by{\le}{\eqref{eq:x}}.
+\newcommand{\by}[2]{\mathrel{\underset{#2}{#1}}}
+\newcommand{\bypad}[3]{\mathrel{\underset{\mathmakebox[\widthof{$\scriptstyle#3$}]{#2}}{#1}}}
+% Ключевые слова в листингах --- на английском.
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\algrenewcommand\algorithmicfor{\textbf{for}}
+\algrenewcommand\algorithmicwhile{\textbf{while}}
+\algrenewcommand\algorithmicdo{\textbf{do}}
+\algrenewcommand\algorithmicend{\textbf{end}}
+\algrenewcommand\algorithmicif{\textbf{if}}
+\algrenewcommand\algorithmicthen{\textbf{then}}
+\algrenewcommand\algorithmicelse{\textbf{else}}
+\algrenewcommand\algorithmicreturn{\textbf{return}}
+% Заголовок утверждения не остаётся один внизу страницы.
+\BeforeBeginEnvironment{theorem}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{definition}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{assumption}{\Needspace{6\baselineskip}}
+\pretocmd{\subsection}{\Needspace{8\baselineskip}}{}{}
+
+\renewcommand{\optimtitlefont}{\fontsize{16}{21}\selectfont\bfseries\boldmath}
+\title{Descending Everest, Part IV\texorpdfstring{\\[3pt]}{: }
+Оракульная сложность выпуклой\texorpdfstring{\\}{ }
+стохастической оптимизации\texorpdfstring{\\}{ }
+при \texorpdfstring{$(L_0,L_1)$}{(L0,L1)}-гладкости}
+\author{%
+  Mikhail Rudomanov\thanks{MIRAI, Moscow Independent Research Institute of Artificial Intelligence, Moscow, Russia. \email{rudomanov.ma@phystech.edu}.}\,\thanks{Equal contribution.}\quad
+  Ivan Fomin\thanks{Yandex, Moscow, Russia. \email{ash-ivanfomin@yandex-team.ru}.}\,\footnotemark[2]\quad
+  Alexander V. Gasnikov\thanks{Innopolis University, Innopolis, Russia; \email{gasnikov@yandex.ru}.}\quad
+  Fedor S. Stonyakin\thanks{V.\,I.~Vernadsky Crimean Federal University, Simferopol, Russia. \email{fedyor@mail.ru}.}}
+\date{}
+\keywords{$(L_0,L_1)$-гладкость, обобщённая гладкость, стохастическая оптимизация, выпуклая оптимизация, оракульная сложность, оценки с высокой вероятностью, тяжёлые хвосты, нижние оценки, рандомизированные методы.}
+
+\begin{document}
+\begingroup
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or\spadesuit\or\text{\tiny\faMountain}\or\clubsuit\or\dagger\or\ddagger\fi}}
+\let\origmakefntext\@makefntext
+\long\def\@makefntext#1{\rightskip\z@\@plus3em\relax\origmakefntext{#1}}
+\makeatother
+\maketitle
+\endgroup
+\hypersetup{pdftitle={Descending Everest, Part IV: Оракульная сложность выпуклой стохастической оптимизации при (L0,L1)-гладкости},pdfauthor={Mikhail Rudomanov, Ivan Fomin, Alexander V. Gasnikov, Fedor S. Stonyakin}}
+
+\begin{abstract}
+Рассматривается минимизация выпуклой $(L_0,L_1)$-гладкой функции на $\R^d$
+по несмещённым стохастическим градиентам, каждый из которых вычисляется
+по новой независимой выборке. Известна только верхняя граница $R$ расстояния
+от начальной точки до точки минимума, поэтому начальная невязка по функции
+может быть экспоненциально большой по $L_1R$. Требуется с вероятностью
+не меньше $1-\delta$ найти точку с невязкой не больше $\varepsilon$.
+Показано, что если норма ошибки стохастического градиента имеет
+субгауссовский хвост с параметром~$\sigma$, то оптимальное число обращений к оракулу
+с точностью до абсолютных постоянных имеет вид
+\[
+ \sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R+\frac{\sigma^2R^2}{\varepsilon^2}\log\frac1\delta
+\]
+без лишних логарифмических множителей. Верхняя оценка достигается двухэтапным методом:
+постоянные шаги вдоль нормированного стохастического градиента, затем ускоренный стохастический
+метод подобных треугольников. Нижняя оценка справедлива для произвольных рандомизированных методов:
+геометрические слагаемые переносятся из первой части серии, статистическое получено на одномерном
+семействе задач.
+Для шума с конечным центральным моментом порядка $p\in(1,2]$ при не слишком
+малой вероятности ошибки статистическое слагаемое заменяется на
+$(\sigma_pR/\varepsilon)^{p/(p-1)}\log(1/\delta)$. Для шума с симметричной
+плотностью, у которого может не быть математического ожидания, получена
+верхняя оценка того же вида с покоординатной медианой нескольких ответов оракула.
+\end{abstract}
+
+\begin{tcolorbox}[
+  optimbox,
+  colback=optimBlue!3!white,
+  colframe=optimBlue!40!white,
+  borderline west={1.4pt}{0pt}{optimBlue},
+  top=7pt,bottom=7pt
+]
+\small
+\noindent\textbf{Использование языковых моделей.}\enspace
+При получении теоретических результатов настоящей работы использовались
+модели \textit{ChatGPT}.
+Они также применялись при подготовке и вёрстке рукописи.
+Однако каждая строка статьи, включая каждое утверждение, каждое
+доказательство и каждое вычисление, лично отредактирована и проверена
+авторами. Ответственность за корректность всех математических утверждений,
+доказательств и выводов несут исключительно авторы работы.
+\end{tcolorbox}
+
+\input{sections/introduction}
+\input{sections/setting}
+\input{sections/upper}
+\input{sections/lower}
+\input{sections/heavy}
+\input{sections/conclusion}
+% Литература сразу после основной части, мельче основного текста.
+\newpage
+\begingroup
+\renewcommand{\refname}{Литература}
+\renewcommand{\bibfont}{\small}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\endgroup
+% Приложения с новой страницы и мельче основного текста.
+\clearpage
+\appendix
+\begingroup
+\small
+\input{sections/app_tools}
+\input{sections/app_upper}
+\input{sections/app_heavy}
+\input{sections/app_literature}
+\endgroup
+\end{document}

@@ -1,0 +1,140 @@
+\section{Нижние оценки}\label{sec:lower}
+
+Класс задач инвариантен относительно сдвигов, поэтому в этом разделе $x^0=0$.
+Основной результат раздела --- следующая теорема.
+
+\begin{theorem}[нижняя оценка]\label{thm:lower}
+При $0<\delta\le1/4$ и $4\varepsilon\le L_0R^2$ выполнено
+\[
+ 2\bigl(1+\mathcal T^\ast(\varepsilon,\delta)\bigr)\ge
+ \underbrace{\frac1{75}\Bigl(1+\sqrt{\frac{L_0R^2}{\varepsilon}}+L_1R\Bigr)}_{\text{\citealp[теорема~4.10]{rudomanov2026everest}}}
+ +\underbrace{\frac{\sigma^2R^2}{29\,\varepsilon^2}\log\frac e\delta}_{\text{теорема~\ref{thm:lower-stat}}} .
+\]
+\end{theorem}
+
+Оба слагаемых в правой части ограничивают снизу $1+\mathcal T^\ast(\varepsilon,\delta)$,
+поэтому их максимум не меньше полусуммы:
+\begin{itemize}
+\item \emph{Геометрические слагаемые.} Точный оракул, сообщающий значение функции
+и градиент, удовлетворяет предположению~\ref{asm:light} с $\sigma=0$ и лишь расширяет
+возможности метода. Поэтому обе оценки --- $\sqrt{L_0R^2/\varepsilon}$ и $L_1R$ ---
+переносятся без логарифмических множителей из теоремы~4.10 первой части серии
+\citep{rudomanov2026everest}: там они получены случайным ортогональным
+вложением пороговых цепочек, сопряжённых к сильно выпуклым функциям на взвешенном
+симплексе, а наихудшая функция выбирается до случайных решений метода, поэтому
+аргумент не использует детерминированность.
+\item \emph{Статистическое слагаемое} (подраздел~\ref{sec:lower-stat}):
+пара одномерных функций Хьюбера с минимумами в точках $\pm R$ и гауссовским шумом
+(при конечном $p$-м моменте --- стирающий оракул в подразделе~\ref{sec:heavy-lower}).
+\end{itemize}
+
+\subsection{Статистическое слагаемое}\label{sec:lower-stat}
+
+\begin{theorem}[статистическое слагаемое]\label{thm:lower-stat}
+Если $\sigma>0$, $4\varepsilon\le L_0R^2$ и $0<\delta\le1/4$, то
+\[
+ \mathcal T^\ast(\varepsilon,\delta)\ge\frac{\sigma^2R^2}{29\,\varepsilon^2}\log\frac e\delta .
+\]
+\end{theorem}
+
+\begin{proof}
+Оценка строится по стандартной двухточечной схеме \citep[§6]{bubeck2015convex}.
+
+\paragraph{Функции и оракул}
+Рассмотрим пару одномерных функций Хьюбера с минимумами в точках $\pm R$ и гауссовские оракулы
+\begin{equation}\label{eq:two-points}
+ f_\pm(x)=\begin{cases}
+  \dfrac{2\varepsilon}{R^2}(x\mp R)^2, & |x\mp R|\le\dfrac{3R}{10},\\[8pt]
+  \dfrac{6\varepsilon}{5R}\Bigl(|x\mp R|-\dfrac{3R}{20}\Bigr), & |x\mp R|>\dfrac{3R}{10},
+ \end{cases}
+ \qquad
+ g_\pm(x,\xi)=f_\pm'(x)+c\sigma\,\xi,
+\end{equation}
+где $\xi\sim\mathcal N(0,1)$ и $c=\sqrt{(1-e^{-2})/2}$.
+Функции $f_\pm$ выпуклы и непрерывно дифференцируемы на $\R$, а их вторые производные почти всюду
+принимают значения
+\[
+ f_\pm''(x)\in\Bigl\{0,\;\frac{4\varepsilon}{R^2}\Bigr\}.
+\]
+Поскольку $4\varepsilon/R^2\le L_0$, по лемме~\ref{lem:class}(а) обе функции $f_\pm$ имеют
+$L_0$-липшицеву производную и удовлетворяют предположению~\ref{asm:problem}. Кроме того,
+при всех $x\in\R$ выполнены
+\[
+ |f_\pm'(x)|\le\frac{6\varepsilon}{5R}<\frac{2\varepsilon}{R},\qquad
+ f_\pm(0)=\frac{6\varepsilon}{5R}\Bigl(R-\frac{3R}{20}\Bigr)=\frac{51}{50}\varepsilon>\varepsilon .
+\]
+В частности, множества $\varepsilon$-решений двух задач не пересекаются:
+\begin{equation}\label{eq:sign}
+ f_+(x)\le\varepsilon\;\Rightarrow\; x>0,\qquad f_-(x)\le\varepsilon\;\Rightarrow\; x<0 .
+\end{equation}
+Оракулы $g_\pm$ несмещённы и удовлетворяют условию лёгких хвостов~\eqref{eq:light}:
+\begin{align*}
+ \E\exp\biggl(\frac{(g_\pm(x,\xi)-f_\pm'(x))^2}{\sigma^2}\biggr)
+ &=\E\exp\bigl(c^2\xi^2\bigr)\\
+ &=\frac{1}{\sqrt{1-2c^2}}\\
+ &=\frac{1}{\sqrt{e^{-2}}}\\
+ &=e .
+\end{align*}
+
+\paragraph{Верхняя оценка на $\KL$-расхождение}
+Пусть произвольный (возможно, рандомизированный) метод делает $N$ обращений к оракулу и выдаёт
+$(\varepsilon,\delta)$-решение $\hat x$, а $\Prob_+$ и $\Prob_-$ --- распределения истории запросов
+и выхода метода на задачах $f_+$ и $f_-$ соответственно. На каждом запросе $x^k$ условные
+распределения ответов оракула суть $\mathcal N\bigl(f_+'(x^k),\,c^2\sigma^2\bigr)$ и
+$\mathcal N\bigl(f_-'(x^k),\,c^2\sigma^2\bigr)$, поэтому цепное правило для $\KL$-расхождения даёт
+\begin{align*}
+ \KL(\Prob_+\|\Prob_-)
+ &=\sum_{k=1}^N\E_+\biggl[\frac{\bigl(f_+'(x^k)-f_-'(x^k)\bigr)^2}{2c^2\sigma^2}\biggr]\\
+ &\le\sum_{k=1}^N\frac{\bigl(12\varepsilon/(5R)\bigr)^2}{2c^2\sigma^2}\\
+ &=\frac{72\,N\varepsilon^2}{25c^2\sigma^2R^2} .
+\end{align*}
+
+\paragraph{Нижняя оценка на $\KL$-расхождение}
+Рассмотрим событие $A=\{\hat x>0\}$. Из~\eqref{eq:sign} следуют неравенства
+\[
+ \Prob_+(A)\ge 1-\delta,\qquad
+ \Prob_-(A)\le\delta .
+\]
+Применяя неравенство обработки данных для $\KL$-расхождения \citep[гл.~2]{tsybakov2009introduction}
+(ср.~также неравенство Бретаньоля--Хубера~\citealp{bretagnolle1979}) и пользуясь монотонностью
+бинарной дивергенции при $\Prob_+(A)\ge 1-\delta>\delta\ge\Prob_-(A)$, получаем
+\begin{align*}
+ \KL(\Prob_+\|\Prob_-)
+ &\ge \Prob_+(A)\log\frac{\Prob_+(A)}{\Prob_-(A)}
+     +\bigl(1-\Prob_+(A)\bigr)\log\frac{1-\Prob_+(A)}{1-\Prob_-(A)}\\
+ &\ge (1-\delta)\log\frac{1-\delta}{\delta}+\delta\log\frac{\delta}{1-\delta}\\
+ &=(1-2\delta)\log\frac{1-\delta}{\delta}.
+\end{align*}
+Рассмотрим функцию
+\[
+ \psi(\delta)=(1-2\delta)\cdot\frac{\log\bigl((1-\delta)/\delta\bigr)}{\log(e/\delta)},
+ \qquad \delta\in(0,1/4].
+\]
+Оба множителя положительны и убывают на $(0,1/4]$; для второго множителя это видно из тождества
+\[
+ \frac{\log\bigl((1-\delta)/\delta\bigr)}{\log(e/\delta)}
+ =\frac{\log(e/\delta)-\log\bigl(e/(1-\delta)\bigr)}{\log(e/\delta)}
+ =1-\frac{\log\bigl(e/(1-\delta)\bigr)}{\log(e/\delta)},
+\]
+где с ростом $\delta$ числитель дроби возрастает, а знаменатель убывает. Следовательно, при всех $\delta\in(0,1/4]$ выполнено
+\[
+ \psi(\delta)\ge\psi(1/4)=\frac{\log 3}{2\log(4e)},
+\]
+откуда вытекает нижняя оценка
+\[
+ \KL(\Prob_+\|\Prob_-)\ge\frac{\log 3}{2\log(4e)}\log\frac e\delta .
+\]
+
+\paragraph{Сравнение двух оценок}
+Сопоставляя верхнюю и нижнюю оценки на $\KL(\Prob_+\|\Prob_-)$, находим
+\begin{align*}
+ N
+ &\ge\frac{25c^2\log 3}{144\log(4e)}\cdot\frac{\sigma^2R^2}{\varepsilon^2}\log\frac e\delta\\
+ &=\frac{25(1-e^{-2})\log 3}{288\log(4e)}\cdot\frac{\sigma^2R^2}{\varepsilon^2}\log\frac e\delta\\
+ &>\frac{\sigma^2R^2}{29\,\varepsilon^2}\log\frac e\delta ,
+\end{align*}
+где последнее строгое неравенство следует из оценки
+\[
+ \frac{25(1-e^{-2})\log 3}{288\log(4e)}>0{,}0345>\frac{1}{29}.\qedhere
+\]
+\end{proof}

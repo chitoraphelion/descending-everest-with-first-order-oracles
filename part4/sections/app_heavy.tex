@@ -1,0 +1,186 @@
+\section{Доказательства раздела~\ref{sec:heavy}}\label{app:heavy}
+
+\begin{proof}[Доказательство теоремы~\ref{thm:heavy-moderate}\proofup{thm:heavy-moderate}]
+Рассмотрим отдельно верхнюю и нижнюю оценки.
+
+\begin{itemize}
+\item Верхняя оценка.
+Масштабируем задачу к $R=1$, $\varepsilon=1$, как в подразделе~\ref{app:upper-total}.
+Тогда условие~\eqref{eq:moderate} принимает вид
+\[
+ \log\frac e\delta
+ \le a\log\bigl(e+\sqrt{L_0}+L_1+\sigma_p^q\bigr)
+ \le a\log(e+S_p),
+\]
+где $q=p/(p-1)$ и $S_p=1+\sqrt{L_0}+L_1+\sigma_p^q b$. Поскольку $\delta\le 1/4$, имеем
+$b=\log(16/\delta)<\log(e/\delta)+2\le 2\log(e/\delta)$, откуда
+\[
+ b\le 2a\log(e+S_p).
+\]
+По предложению~\ref{prop:heavy-upper} при $\varrho=0$ метод подраздела~\ref{sec:heavy-upper}
+выдаёт $1$-решение с вероятностью не меньше $1-3e^{-b}>1-\delta$ и делает не больше
+$O_{p,a}(S_p)$ обращений к оракулу на каждой траектории. Возврат к исходным параметрам даёт
+верхнюю оценку.
+
+\item Нижняя оценка.
+Геометрические слагаемые $\sqrt{L_0R^2/\varepsilon}$ и $L_1R$ переносятся из
+\citet[теорема~4.10]{rudomanov2026everest} для точного оракула (который удовлетворяет
+предположению~\ref{asm:heavy} с $\sigma_p=0$), а статистическое слагаемое даёт
+предложение~\ref{prop:erasure}(а). Поскольку обе оценки ограничивают $1+\mathcal T^\ast_p(\varepsilon,\delta)$
+снизу, их максимум не меньше полусуммы (как в разделе~\ref{sec:lower}).\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Нижние оценки (стирающий оракул)}\label{app:heavy-erasure}
+
+\begin{proof}[Доказательство предложения~\ref{prop:erasure}\proofup{prop:erasure}]
+Рассмотрим последовательно пункты~(а) и~(б).
+
+\begin{enumerate}
+\item Случай $1<p\le2$ (пункт~(а)).
+При $\sigma_p=0$ оценка тривиальна, поэтому считаем $\sigma_p>0$. Введём обозначения
+\[
+ q=\frac{p}{p-1},\qquad
+ s=\frac{\sigma_pR}{\varepsilon},\qquad
+ v=\Bigl(\frac{s}{4}\Bigr)^q,\qquad
+ r=\frac{v}{1+v}.
+\]
+При малом отношении $s$ величина $r$ близка к нулю и нулевые ответы редки; при большом $s$
+величина $r$ близка к единице и редки информативные ответы.
+
+\begin{itemize}
+\item Проверим условие на $p$-й момент.
+Поскольку $1<p\le2$, имеем $0<p-1\le1$, и для любого $v>0$ выполнены два элементарных неравенства:
+\[
+ \frac{v^p}{1+v}\le\frac{v^p}{v}=v^{p-1},\qquad
+ \frac{v}{1+v}\le\min\{1,v\}\le v^{p-1}.
+\]
+Кроме того, по определению $v$ и $q=p/(p-1)$ справедливо равенство
+\[
+ v^{p-1}=\Bigl(\frac{s}{4}\Bigr)^{q(p-1)}=\Bigl(\frac{s}{4}\Bigr)^p.
+\]
+Подставляя $r=v/(1+v)$ и $1-r=1/(1+v)$ в множитель из~\eqref{eq:erasure}, получаем
+\begin{align*}
+ r+\frac{r^p}{(1-r)^{p-1}}
+ &=\frac{v}{1+v}+\frac{v^p/(1+v)^p}{1/(1+v)^{p-1}}\\
+ &=\frac{v+v^p}{1+v}\\
+ &\le 2v^{p-1}\\
+ &=\frac{2}{4^p}\,s^p\\
+ &\le\Bigl(\frac{s}{2}\Bigr)^p,
+\end{align*}
+где последнее неравенство следует из $2\le 2^p$ при $p\ge1$. Умножая на $(2\varepsilon/R)^p$
+и пользуясь~\eqref{eq:erasure}, находим
+\[
+ \E\bigl|g(x,\xi)-f_\pm'(x)\bigr|^p
+ \le\Bigl(\frac{2\varepsilon}{R}\Bigr)^p\Bigl(\frac{s}{2}\Bigr)^p
+ =\sigma_p^p.
+\]
+Значит, стирающий оракул удовлетворяет предположению~\ref{asm:heavy}.
+
+\item Оценим снизу число обращений.
+Если метод делает не больше $N$ обращений, дополним его историю фиктивными запросами
+до ровно $N$ обращений, не меняя выход $\hat x$. Обозначим через $\mathcal E_0$ событие, что все
+$N$ ответов оракула оказались нулевыми; его вероятность равна
+\[
+ \Prob_+(\mathcal E_0)=\Prob_-(\mathcal E_0)=r^N.
+\]
+На событии $\mathcal E_0$ распределение выхода $\hat x$ одинаково для обеих задач $f_+$ и $f_-$.
+По~\eqref{eq:sign} множества $\{x:f_+(x)\le\varepsilon\}$ и $\{x:f_-(x)\le\varepsilon\}$ не пересекаются,
+поэтому
+\[
+ \Prob_+\bigl\{f_+(\hat x)>\varepsilon\bigr\}+\Prob_-\bigl\{f_-(\hat x)>\varepsilon\bigr\}\ge r^N.
+\]
+Следовательно, хотя бы для одного из знаков вероятность ошибки не меньше $r^N/2$.
+Поскольку метод выдаёт $(\varepsilon,\delta)$-решение для обеих задач, имеем
+\[
+ 2\delta\ge r^N,
+\]
+откуда после логарифмирования
+\[
+ N\log\frac1r\ge\log\frac1{2\delta}.
+\]
+Для оценки левой части используем неравенство $\log(1+t)\le t$:
+\[
+ \log\frac1r=\log\Bigl(1+\frac1v\Bigr)\le\frac1v.
+\]
+Для оценки правой части при $0<\delta\le1/4$ заметим, что $2\le\delta^{-1/2}$ и $e<\delta^{-1}$, откуда
+\[
+ \log\frac1{2\delta}\ge\frac12\log\frac1\delta\ge\frac14\log\frac e\delta .
+\]
+Объединяя эти оценки, получаем
+\begin{align*}
+ N
+ &\ge\frac{\log(1/(2\delta))}{\log(1/r)}\\
+ &\ge v\log\frac1{2\delta}\\
+ &\ge\frac{v}{4}\log\frac e\delta\\
+ &=4^{-(q+1)}s^q\log\frac e\delta\\
+ &=4^{-(q+1)}\Bigl(\frac{\sigma_pR}{\varepsilon}\Bigr)^{\frac{p}{p-1}}\log\frac e\delta .
+\end{align*}
+\end{itemize}
+
+\item Случай $p=1$ (пункт~(б)).
+Для любого $r\in(0,1)$ из~\eqref{eq:erasure} при $p=1$ и оценки $|f_\pm'(x)|<2\varepsilon/R$ имеем
+\begin{align*}
+ \E\bigl|g(x,\xi)-f_\pm'(x)\bigr|
+ &=2r\,|f_\pm'(x)|\\
+ &<\frac{4\varepsilon}{R}\\
+ &\le\sigma_1 .
+\end{align*}
+Значит, при каждом $r\in(0,1)$ стирающий оракул удовлетворяет предположению~\ref{asm:heavy} с $p=1$.
+На том же событии $\mathcal E_0$ всех $N$ нулевых ответов хотя бы для одного из знаков
+вероятность ошибки не меньше $r^N/2$. Поскольку $N$ фиксировано, устремляя $r\to1$, получаем
+вероятность ошибки не меньше $1/2>\delta$, что противоречит существованию $(\varepsilon,\delta)$-решения.\qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Ответ с малым смещением и структурированный шум}\label{app:heavy-structured}
+
+\begin{proof}[Доказательство предложения~\ref{prop:biased}\proofup{prop:biased}]
+\begin{enumerate}
+\item Применяем метод подраздела~\ref{sec:heavy-upper} к обработанному оракулу $Q$ с параметрами
+\[
+ p=2,\qquad
+ \sigma_p=\sigma_Q,\qquad
+ \varrho\le\frac{\varepsilon}{32R}.
+\]
+\item Масштабируем задачу к $R=1$, $\varepsilon=1$, как в подразделе~\ref{app:upper-total}.
+Тогда $\varrho\le 1/32$, а условие~\eqref{eq:moderate-Q} переходит в неравенство
+\[
+ b=\log\frac{16}{\delta}\le 2a\log(e+S_2),
+\]
+где
+\[
+ S_2=1+\sqrt{L_0}+L_1+\sigma_Q^2 b.
+\]
+\item По предложению~\ref{prop:heavy-upper} с вероятностью не меньше $1-3e^{-b}>1-\delta$
+метод выдаёт $1$-решение и делает не больше $O_a(S_2)$ обработанных запросов $Q$.
+Поскольку каждое вычисление $Q$ расходует $k$ обращений к исходному оракулу, суммарное
+число обращений не превосходит $O_a(kS_2)$, что после возврата к исходным параметрам даёт
+требуемую оценку.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Доказательство теоремы~\ref{thm:structured}\proofup{thm:structured}]
+Проверим условия предложения~\ref{prop:biased} в каждом из двух пунктов.
+
+\begin{enumerate}
+\item[(а)] Для покоординатной медианы $Q={\rm Med}$ от $k=2m+1$ независимых ответов
+симметричность плотности обеспечивает нулевое смещение, а по \citet[предложение~4.1 и оценка~(18)]{puchkin2024breaking}
+выполнены оценки
+\[
+ \varrho=0,\qquad
+ \E\norm{{\rm Med}-\nabla f(x)}^2\le(2m+1)\bar\sigma^2=\sigma_Q^2 .
+\]
+Подставляя эти параметры в предложение~\ref{prop:biased}, получаем требуемую оценку сложности.
+
+\item[(б)] Для сглаженной медианы средних $Q={\rm SMoM}_{m,n}(\theta)$ от $k=(2m+1)n$
+независимых ответов по предположению теоремы выполнены оценки
+\[
+ \norm{\E Q(x)-\nabla f(x)}\le\frac{\varepsilon}{32R},\qquad
+ \E\norm{Q(x)-\nabla f(x)}^2\le\sigma_Q^2 .
+\]
+Существование такого $n=O(R/\varepsilon)$ при фиксированных параметрах распределения следует из
+убывания смещения как $O(1/n)$ \citep[лемма~4.5]{puchkin2024breaking}.
+Применяя предложение~\ref{prop:biased}, получаем утверждение пункта~(б).\qedhere
+\end{enumerate}
+\end{proof}
